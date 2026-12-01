@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Fund Calculator | CalcHub</title>
+  <meta name="description" content="Calculate recommended emergency fund size based on monthly essential expenses and months of coverage. See the target amount and monthly savings needed." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/emergency-fund.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Emergency Fund</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Emergency Fund Calculator</h1>
+      <p class="intro">Determine how large your emergency fund should be based on monthly essential expenses and your chosen months of coverage. Enter your monthly essentials (housing, food, utilities, insurance, minimum debt payments, transport) and the number of months you want to cover. The calculator returns the target fund size, your current shortfall, and the monthly savings needed to close it by a chosen date. It does not include discretionary spending, which you can cut in a real emergency.</p>
+
+      <div class="field">
+        <label for="monthlyExpenses">Monthly essential expenses ($)</label>
+        <input type="number" id="monthlyExpenses" placeholder="3200" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="monthsCoverage">Months of coverage</label>
+        <input type="number" id="monthsCoverage" placeholder="6" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="currentFund">Current emergency fund ($)</label>
+        <input type="number" id="currentFund" placeholder="5000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="monthsToBuild">Months to build the fund</label>
+        <input type="number" id="monthsToBuild" placeholder="12" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcEmergencyFund">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $3,200 monthly essentials, 6 months coverage, $5,000 saved, 12 months to build.</strong></p>
+        <ul>
+          <li>Target fund: <strong>$19,200</strong></li>
+          <li>Shortfall: <strong>$14,200</strong></li>
+          <li>Monthly savings needed: <strong>$1,183.33</strong></li>
+        </ul>
+        <p>Extending to 24 months cuts the monthly need to about $592 — but doubles the time you're under-funded.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Only essential expenses count — not discretionary spending you could cut in a crisis.</li>
+          <li>No interest is assumed on the emergency fund (conservative; high-yield savings would shorten the timeline).</li>
+          <li>Standard guidance is 3–6 months; self-employed or single-income households often target 6–12.</li>
+          <li>Does not account for taxes on withdrawal or penalties for early retirement-account access.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Target fund = monthly essentials × months of coverage</strong></p>
+        <p><strong>Shortfall = max(0, target − current fund)</strong></p>
+        <p><strong>Monthly savings = shortfall ÷ months to build</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How many months should I aim for?</h3>
+        <p>3 months is a minimum. 6 is standard. 9–12 is prudent if your income is variable, you're self-employed, or you support a family on one income.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where should I keep the emergency fund?</h3>
+        <p>A high-yield savings account or money market account — liquid, low-risk, and earning some interest. Not in stocks or a retirement account.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I count credit card limits as part of my fund?</h3>
+        <p>No. Credit can be reduced or frozen during a crisis, and using it turns an emergency into debt. Count only cash-equivalent savings.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="savings-goal.html">Savings Goal Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="credit-card-payoff.html">Credit Card Payoff Calculator</a></li>
+          <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — An Essential Guide to Building an Emergency Fund; FINRA — Emergency Fund.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/emergency-fund.js"></script>
+</body>
+</html>
