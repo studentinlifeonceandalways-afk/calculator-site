@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roth vs Traditional IRA Calculator | CalcHub</title>
+  <meta name="description" content="Compare after-tax retirement income between Roth and Traditional IRA. Enter contribution, current and retirement tax rates, return, and years to see which wins." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/roth-vs-traditional-ira.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Roth vs Traditional IRA</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Roth vs Traditional IRA Calculator</h1>
+      <p class="intro">Compare the after-tax value of a Roth IRA versus a Traditional IRA over the same investment horizon. Enter your annual contribution, current marginal tax rate, expected retirement tax rate, assumed return, and years to retirement. The calculator shows the after-tax balance under each option so you can see which wins given your assumptions. It assumes a single lump-sum withdrawal at retirement, no early withdrawals, and no state tax differences.</p>
+
+      <div class="field">
+        <label for="annualContribution">Annual contribution ($)</label>
+        <input type="number" id="annualContribution" placeholder="6000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="currentTaxRate">Current marginal tax rate (%)</label>
+        <input type="number" id="currentTaxRate" placeholder="24" min="0" max="60" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="retirementTaxRate">Expected retirement tax rate (%)</label>
+        <input type="number" id="retirementTaxRate" placeholder="18" min="0" max="60" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="annualReturn">Expected annual return (%)</label>
+        <input type="number" id="annualReturn" placeholder="7" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="years">Years to retirement</label>
+        <input type="number" id="years" placeholder="30" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcRothVsTraditional">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $6,000/year, 24% now, 18% at retirement, 7% return, 30 years.</strong></p>
+        <ul>
+          <li>Roth after-tax: <strong>$453,255</strong></li>
+          <li>Traditional after-tax: <strong>$504,950</strong></li>
+          <li>Winner: <strong>Traditional by $51,695</strong></li>
+        </ul>
+        <p>Because the retirement rate (18%) is lower than the current rate (24%), deferring taxes wins in this scenario.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Single lump-sum withdrawal at retirement; no RMDs, conversions, or early withdrawals.</li>
+          <li>Tax rates are constant over the accumulation period; no state tax modeling.</li>
+          <li>Contribution limits and catch-up contributions are not enforced.</li>
+          <li>Assumes you contribute the same pre-tax dollar amount to each account.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Roth: contributions are after-tax, growth and withdrawals are tax-free.</strong> FV = C × (1 − t<sub>now</sub>) × [((1 + r)<sup>n</sup> − 1) / r]</p>
+        <p><strong>Traditional: contributions are pre-tax, withdrawals taxed at retirement.</strong> FV = C × [((1 + r)<sup>n</sup> − 1) / r] × (1 − t<sub>retire</sub>)</p>
+        <p>r = annual return, n = years.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Which is better if my tax rate stays the same?</h3>
+        <p>Mathematically they tie — the tax timing differs but the after-tax result is equal. Roth wins if your rate rises; Traditional wins if it falls.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the Roth have other advantages?</h3>
+        <p>Yes: tax-free withdrawals in retirement, no RMDs, flexibility to withdraw contributions penalty-free, and tax diversification. Those aren't captured in the pure math here.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What rate should I use for retirement?</h3>
+        <p>Estimate your effective tax rate on withdrawals, not your current marginal rate. Most retirees have lower taxable income, so a rate below your current marginal rate is common.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+          <li><a href="401k.html">401(k) Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS Publication 590-A and 590-B; FINRA — IRA Basics.</p>
+        <p>This calculator is for informational purposes only and is not tax or financial advice. Consult a tax professional for your situation.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/roth-vs-traditional-ira.js"></script>
+</body>
+</html>
