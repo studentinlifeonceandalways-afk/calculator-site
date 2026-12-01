@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Affordability Calculator | CalcHub</title>
+  <meta name="description" content="Estimate how much house you can afford using your income, monthly debts, down payment, interest rate, and loan term. Uses the 28/36 debt-to-income rule." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/mortgage-affordability.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Mortgage Affordability</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Mortgage Affordability Calculator</h1>
+      <p class="intro">Estimate how much house you can comfortably afford by combining your gross annual income, existing monthly debts, down payment, and expected mortgage rate. The calculator applies the standard 28/36 debt-to-income rule to set a conservative monthly housing budget, then solves for the maximum loan amount and total home price. It does not include property taxes, insurance, HOA fees, or PMI — add those separately to refine the estimate.</p>
+
+      <div class="field">
+        <label for="annualIncome">Annual gross income ($)</label>
+        <input type="number" id="annualIncome" placeholder="90000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="monthlyDebts">Monthly debt payments ($)</label>
+        <input type="number" id="monthlyDebts" placeholder="500" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="downPayment">Down payment ($)</label>
+        <input type="number" id="downPayment" placeholder="40000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="interestRate">Annual interest rate (%)</label>
+        <input type="number" id="interestRate" placeholder="6.5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="loanTerm">Loan term (years)</label>
+        <input type="number" id="loanTerm" placeholder="30" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcMortgageAffordability">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $90,000 income, $500 monthly debts, $40,000 down, 6.5% for 30 years.</strong></p>
+        <ul>
+          <li>Max monthly housing payment: <strong>$2,100</strong></li>
+          <li>Max loan amount: <strong>$336,060</strong></li>
+          <li>Max home price: <strong>$376,060</strong></li>
+        </ul>
+        <p>That is roughly 4.2× gross income — consistent with the 28% front-end DTI cap.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uses the 28/36 rule: housing ≤ 28% of gross income and total debt ≤ 36% of gross income.</li>
+          <li>Ignores property taxes, homeowners insurance, HOA, and PMI, which can add 20–35% to the monthly payment.</li>
+          <li>Assumes a fixed-rate, fully amortizing loan with monthly payments.</li>
+          <li>Lenders may approve higher DTIs (up to 43–50%) depending on credit and reserves.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Housing budget = min(0.28 × monthly income, 0.36 × monthly income − monthly debts)</strong></p>
+        <p><strong>Max loan = housing budget × [(1 − (1 + r/n)<sup>−n·t</sup>) / (r/n)]</strong> where r = annual rate, n = 12, t = term in years.</p>
+        <p><strong>Max home price = max loan + down payment.</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the 28/36 rule?</h3>
+        <p>A common lender guideline where housing costs stay under 28% of gross income and total debts under 36%. It is a starting point, not a hard rule.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I use gross or net income?</h3>
+        <p>Use gross (pre-tax) income. Lenders qualify you on gross monthly income, even though your take-home pay will be lower.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my bank pre-approval higher than this number?</h3>
+        <p>Lenders may allow DTI up to 43–50% and consider assets, credit score, and reserves. This calculator deliberately errs conservative.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the down payment affect affordability?</h3>
+        <p>Yes — a larger down payment reduces the loan size and can lower your rate or remove PMI, but it does not change the monthly housing budget cap.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="down-payment.html">Down Payment Calculator</a></li>
+          <li><a href="auto-loan.html">Auto Loan Calculator</a></li>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Consumer Financial Protection Bureau (CFPB) — Debt-to-Income Ratio; Fannie Mae Selling Guide, B3-6-02.</p>
+        <p>This calculator is for informational purposes only and is not financial or lending advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/mortgage-affordability.js"></script>
+</body>
+</html>
