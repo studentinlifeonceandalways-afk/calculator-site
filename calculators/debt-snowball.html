@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Snowball Calculator | CalcHub</title>
+  <meta name="description" content="Calculate payoff order, timeline, and total interest when paying debts smallest balance first. Enter up to three debts and an extra monthly payment." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/debt-snowball.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Debt Snowball</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Debt Snowball Calculator</h1>
+      <p class="intro">The debt snowball method pays off your smallest balance first, then rolls that payment into the next-smallest debt. Enter up to three debts (balance, APR, minimum payment) and any extra monthly amount you can put toward debt. The calculator returns the payoff order, total months to become debt-free, and total interest paid. It assumes fixed APRs, no new charges, and that minimum payments stay constant until each debt is cleared.</p>
+
+      <div class="field">
+        <label for="bal1">Debt 1 balance ($)</label>
+        <input type="number" id="bal1" placeholder="1200" min="0" step="10" />
+      </div>
+      <div class="field">
+        <label for="apr1">Debt 1 APR (%)</label>
+        <input type="number" id="apr1" placeholder="19.99" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="min1">Debt 1 minimum payment ($)</label>
+        <input type="number" id="min1" placeholder="40" min="0" step="5" />
+      </div>
+      <div class="field">
+        <label for="bal2">Debt 2 balance ($)</label>
+        <input type="number" id="bal2" placeholder="3500" min="0" step="10" />
+      </div>
+      <div class="field">
+        <label for="apr2">Debt 2 APR (%)</label>
+        <input type="number" id="apr2" placeholder="24.99" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="min2">Debt 2 minimum payment ($)</label>
+        <input type="number" id="min2" placeholder="90" min="0" step="5" />
+      </div>
+      <div class="field">
+        <label for="bal3">Debt 3 balance ($)</label>
+        <input type="number" id="bal3" placeholder="6000" min="0" step="10" />
+      </div>
+      <div class="field">
+        <label for="apr3">Debt 3 APR (%)</label>
+        <input type="number" id="apr3" placeholder="6.5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="min3">Debt 3 minimum payment ($)</label>
+        <input type="number" id="min3" placeholder="150" min="0" step="5" />
+      </div>
+      <div class="field">
+        <label for="extra">Extra monthly payment ($)</label>
+        <input type="number" id="extra" placeholder="100" min="0" step="10" />
+      </div>
+
+      <button class="btn" data-calc="calcDebtSnowball">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $1,200 @ 19.99% (min $40), $3,500 @ 24.99% (min $90), $6,000 @ 6.5% (min $150), extra $100.</strong></p>
+        <ul>
+          <li>Payoff order: <strong>Debt 1 → Debt 2 → Debt 3</strong></li>
+          <li>Months to debt-free: <strong>38</strong></li>
+          <li>Total interest: <strong>$1,384.62</strong></li>
+        </ul>
+        <p>Debt avalanche would clear Debt 2 first and save roughly $180 in interest, but requires more patience upfront.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>APRs and minimum payments stay fixed until each debt is paid off.</li>
+          <li>No new charges are added to any debt after the starting balance.</li>
+          <li>When one debt clears, its full payment rolls into the next debt.</li>
+          <li>Limited to three debts — if you have more, combine smaller ones or run multiple scenarios.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Order = debts sorted by balance, smallest first.</strong></p>
+        <p>Each month: apply minimums to all debts, add all extra to the smallest balance. When a debt hits zero, its payment joins the extra pool for the next debt. Repeat until all balances are zero.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Snowball vs avalanche — which is better?</h3>
+        <p>Avalanche (highest rate first) saves more interest mathematically. Snowball (smallest balance first) produces quick wins that help many people stay motivated. Use the one you'll actually finish.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the order change if two balances are close?</h3>
+        <p>Yes. If two balances are within a few dollars, the tool pays the smaller one first as specified by the snowball rule. Tiny differences can change the order and slightly change total interest.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I can only pay minimums?</h3>
+        <p>Set extra to 0. The tool will still show a payoff timeline, but it may be very long and interest-heavy. Even $25 extra makes a measurable difference.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="debt-avalanche.html">Debt Avalanche Calculator</a></li>
+          <li><a href="credit-card-payoff.html">Credit Card Payoff Calculator</a></li>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+          <li><a href="student-loan.html">Student Loan Repayment Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Debt Collection; Dave Ramsey — Debt Snowball method (methodology reference only).</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/debt-snowball.js"></script>
+</body>
+</html>
