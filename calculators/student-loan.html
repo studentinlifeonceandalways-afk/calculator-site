@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Loan Repayment Calculator | CalcHub</title>
+  <meta name="description" content="Calculate monthly payment, total interest, and payoff timeline for a fixed-rate student loan. Enter balance, APR, and term for a full amortization summary." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/student-loan.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Student Loan Repayment</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Student Loan Repayment Calculator</h1>
+      <p class="intro">Estimate the monthly payment, total interest, and payoff time for a fixed-rate student loan. Enter your balance, annual percentage rate (APR), and repayment term in years. The result assumes a standard fully amortizing loan with equal monthly payments. It does not model income-driven repayment, deferment, forbearance, or federal loan forgiveness — those plans require lender-specific rules and are outside the scope of this tool.</p>
+
+      <div class="field">
+        <label for="balance">Loan balance ($)</label>
+        <input type="number" id="balance" placeholder="30000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="apr">Annual interest rate / APR (%)</label>
+        <input type="number" id="apr" placeholder="5.5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="years">Repayment term (years)</label>
+        <input type="number" id="years" placeholder="10" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcStudentLoan">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $30,000 at 5.5% over 10 years.</strong></p>
+        <ul>
+          <li>Monthly payment: <strong>$325.58</strong></li>
+          <li>Total interest: <strong>$9,069.60</strong></li>
+          <li>Total repaid: <strong>$39,069.60</strong></li>
+        </ul>
+        <p>Stretching to 20 years drops the payment to about $206 but roughly doubles total interest.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Fixed rate for the full term, no prepayment penalty, equal monthly payments.</li>
+          <li>Excludes origination fees, late fees, and capitalization of unpaid interest.</li>
+          <li>Does not model income-driven repayment, PSLF, or federal forgiveness programs.</li>
+          <li>Interest is generally tax-deductible up to $2,500 — not reflected here.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Payment = P × r / (1 − (1 + r)<sup>−n</sup>)</strong></p>
+        <p>P = principal, r = monthly rate (APR ÷ 12), n = months. Total interest = payment × n − P.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a typical student loan APR?</h3>
+        <p>Federal undergraduate loans are around 6.5% (2024–2026); graduate and PLUS loans are higher. Private loans range from ~4% to 15%+ depending on credit.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I choose a longer term to lower my payment?</h3>
+        <p>A longer term lowers the monthly payment but raises total interest substantially. Only extend if the payment is otherwise unaffordable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include income-driven repayment?</h3>
+        <p>No. IDR, SAVE, PAYE, and IBR have their own formulas and forgiveness timelines — this tool covers standard fixed-rate amortization only.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+          <li><a href="credit-card-payoff.html">Credit Card Payoff Calculator</a></li>
+          <li><a href="debt-snowball.html">Debt Snowball Calculator</a></li>
+          <li><a href="debt-avalanche.html">Debt Avalanche Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Federal Student Aid (studentaid.gov) — Loan Simulator; CFPB — Student Loans.</p>
+        <p>This calculator is for informational purposes only and is not financial or lending advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/student-loan.js"></script>
+</body>
+</html>
