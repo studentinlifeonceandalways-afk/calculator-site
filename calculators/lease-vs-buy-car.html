@@ -1,1 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lease vs Buy Car Calculator | CalcHub</title>
+  <meta name="description" content="Compare the total cost of leasing vs buying a car over the same period. Enter price, lease payment, loan terms, and resale value to see which is cheaper." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/lease-vs-buy-car.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
 
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Lease vs Buy Car</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Lease vs Buy Car Calculator</h1>
+      <p class="intro">Compare the total cost of leasing a car versus buying it with a loan over the same number of years. Enter the vehicle price, lease payment and due-at-signing, loan rate and term, down payment, and estimated resale value. The calculator returns total lease cost, total buy cost, and which option is cheaper. It does not factor in insurance differences, mileage penalties, or maintenance beyond the manufacturer warranty.</p>
+
+      <div class="field">
+        <label for="carPrice">Car price ($)</label>
+        <input type="number" id="carPrice" placeholder="35000" min="0" step="500" />
+      </div>
+      <div class="field">
+        <label for="leasePayment">Monthly lease payment ($)</label>
+        <input type="number" id="leasePayment" placeholder="420" min="0" step="10" />
+      </div>
+      <div class="field">
+        <label for="leaseDueAtSigning">Lease due at signing ($)</label>
+        <input type="number" id="leaseDueAtSigning" placeholder="3000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="loanRate">Buy loan rate (%)</label>
+        <input type="number" id="loanRate" placeholder="6.5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="loanTermYears">Buy loan term (years)</label>
+        <input type="number" id="loanTermYears" placeholder="5" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="buyDownPayment">Buy down payment ($)</label>
+        <input type="number" id="buyDownPayment" placeholder="5000" min="0" step="500" />
+      </div>
+      <div class="field">
+        <label for="compareYears">Comparison period (years)</label>
+        <input type="number" id="compareYears" placeholder="3" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="resaleValue">Estimated resale value at end ($)</label>
+        <input type="number" id="resaleValue" placeholder="24000" min="0" step="500" />
+      </div>
+
+      <button class="btn" data-calc="calcLeaseVsBuyCar">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $35,000 car, 3-year comparison. Lease: $420/mo + $3,000 down. Buy: 6.5% for 5 yrs, $5,000 down, resale $24,000 after 3 yrs.</strong></p>
+        <ul>
+          <li>Total lease cost (3 yrs): <strong>$18,120</strong></li>
+          <li>Total buy cost (3 yrs, net of resale): <strong>$15,262</strong></li>
+          <li>Cheaper option: <strong>Buy — by $2,858</strong></li>
+        </ul>
+        <p>Over 3 years, buying wins here. Shorter holding periods often favor leasing.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Assumes the buy loan is fully amortized over its full term; payoff at comparison-end is calculated from the remaining balance.</li>
+          <li>Resale value is an input — use realistic depreciation (typically 45–55% over 3 years).</li>
+          <li>Excludes insurance, fuel, registration, maintenance, and lease mileage penalties.</li>
+          <li>Taxes and fees vary by state and are not modeled.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Lease cost = due at signing + (monthly lease × months in comparison period)</strong></p>
+        <p><strong>Buy cost = down payment + (monthly loan payment × months paid) + remaining loan balance − resale value</strong></p>
+        <p>Where remaining balance uses the standard amortization formula at the comparison end. The lower cost wins.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is leasing always more expensive?</h3>
+        <p>Not necessarily. Over short terms (2–3 years), leasing can cost less than buying and selling due to depreciation. Over longer terms, buying usually wins.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I keep the bought car for 8–10 years?</h3>
+        <p>Buying almost always wins long-term because you eliminate payments while the car retains some value.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does resale value affect the answer?</h3>
+        <p>Heavily. A $3,000 swing in resale value can flip a close comparison. Use realistic trade-in or private-party estimates.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="auto-loan.html">Auto Loan Calculator</a></li>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+          <li><a href="mortgage-affordability.html">Mortgage Affordability Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Auto Loans; Edmunds — True Cost to Own methodology.</p>
+        <p>This calculator is for informational purposes only and is not financial or automotive advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/lease-vs-buy-car.js"></script>
+</body>
+</html>
