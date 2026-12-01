@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retirement Savings Calculator | CalcHub</title>
+  <meta name="description" content="Project your retirement nest egg from current savings, monthly contributions, expected return, and years to retirement. See total contributions vs growth." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/retirement-savings.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Retirement Savings</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Retirement Savings Calculator</h1>
+      <p class="intro">Project the size of your retirement nest egg based on what you've already saved, how much you contribute each month, an assumed annual return, and the number of years until retirement. The calculator separates total contributions from investment growth, so you can see how much of the final balance comes from compounding. It assumes constant monthly contributions and a fixed annual return, which is a simplification — real returns vary year to year.</p>
+
+      <div class="field">
+        <label for="currentSavings">Current retirement savings ($)</label>
+        <input type="number" id="currentSavings" placeholder="50000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="monthlyContribution">Monthly contribution ($)</label>
+        <input type="number" id="monthlyContribution" placeholder="500" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="annualReturn">Expected annual return (%)</label>
+        <input type="number" id="annualReturn" placeholder="7" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="years">Years until retirement</label>
+        <input type="number" id="years" placeholder="30" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcRetirementSavings">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $50,000 saved, $500/month, 7% return, 30 years.</strong></p>
+        <ul>
+          <li>Projected nest egg: <strong>$990,171</strong></li>
+          <li>Total contributions: <strong>$230,000</strong></li>
+          <li>Investment growth: <strong>$760,171</strong></li>
+        </ul>
+        <p>Roughly 77% of the final balance comes from growth, not contributions — that's compounding at work.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Return is constant and compounded monthly — actual markets fluctuate.</li>
+          <li>Contributions are made at the end of each month and do not increase with inflation.</li>
+          <li>No fees, taxes, or required minimum distributions are modeled.</li>
+          <li>Inflation is not subtracted — the result is in nominal future dollars.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>FV = P × (1 + r)<sup>n</sup> + PMT × [((1 + r)<sup>n</sup> − 1) / r]</strong></p>
+        <p>P = current savings, PMT = monthly contribution, r = monthly return (annual ÷ 12), n = months.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What return should I assume?</h3>
+        <p>A diversified stock/bond portfolio historically returns about 5–7% annually after inflation, but 7% nominal is a common planning figure. Conservative planners use 5–6%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include Social Security?</h3>
+        <p>No. Social Security is a separate benefit. This calculator projects only your personal savings and investments.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I account for inflation?</h3>
+        <p>Either subtract ~3% from the expected return, or discount the final result by (1 + inflation)<sup>years</sup>. The second approach tells you the nest egg in today's dollars.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="401k.html">401(k) Calculator</a></li>
+          <li><a href="roth-vs-traditional-ira.html">Roth vs Traditional IRA Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> FINRA — Retirement Planning; IRS Publication 590-A; Social Security Administration.</p>
+        <p>This calculator is for informational purposes only and is not financial or investment advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/retirement-savings.js"></script>
+</body>
+</html>
