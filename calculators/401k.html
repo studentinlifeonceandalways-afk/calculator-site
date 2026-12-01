@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>401(k) Calculator | CalcHub</title>
+  <meta name="description" content="Project your 401(k) balance with employer match, monthly contributions, and compound growth. See how much the match adds over your career." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/401k.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>401(k) Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>401(k) Calculator</h1>
+      <p class="intro">Estimate your 401(k) balance at retirement by combining your current balance, monthly contributions, employer match, and an assumed annual return. The calculator shows total employee contributions, total employer match, and investment growth separately — so you can see exactly how much the match is worth. It assumes a constant match formula and fixed annual return, and does not model vesting schedules, IRS contribution limits, or plan fees.</p>
+
+      <div class="field">
+        <label for="currentBalance">Current 401(k) balance ($)</label>
+        <input type="number" id="currentBalance" placeholder="25000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="monthlyContribution">Your monthly contribution ($)</label>
+        <input type="number" id="monthlyContribution" placeholder="500" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="matchPercent">Employer match (% of your contribution)</label>
+        <input type="number" id="matchPercent" placeholder="50" min="0" max="200" step="1" />
+      </div>
+      <div class="field">
+        <label for="matchCap">Match cap (% of salary matched)</label>
+        <input type="number" id="matchCap" placeholder="6" min="0" max="100" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="annualSalary">Annual salary ($)</label>
+        <input type="number" id="annualSalary" placeholder="75000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="annualReturn">Expected annual return (%)</label>
+        <input type="number" id="annualReturn" placeholder="7" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="years">Years until retirement</label>
+        <input type="number" id="years" placeholder="30" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calc401k">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $25,000 balance, $500/month, 50% match up to 6% of $75,000 salary, 7% return, 30 years.</strong></p>
+        <ul>
+          <li>Your monthly contribution: <strong>$500</strong> (8% of salary)</li>
+          <li>Employer match: <strong>$187.50/month</strong> (50% × 6% × $6,250/mo)</li>
+          <li>Projected balance: <strong>$1,360,147</strong></li>
+          <li>Of which employer match: <strong>$227,000</strong></li>
+        </ul>
+        <p>The match alone grows to roughly $227,000 over 30 years — free money you'd lose by not contributing.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Match is calculated as match % × your contribution, capped at match cap % × salary.</li>
+          <li>Salary stays constant; no raises or inflation adjustments to contributions.</li>
+          <li>Fixed annual return, compounded monthly; no fees deducted.</li>
+          <li>No vesting schedule, IRS limit, or catch-up contribution modeling.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Employer match = min(contribution × match%, salary × cap% / 12)</strong></p>
+        <p><strong>FV = balance × (1 + r)<sup>n</sup> + (contribution + match) × [((1 + r)<sup>n</sup> − 1) / r]</strong></p>
+        <p>r = monthly return, n = months.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What does "50% match up to 6%" mean?</h3>
+        <p>Your employer adds 50 cents for every dollar you contribute, but only on contributions up to 6% of your salary. If you contribute 10%, only the first 6% gets matched.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I max out my 401(k)?</h3>
+        <p>Contribute at least enough to get the full match — that's an immediate 50–100% return. Beyond that, compare fees and fund options against an IRA before deciding.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include the employer match in the total?</h3>
+        <p>Yes. The projected balance includes your contributions, the employer match, and growth on both. The breakdown shows each component separately.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+          <li><a href="roth-vs-traditional-ira.html">Roth vs Traditional IRA Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS — 401(k) Plan Overview; FINRA — 401(k) Basics; DOL — Employee Benefits Security Administration.</p>
+        <p>This calculator is for informational purposes only and is not financial or tax advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/401k.js"></script>
+</body>
+</html>
