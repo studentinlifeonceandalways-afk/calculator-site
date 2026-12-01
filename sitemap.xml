@@ -68,4 +68,64 @@
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
+  <url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/student-loan.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/credit-card-payoff.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/debt-snowball.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/debt-avalanche.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/savings-goal.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/emergency-fund.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/retirement-savings.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/401k.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/roth-vs-traditional-ira.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
+<url>
+  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/investment-return.html</loc>
+  <lastmod>2026-11-01</lastmod>
+  <changefreq>monthly</changefreq>
+  <priority>0.8</priority>
+</url>
 </urlset>
