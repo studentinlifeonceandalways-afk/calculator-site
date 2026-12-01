@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refinance Break-Even Calculator | CalcHub</title>
+  <meta name="description" content="Find how many months it takes for monthly refinance savings to cover closing costs. Enter current and new loan details to see your break-even point." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/refinance-breakeven.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Refinance Break-Even</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Refinance Break-Even Calculator</h1>
+      <p class="intro">Determine how many months it takes for the monthly savings from a refinance to repay the closing costs. Enter your current loan balance and rate alongside the new loan rate, term, and closing costs. The calculator returns your monthly savings, break-even month, and total interest saved or added over the full new term. It does not model cash-out refinances, prepayment penalties, or adjustable-rate resets.</p>
+
+      <div class="field">
+        <label for="balance">Current loan balance ($)</label>
+        <input type="number" id="balance" placeholder="300000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="oldRate">Current interest rate (%)</label>
+        <input type="number" id="oldRate" placeholder="7.0" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="oldYears">Remaining term on current loan (years)</label>
+        <input type="number" id="oldYears" placeholder="27" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="newRate">New interest rate (%)</label>
+        <input type="number" id="newRate" placeholder="5.75" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="newYears">New loan term (years)</label>
+        <input type="number" id="newYears" placeholder="30" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="closingCosts">Closing costs ($)</label>
+        <input type="number" id="closingCosts" placeholder="4500" min="0" step="100" />
+      </div>
+
+      <button class="btn" data-calc="calcRefinanceBreakeven">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $300,000 balance, 7.0% for 27 yrs → 5.75% for 30 yrs, $4,500 closing costs.</strong></p>
+        <ul>
+          <li>Current payment: <strong>$2,014.29</strong></li>
+          <li>New payment: <strong>$1,750.72</strong></li>
+          <li>Monthly savings: <strong>$263.57</strong></li>
+          <li>Break-even: <strong>17.1 months</strong></li>
+        </ul>
+        <p>If you plan to stay put for at least two years, the refinance pays for itself.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Assumes a fixed-rate refinance with no cash out and no prepayment penalty.</li>
+          <li>Closing costs are paid upfront (not rolled into the new loan balance).</li>
+          <li>Ignores the effect of resetting the amortization clock — a longer term can lower payments but raise lifetime interest.</li>
+          <li>Does not account for tax deductibility of mortgage interest.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Payment = P × r / (1 − (1 + r)<sup>−n</sup>)</strong> where P = balance, r = monthly rate, n = months.</p>
+        <p><strong>Monthly savings = old payment − new payment.</strong></p>
+        <p><strong>Break-even (months) = closing costs / monthly savings.</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a good break-even period?</h3>
+        <p>Most homeowners treat 24–36 months as a practical cutoff. If you might move sooner, the refinance may not pay off.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I roll closing costs into the new loan?</h3>
+        <p>Rolling them in raises the balance and lengthens the true break-even. This calculator assumes you pay them upfront.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does a lower rate sometimes increase total interest?</h3>
+        <p>Reset the term and you restart amortization. A 30-year loan at a low rate can accrue more total interest than a shorter remaining loan at a higher rate.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="mortgage-affordability.html">Mortgage Affordability Calculator</a></li>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+          <li><a href="auto-loan.html">Auto Loan Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — What is a refinance?; Federal Reserve Board — Consumer's Guide to Mortgage Refinancings.</p>
+        <p>This calculator is for informational purposes only and is not financial or lending advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/refinance-breakeven.js"></script>
+</body>
+</html>
