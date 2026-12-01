@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investment Return Calculator | CalcHub</title>
+  <meta name="description" content="Calculate total and annualized return on an investment from its initial and final value. Enter the holding period in years to see CAGR and percentage gain." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/investment-return.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Investment Return</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Investment Return Calculator</h1>
+      <p class="intro">Calculate the total return and compound annual growth rate (CAGR) on an investment using its starting value, ending value, and holding period. The total return shows the raw percentage gain or loss; CAGR shows the equivalent steady annual rate that would produce the same result. Use it to compare investments held for different lengths of time. It does not account for dividends reinvested separately, taxes, fees, or contributions made during the holding period.</p>
+
+      <div class="field">
+        <label for="initialValue">Initial investment ($)</label>
+        <input type="number" id="initialValue" placeholder="10000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="finalValue">Final value ($)</label>
+        <input type="number" id="finalValue" placeholder="18500" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="years">Holding period (years)</label>
+        <input type="number" id="years" placeholder="5" min="0.1" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcInvestmentReturn">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $10,000 grows to $18,500 over 5 years.</strong></p>
+        <ul>
+          <li>Total return: <strong>85.00%</strong></li>
+          <li>Compound annual growth rate (CAGR): <strong>13.10%</strong></li>
+          <li>Absolute gain: <strong>$8,500</strong></li>
+        </ul>
+        <p>An 85% total gain sounds large, but the annualized rate — the number comparable to other investments — is 13.1%.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>No contributions or withdrawals during the holding period.</li>
+          <li>Returns are compounded annually; intra-year volatility is smoothed out by CAGR.</li>
+          <li>Taxes and fees are not deducted — result is pre-tax, pre-fee.</li>
+          <li>Dividends are assumed reinvested and included in the final value.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Total return = (final − initial) / initial × 100%</strong></p>
+        <p><strong>CAGR = (final / initial)<sup>1/years</sup> − 1</strong></p>
+        <p>Use CAGR to compare investments held for different periods, since it normalizes to an annual rate.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the difference between total return and CAGR?</h3>
+        <p>Total return is the raw percentage change over the whole period. CAGR is the equivalent steady annual rate. A 100% gain over 10 years is 100% total return but only about 7.2% CAGR.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why use CAGR instead of average annual return?</h3>
+        <p>A simple average of yearly returns overstates performance because it ignores volatility drag. CAGR reflects the actual compounded result.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for a losing investment?</h3>
+        <p>Yes. If the final value is below the initial value, total return and CAGR will both be negative, showing the annualized loss.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+          <li><a href="savings-goal.html">Savings Goal Calculator</a></li>
+          <li><a href="401k.html">401(k) Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SEC — Investor.gov Compound Annual Growth Rate; FINRA — Investment Returns.</p>
+        <p>This calculator is for informational purposes only and is not investment advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/investment-return.js"></script>
+</body>
+</html>
