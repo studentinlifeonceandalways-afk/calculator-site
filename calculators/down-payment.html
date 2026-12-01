@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Down Payment Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the down payment amount, percentage, and number of months needed to save for a home purchase based on price, target percent, and monthly savings." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/down-payment.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Down Payment</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Down Payment Calculator</h1>
+      <p class="intro">Work out the down payment required for a home at a given price and target percentage, then see how long it will take to save that amount. Enter your home price, target down payment percentage, current savings, and monthly savings rate. The calculator returns the target down payment, the shortfall versus your current savings, and the number of months remaining. It does not include closing costs or emergency reserves.</p>
+
+      <div class="field">
+        <label for="homePrice">Home price ($)</label>
+        <input type="number" id="homePrice" placeholder="400000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="downPercent">Target down payment (%)</label>
+        <input type="number" id="downPercent" placeholder="20" min="0" max="100" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="currentSavings">Current savings ($)</label>
+        <input type="number" id="currentSavings" placeholder="25000" min="0" step="500" />
+      </div>
+      <div class="field">
+        <label for="monthlySavings">Monthly savings ($)</label>
+        <input type="number" id="monthlySavings" placeholder="1500" min="0" step="100" />
+      </div>
+
+      <button class="btn" data-calc="calcDownPayment">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $400,000 home, 20% down, $25,000 saved, $1,500/month.</strong></p>
+        <ul>
+          <li>Target down payment: <strong>$80,000</strong></li>
+          <li>Still needed: <strong>$55,000</strong></li>
+          <li>Months to save: <strong>37</strong> (about 3 years 1 month)</li>
+        </ul>
+        <p>At a 10% target, the same savings rate would get you there in about 16 months.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Assumes savings earn no interest — actual timelines are shorter if savings sit in a high-yield account.</li>
+          <li>Excludes closing costs (typically 2–5% of the purchase price) and moving costs.</li>
+          <li>Does not adjust for inflation in home prices or changes in income.</li>
+          <li>PMI removal rules vary by lender; 20% is the common threshold.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Down payment = home price × (down percent / 100)</strong></p>
+        <p><strong>Shortfall = max(0, down payment − current savings)</strong></p>
+        <p><strong>Months to save = shortfall / monthly savings</strong> (rounded up).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Do I need 20% down?</h3>
+        <p>No. Many programs accept 3–5% (conventional, FHA) or 0% (VA, USDA). Below 20% usually means PMI until you reach 20% equity.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include closing costs in my savings goal?</h3>
+        <p>Yes. Budget an extra 2–5% of the purchase price for closing costs, plus a few months of reserves.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my savings earn interest?</h3>
+        <p>You'll reach the goal faster. This calculator ignores interest to stay conservative.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="mortgage-affordability.html">Mortgage Affordability Calculator</a></li>
+          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Down Payments; Fannie Mae HomeReady and Freddie Mac Home Possible guidelines.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/down-payment.js"></script>
+</body>
+</html>
