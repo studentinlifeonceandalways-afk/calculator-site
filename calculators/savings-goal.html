@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savings Goal Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the monthly contribution needed to reach a savings goal by a deadline. Enter target amount, current savings, months, and expected return." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/savings-goal.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Savings Goal</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Savings Goal Calculator</h1>
+      <p class="intro">Find the monthly contribution required to hit a savings target by a specific date. Enter the goal amount, what you've already saved, the number of months until the deadline, and an assumed annual return. The calculator returns the required monthly contribution and how much of the goal comes from contributions versus growth. It assumes contributions are made at the end of each month and the return compounds monthly at a constant rate.</p>
+
+      <div class="field">
+        <label for="goal">Savings goal ($)</label>
+        <input type="number" id="goal" placeholder="20000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="current">Current savings ($)</label>
+        <input type="number" id="current" placeholder="2000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="months">Months until deadline</label>
+        <input type="number" id="months" placeholder="24" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="annualReturn">Expected annual return (%)</label>
+        <input type="number" id="annualReturn" placeholder="4" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcSavingsGoal">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $20,000 goal, $2,000 saved, 24 months, 4% annual return.</strong></p>
+        <ul>
+          <li>Required monthly contribution: <strong>$693.21</strong></li>
+          <li>Total contributions: <strong>$16,637.04</strong></li>
+          <li>Growth from return: <strong>$1,362.96</strong></li>
+        </ul>
+        <p>With 0% return you'd need about $750/month — the assumed return saves roughly $57/month.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Contributions are made at the end of each month, not the beginning.</li>
+          <li>Return is assumed constant and compounded monthly — real markets fluctuate.</li>
+          <li>Taxes on interest/dividends are ignored; results are pre-tax.</li>
+          <li>No fees are deducted from the assumed return.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>FV = current × (1 + r)<sup>n</sup> + PMT × [((1 + r)<sup>n</sup> − 1) / r]</strong></p>
+        <p>Solve for PMT such that FV = goal. r = monthly return (annual ÷ 12), n = months.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What return should I assume?</h3>
+        <p>For a savings account, use the current APY (often 3–5%). For a diversified investment portfolio, 5–7% nominal is a common planning assumption, but returns are not guaranteed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my deadline is shorter than a year?</h3>
+        <p>The calculator still works — enter months directly. Short horizons usually mean you should assume a lower (or 0%) return since there's less time to recover from market drops.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this account for inflation?</h3>
+        <p>No. The goal is treated in today's dollars. If your goal is a future expense, inflate the target first, then run the calculator.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="emergency-fund.html">Emergency Fund Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+          <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Savings; FINRA — Saving and Investing.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+
+    <div class="embed-widget">
+      <button class="btn btn-secondary" id="embedBtn">Embed this calculator</button>
+      <div id="embedCode" style="display:none; margin-top:12px;">
+        <textarea readonly id="embedTextarea" rows="4" style="width:100%; font-family:monospace; font-size:12px;"></textarea>
+        <button class="btn" id="copyEmbed" style="margin-top:8px;">Copy code</button>
+      </div>
+    </div>
+    <div class="embed-credit" style="display:none;">
+      Powered by <a href="https://YOURUSERNAME.github.io/calculator-site/" target="_blank" rel="noopener">CalcHub</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/savings-goal.js"></script>
+</body>
+</html>
