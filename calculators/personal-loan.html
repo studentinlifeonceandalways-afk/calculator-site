@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Loan Calculator | CalcHub</title>
+  <meta name="description" content="Calculate monthly payment, total interest, and total cost of a fixed-rate personal loan. Enter loan amount, APR, and term to see full repayment breakdown." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/personal-loan.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html" class="active">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Personal Loan</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Personal Loan Calculator</h1>
+      <p class="intro">Estimate the monthly payment, total interest, and full cost of a fixed-rate personal loan. Enter the amount borrowed, annual percentage rate (APR), and term in years. Results reflect a standard fully amortizing loan with equal monthly payments. The calculator does not include origination fees, late-payment charges, or variable-rate adjustments — add those manually to reflect your actual offer.</p>
+
+      <div class="field">
+        <label for="loanAmount">Loan amount ($)</label>
+        <input type="number" id="loanAmount" placeholder="15000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="apr">Annual interest rate / APR (%)</label>
+        <input type="number" id="apr" placeholder="11.5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="termYears">Term (years)</label>
+        <input type="number" id="termYears" placeholder="5" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcPersonalLoan">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $15,000 at 11.5% APR for 5 years.</strong></p>
+        <ul>
+          <li>Monthly payment: <strong>$330.02</strong></li>
+          <li>Total interest: <strong>$4,801.20</strong></li>
+          <li>Total repaid: <strong>$19,801.20</strong></li>
+        </ul>
+        <p>Stretching to 7 years drops the payment to about $262 but adds roughly $1,900 in interest.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Assumes a fixed rate for the entire term with no prepayment penalty.</li>
+          <li>Excludes origination fees (often 1–8% of the loan) that raise the true APR.</li>
+          <li>Does not model missed payments, late fees, or deferment.</li>
+          <li>Results are pre-tax — personal loan interest is generally not deductible.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Payment = P × r / (1 − (1 + r)<sup>−n</sup>)</strong> where P = principal, r = monthly rate, n = months.</p>
+        <p><strong>Total interest = payment × n − principal.</strong></p>
+        <p><strong>Total repaid = payment × n.</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a typical personal loan APR?</h3>
+        <p>As of 2025–2026, common APRs range from about 8% (excellent credit) to 30%+ (poor credit). Credit unions and online lenders often beat banks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does a longer term always lower cost?</h3>
+        <p>No. A longer term lowers the monthly payment but raises total interest. Choose the shortest term you can comfortably afford.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do origination fees affect my loan?</h3>
+        <p>Fees are often deducted from the loan proceeds, so you receive less than you borrow while repaying the full amount — raising the effective APR.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="auto-loan.html">Auto Loan Calculator</a></li>
+          <li><a href="mortgage.html">Mortgage Calculator</a></li>
+          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+          <li><a href="refinance-breakeven.html">Refinance Break-Even Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Personal Loans; Federal Reserve G.19 Consumer Credit release.</p>
+        <p>This calculator is for informational purposes only and is not financial or lending advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/personal-loan.js"></script>
+</body>
+</html>
