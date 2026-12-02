@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inflation Calculator | CalcHub</title>
+  <meta name="description" content="Calculate how inflation erodes purchasing power or raises future costs. Enter an amount, years, and average inflation rate to see future value and real value." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/inflation.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Inflation</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Inflation Calculator</h1>
+      <p class="intro">See how inflation changes the value of money over time. Enter an amount, a number of years, and an average annual inflation rate to calculate two things: how much that amount will need to grow to buy the same goods later, and what today's dollars will be worth in real purchasing power. The result uses a constant rate — real inflation varies year to year. It does not use official CPI series or model deflation.</p>
+
+      <div class="field"><label for="amount">Amount ($)</label>
+        <input type="number" id="amount" placeholder="1000" min="0" step="100" /></div>
+      <div class="field"><label for="years">Years</label>
+        <input type="number" id="years" placeholder="10" min="1" step="1" /></div>
+      <div class="field"><label for="rate">Average annual inflation (%)</label>
+        <input type="number" id="rate" placeholder="3" min="0" step="0.01" /></div>
+
+      <button class="btn" data-calc="calcInflation">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $1,000, 10 years, 3% inflation.</strong></p>
+        <ul>
+          <li>Future cost of the same basket: <strong>$1,343.92</strong></li>
+          <li>Real value of $1,000 in 10 years: <strong>$744.09</strong></li>
+          <li>Purchasing power lost: <strong>25.59%</strong></li>
+        </ul>
+        <p>Rough doubling rule: at 3% inflation, prices double in about 24 years.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Assumes a constant annual inflation rate — real rates vary widely year to year.</li>
+        <li>Uses a generic rate, not the official CPI-U series from the BLS.</li>
+        <li>Does not model deflation (negative rates).</li>
+        <li>Not a substitute for official CPI or PCE index data when precision matters.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Future cost = amount × (1 + rate)<sup>years</sup></strong></p>
+        <p><strong>Real value = amount ÷ (1 + rate)<sup>years</sup></strong></p>
+        <p>rate is the decimal annual inflation (3% → 0.03).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>What inflation rate should I use?</h3>
+        <p>The long-run US average is roughly 3%. Recent decades were lower (~2%), and 2022–2023 ran higher (~6%). Use a rate consistent with your planning horizon.</p></div>
+      <div class="faq-item"><h3>Why is the real value lower than the future cost?</h3>
+        <p>Future cost tells you what you'll need to buy the same goods. Real value tells you what a fixed amount will buy later. They are mirror images of the same decay.</p></div>
+      <div class="faq-item"><h3>Does this match official CPI?</h3>
+        <p>No. This uses a constant rate you supply. Official CPI-U data from the BLS uses year-by-year actual rates and category-specific weights.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+        <li><a href="savings-goal.html">Savings Goal Calculator</a></li>
+        <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+        <li><a href="investment-return.html">Investment Return Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> U.S. Bureau of Labor Statistics — CPI; Federal Reserve — Inflation Overview.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/inflation.js"></script>
+</body>
+</html>
