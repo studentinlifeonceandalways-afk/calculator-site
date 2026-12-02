@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hourly to Salary Calculator | CalcHub</title>
+  <meta name="description" content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/hourly-to-salary.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Hourly to Salary</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Hourly to Salary Calculator</h1>
+      <p class="intro">Convert an hourly wage into annual, monthly, and weekly salary. Enter your hourly rate, average hours per week, and weeks worked per year (default 52). The result is gross pay before taxes and benefits. Use it to compare an hourly offer against a salaried one, or to estimate annual income from gig work. It does not include overtime, bonuses, or unpaid time off unless you lower the weeks-per-year input to reflect them.</p>
+
+      <div class="field"><label for="hourly">Hourly rate ($)</label>
+        <input type="number" id="hourly" placeholder="25" min="0" step="0.01" /></div>
+      <div class="field"><label for="hours">Hours per week</label>
+        <input type="number" id="hours" placeholder="40" min="0" step="0.5" /></div>
+      <div class="field"><label for="weeks">Weeks per year</label>
+        <input type="number" id="weeks" placeholder="52" min="1" max="52" step="1" /></div>
+
+      <button class="btn" data-calc="calcHourlyToSalary">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $25/hour, 40 hours/week, 52 weeks.</strong></p>
+        <ul>
+          <li>Annual salary: <strong>$52,000</strong></li>
+          <li>Monthly: <strong>$4,333.33</strong></li>
+          <li>Weekly: <strong>$1,000</strong></li>
+        </ul>
+        <p>At 50 weeks (2 unpaid weeks off), annual drops to $50,000.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Gross pay only — taxes and deductions not applied.</li>
+        <li>Assumes steady hours every week; real hourly work often varies.</li>
+        <li>No overtime premium, bonuses, or tips included.</li>
+        <li>Uses 52 as default; lower it for unpaid vacation or holiday gaps.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Annual = hourly × hours per week × weeks per year</strong></p>
+        <p><strong>Monthly = annual ÷ 12</strong></p>
+        <p><strong>Weekly = hourly × hours per week</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Is 2,080 hours the standard work year?</h3>
+        <p>Yes — 40 × 52 = 2,080. Many payroll systems use this figure. If you take unpaid time off, use actual weeks to get a realistic number.</p></div>
+      <div class="faq-item"><h3>Should I use 52 or 50 weeks?</h3>
+        <p>52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right.</p></div>
+      <div class="faq-item"><h3>Does this include overtime?</h3>
+        <p>No. Add overtime hours to your weekly hours only if they're predictable, or use the Overtime Pay Calculator for a more precise picture.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="salary-to-hourly.html">Salary to Hourly Calculator</a></li>
+        <li><a href="overtime-pay.html">Overtime Pay Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+        <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> U.S. Department of Labor — Wage and Hour Division; IRS — Payroll.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/hourly-to-salary.js"></script>
+</body>
+</html>
