@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Net Worth Calculator | CalcHub</title>
+  <meta name="description" content="Calculate your net worth from total assets minus total liabilities. Enter cash, investments, property, and debts to see your financial position." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/net-worth.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Net Worth</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Net Worth Calculator</h1>
+      <p class="intro">Calculate your net worth by subtracting total liabilities from total assets. Enter the value of cash, investments, retirement accounts, real estate, and other property, then enter every debt: mortgage, auto loans, student loans, credit cards, and any personal loans. Net worth is the single clearest measure of financial health. It uses the balances you supply and does not track market prices or update over time.</p>
+
+      <div class="field"><label for="cash">Cash &amp; savings ($)</label>
+        <input type="number" id="cash" placeholder="8000" min="0" step="100" /></div>
+      <div class="field"><label for="investments">Investments (taxable) ($)</label>
+        <input type="number" id="investments" placeholder="25000" min="0" step="100" /></div>
+      <div class="field"><label for="retirement">Retirement accounts ($)</label>
+        <input type="number" id="retirement" placeholder="60000" min="0" step="100" /></div>
+      <div class="field"><label for="realEstate">Real estate ($)</label>
+        <input type="number" id="realEstate" placeholder="350000" min="0" step="1000" /></div>
+      <div class="field"><label for="vehicles">Vehicles &amp; other assets ($)</label>
+        <input type="number" id="vehicles" placeholder="18000" min="0" step="500" /></div>
+      <div class="field"><label for="mortgage">Mortgage balance ($)</label>
+        <input type="number" id="mortgage" placeholder="260000" min="0" step="1000" /></div>
+      <div class="field"><label for="autoLoans">Auto loans ($)</label>
+        <input type="number" id="autoLoans" placeholder="12000" min="0" step="500" /></div>
+      <div class="field"><label for="studentLoans">Student loans ($)</label>
+        <input type="number" id="studentLoans" placeholder="20000" min="0" step="500" /></div>
+      <div class="field"><label for="creditCards">Credit cards ($)</label>
+        <input type="number" id="creditCards" placeholder="3000" min="0" step="100" /></div>
+      <div class="field"><label for="otherDebts">Other debts ($)</label>
+        <input type="number" id="otherDebts" placeholder="0" min="0" step="100" /></div>
+
+      <button class="btn" data-calc="calcNetWorth">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $8k cash + $25k investments + $60k retirement + $350k home + $18k vehicles; $260k mortgage + $12k auto + $20k student + $3k cards.</strong></p>
+        <ul>
+          <li>Total assets: <strong>$461,000</strong></li>
+          <li>Total liabilities: <strong>$295,000</strong></li>
+          <li>Net worth: <strong>$166,000</strong></li>
+        </ul>
+        <p>Net worth is positive once assets exceed debts — progress, not perfection.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Uses the values you enter — no live market or home-price data.</li>
+        <li>Retirement accounts are shown pre-tax; actual after-tax value is lower.</li>
+        <li>Vehicles are counted at market value; car loans often exceed that value early on.</li>
+        <li>Does not include future obligations like college tuition or pensions you don't yet own.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Net worth = total assets − total liabilities</strong></p>
+        <p>Assets: cash, investments, retirement, real estate, vehicles, other property. Liabilities: mortgages, auto loans, student loans, credit cards, personal loans, other debts.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Should I include my home?</h3>
+        <p>Yes, if you'd sell it and realize the equity. Use a realistic market value (e.g., recent comparable sales), not what you paid. Some prefer to exclude it since it's not liquid.</p></div>
+      <div class="faq-item"><h3>What about a pension or Social Security?</h3>
+        <p>Pensions you don't yet receive and Social Security are future income streams, not current assets. Leave them out of net worth — they're separate from your balance sheet.</p></div>
+      <div class="faq-item"><h3>How often should I calculate it?</h3>
+        <p>Quarterly or annually is enough. More frequent checking invites anxiety without giving useful signal. Track the trend over years, not weeks.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="budget.html">Budget Calculator</a></li>
+        <li><a href="emergency-fund.html">Emergency Fund Calculator</a></li>
+        <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Net Worth; FINRA — Personal Finance.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/net-worth.js"></script>
+</body>
+</html>
