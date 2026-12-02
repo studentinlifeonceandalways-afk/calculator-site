@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Rate Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the hourly rate a freelancer needs to earn a target take-home income. Accounts for billable hours, business expenses, and self-employment taxes." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/freelance-rate.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Freelance Rate</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Freelance Rate Calculator</h1>
+      <p class="intro">Work out the hourly rate a freelancer needs to charge in order to hit a target take-home income. Enter your target net income, annual business expenses, billable hours per week, weeks worked per year, and an estimated self-employment tax rate. The calculator grosses up for taxes and divides by billable hours — not total working hours. This is important: a freelancer who bills 25 hours out of a 40-hour week needs a much higher rate than an employee paid the same salary.</p>
+
+      <div class="field"><label for="target">Target annual take-home ($)</label>
+        <input type="number" id="target" placeholder="60000" min="0" step="1000" /></div>
+      <div class="field"><label for="expenses">Annual business expenses ($)</label>
+        <input type="number" id="expenses" placeholder="8000" min="0" step="500" /></div>
+      <div class="field"><label for="billableHours">Billable hours per week</label>
+        <input type="number" id="billableHours" placeholder="25" min="1" step="1" /></div>
+      <div class="field"><label for="weeks">Weeks worked per year</label>
+        <input type="number" id="weeks" placeholder="48" min="1" max="52" step="1" /></div>
+      <div class="field"><label for="taxRate">Self-employment tax rate (%)</label>
+        <input type="number" id="taxRate" placeholder="25" min="0" max="60" step="0.5" /></div>
+
+      <button class="btn" data-calc="calcFreelanceRate">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $60,000 target, $8,000 expenses, 25 billable hrs/wk, 48 weeks, 25% tax.</strong></p>
+        <ul>
+          <li>Required gross revenue: <strong>$90,666.67</strong></li>
+          <li>Billable hours per year: <strong>1,200</strong></li>
+          <li>Required hourly rate: <strong>$75.56</strong></li>
+        </ul>
+        <p>An employee earning $60k nets about $29/hour — freelancing carries overhead the rate must absorb.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Billable hours exclude admin, sales, and unbillable time — a realistic freelancer bills 60–70% of working hours.</li>
+        <li>Self-employment tax (15.3%) plus income tax are blended into one rate; adjust as needed.</li>
+        <li>Ignores retirement contributions, health insurance premiums, and equipment replacement.</li>
+        <li>Assumes steady billable hours; real months vary.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Gross revenue needed = (target + expenses) ÷ (1 − tax rate)</strong></p>
+        <p><strong>Billable hours = billable/week × weeks/year</strong></p>
+        <p><strong>Hourly rate = gross revenue ÷ billable hours</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Why is the rate so high?</h3>
+        <p>Freelance rates must cover taxes, expenses, retirement, health insurance, and unbillable time. An employee's "hourly" comparison hides these costs because the employer pays them.</p></div>
+      <div class="faq-item"><h3>How many billable hours is realistic?</h3>
+        <p>60–70% of working hours is common for solo freelancers. 30 hours billed out of 40 hours "worked" is aggressive. 20–25 billable hours is typical in services.</p></div>
+      <div class="faq-item"><h3>Should I include retirement?</h3>
+        <p>Yes. Add 10–15% of target net to the target as a "retirement line" before running the calculator, or you'll undersave systematically.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="hourly-to-salary.html">Hourly to Salary Calculator</a></li>
+        <li><a href="salary-to-hourly.html">Salary to Hourly Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+        <li><a href="income-tax.html">Income Tax Estimator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS — Self-Employment Tax; SBA — Freelance Business Planning.</p>
+        <p>This calculator is for informational purposes only and is not tax or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/freelance-rate.js"></script>
+</body>
+</html>
