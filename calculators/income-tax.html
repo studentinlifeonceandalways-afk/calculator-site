@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income Tax Estimator (2024 Federal) | CalcHub</title>
+  <meta name="description" content="Estimate 2024 US federal income tax and effective rate using standard deduction and current brackets. Enter gross income and filing status." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/income-tax.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Income Tax</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Income Tax Estimator (2024 US Federal)</h1>
+      <p class="intro">Estimate your 2024 US federal income tax using the standard deduction and the bracket structure for your filing status. Enter gross income and choose single or married filing jointly; the calculator returns taxable income, federal tax, effective rate, and after-tax income. It does not include state tax, FICA, credits, deductions beyond the standard, or any income beyond W-2 wages. For a precise number, use tax software or consult a preparer — this is a planning estimate.</p>
+
+      <div class="field"><label for="income">Gross annual income ($)</label>
+        <input type="number" id="income" placeholder="80000" min="0" step="500" /></div>
+      <div class="field"><label for="filing">Filing status</label>
+        <select id="filing" style="padding:8px; width:100%;">
+          <option value="single">Single</option>
+          <option value="mfj">Married Filing Jointly</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcIncomeTax">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $80,000 gross income, single filer, 2024 rules.</strong></p>
+        <ul>
+          <li>Standard deduction: <strong>$14,600</strong></li>
+          <li>Taxable income: <strong>$65,400</strong></li>
+          <li>Federal tax: <strong>$10,384</strong></li>
+          <li>Effective rate: <strong>12.98%</strong></li>
+          <li>After-tax income: <strong>$69,616</strong></li>
+        </ul>
+        <p>Marginal bracket is 22%, but effective rate is ~13% — brackets only apply to income above each threshold.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Uses 2024 federal brackets and standard deduction ($14,600 single / $29,200 MFJ).</li>
+        <li>Only the standard deduction — no itemized deductions, credits, or above-the-line adjustments.</li>
+        <li>W-2 wages only — no self-employment, capital gains, or retirement distributions.</li>
+        <li>FICA is not included; add 7.65% separately for a total picture.</li>
+        <li>State and local taxes are not included.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Taxable income = gross − standard deduction</strong></p>
+        <p>Apply progressive brackets:</p>
+        <p><strong>Single:</strong> 10% up to $11,600; 12% to $47,150; 22% to $100,525; 24% to $191,950; 32% to $243,725; 35% to $609,350; 37% above.</p>
+        <p><strong>MFJ:</strong> 10% up to $23,200; 12% to $94,300; 22% to $201,050; 24% to $383,900; 32% to $487,450; 35% to $731,200; 37% above.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Why is my effective rate so much lower than my bracket?</h3>
+        <p>Brackets are marginal — each rate applies only to the slice of income in that range. Moving from 12% to 22% doesn't tax all income at 22%; only the portion above $47,150 (single).</p></div>
+      <div class="faq-item"><h3>Does this include FICA?</h3>
+        <p>No. FICA (Social Security 6.2% + Medicare 1.45% = 7.65%) is separate and applies to wages. Add roughly 7.65% to the federal tax for a fuller take-home picture.</p></div>
+      <div class="faq-item"><h3>What about credits like CTC or EITC?</h3>
+        <p>Not included. Credits directly reduce tax owed and can produce refunds. If you qualify for child tax credit, earned income tax credit, or education credits, your actual tax will be lower.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+        <li><a href="sales-tax.html">Sales Tax Calculator</a></li>
+        <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
+        <li><a href="budget.html">Budget Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS Revenue Procedure 2023-34 (2024 brackets); IRS Publication 501.</p>
+        <p>This calculator is for informational purposes only and is not tax advice. Consult a qualified tax professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/income-tax.js"></script>
+</body>
+</html>
