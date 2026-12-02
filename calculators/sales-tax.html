@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Tax Calculator | CalcHub</title>
+  <meta name="description" content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/sales-tax.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Sales Tax</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Sales Tax Calculator</h1>
+      <p class="intro">Add sales tax to a pre-tax price or extract the tax from a total that already includes it. Choose "add tax" to see the final price after tax, or "extract tax" to find the original pre-tax price and the tax embedded in a total. Enter your combined state and local rate — sales tax varies by state, county, and city, sometimes adding up to 10%+ in high-tax areas. The calculator uses the rate you supply and does not include excise taxes or VAT.</p>
+
+      <div class="field"><label for="amount">Amount ($)</label>
+        <input type="number" id="amount" placeholder="100" min="0" step="0.01" /></div>
+      <div class="field"><label for="rate">Sales tax rate (%)</label>
+        <input type="number" id="rate" placeholder="8.25" min="0" step="0.01" /></div>
+      <div class="field"><label for="mode">Mode</label>
+        <select id="mode" style="padding:8px; width:100%;">
+          <option value="add">Add tax to a pre-tax price</option>
+          <option value="extract">Extract tax from a total</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcSalesTax">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $100 pre-tax, 8.25% sales tax (add mode).</strong></p>
+        <ul>
+          <li>Tax: <strong>$8.25</strong></li>
+          <li>Final price: <strong>$108.25</strong></li>
+        </ul>
+        <p>In extract mode, a $108.25 total decomposes to $100 pre-tax + $8.25 tax.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Uses a single combined rate — some states have separate state, county, city, and special district taxes.</li>
+        <li>Doesn't handle exempt items (groceries, prescriptions) or reduced rates (e.g., restaurant vs. retail).</li>
+        <li>Does not model VAT or GST (non-US systems with different mechanics).</li>
+        <li>Currency formatting is $ by default — the math works for any currency.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Add tax: tax = amount × rate/100; total = amount + tax</strong></p>
+        <p><strong>Extract tax: pre-tax = amount ÷ (1 + rate/100); tax = amount − pre-tax</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Which states have no sales tax?</h3>
+        <p>Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon. Alaska allows local taxes, so some cities still charge.</p></div>
+      <div class="faq-item"><h3>How do I find my combined rate?</h3>
+        <p>Check your state revenue department's website or a recent receipt. In many states, county and city add to the state rate — for example, 6% state + 2.25% county = 8.25% combined.</p></div>
+      <div class="faq-item"><h3>Is sales tax deductible?</h3>
+        <p>Sometimes. US taxpayers can elect to deduct state and local sales tax instead of state income tax on Schedule A, subject to SALT caps. Consult a tax advisor.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="income-tax.html">Income Tax Estimator</a></li>
+        <li><a href="tip.html">Tip Calculator</a></li>
+        <li><a href="bill-split.html">Bill Split Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Sales Tax Institute; state revenue departments; IRS Publication 600.</p>
+        <p>This calculator is for informational purposes only and is not tax advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/sales-tax.js"></script>
+</body>
+</html>
