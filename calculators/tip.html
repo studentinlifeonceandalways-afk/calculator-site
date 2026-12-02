@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tip Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the tip amount, total bill, and per-person cost when splitting. Enter bill amount, tip percentage, and party size for instant results." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/tip.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Tip</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Tip Calculator</h1>
+      <p class="intro">Work out the tip amount, total bill, and per-person share when splitting with a group. Enter the bill amount (pre-tax or post-tax — your choice), a tip percentage, and the number of people. Common tips are 15% (standard), 18–20% (good service), and 25%+ (exceptional). The calculator does not apply tax separately, so enter whichever bill amount you want to tip on. Results round to the nearest cent.</p>
+
+      <div class="field"><label for="bill">Bill amount ($)</label>
+        <input type="number" id="bill" placeholder="85.00" min="0" step="0.01" /></div>
+      <div class="field"><label for="tipPct">Tip percentage (%)</label>
+        <input type="number" id="tipPct" placeholder="18" min="0" step="0.5" /></div>
+      <div class="field"><label for="people">Number of people</label>
+        <input type="number" id="people" placeholder="4" min="1" step="1" /></div>
+
+      <button class="btn" data-calc="calcTip">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $85 bill, 18% tip, split 4 ways.</strong></p>
+        <ul>
+          <li>Tip amount: <strong>$15.30</strong></li>
+          <li>Total: <strong>$100.30</strong></li>
+          <li>Per person: <strong>$25.08</strong></li>
+        </ul>
+        <p>Rounding up to $26/person leaves a small cushion for the server.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Tip is calculated on the amount you enter — no automatic pre-tax vs post-tax distinction.</li>
+        <li>Assumes equal split among people; uneven splits need the Bill Split Calculator.</li>
+        <li>No service charge detection — check your bill first, some restaurants add 18–20% for large parties.</li>
+        <li>US-centric default expectations; tipping norms vary by country.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Tip = bill × tip% / 100</strong></p>
+        <p><strong>Total = bill + tip</strong></p>
+        <p><strong>Per person = total ÷ people</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Should I tip on the pre-tax or post-tax amount?</h3>
+        <p>Either is acceptable. Many people tip on the pre-tax subtotal, but post-tax is more generous. The difference is a few percentage points.</p></div>
+      <div class="faq-item"><h3>What's a standard tip in the US?</h3>
+        <p>15% for acceptable service, 18–20% for good service at sit-down restaurants, 20%+ for excellent. Counter-service is typically 10–15% or optional.</p></div>
+      <div class="faq-item"><h3>Does this handle uneven splits?</h3>
+        <p>No — it assumes equal splits. For "one person had the steak and three had salads" scenarios, use the Bill Split Calculator instead.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="bill-split.html">Bill Split Calculator</a></li>
+        <li><a href="sales-tax.html">Sales Tax Calculator</a></li>
+        <li><a href="budget.html">Budget Calculator</a></li>
+        <li><a href="net-worth.html">Net Worth Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Emily Post Institute — Tipping Etiquette; IRS — Tip Recordkeeping.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/tip.js"></script>
+</body>
+</html>
