@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill Split Calculator | CalcHub</title>
+  <meta name="description" content="Split a total bill evenly among any number of people. Enter amount, party size, and optional tip or service charge to see per-person cost exactly." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/bill-split.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Bill Split</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Bill Split Calculator</h1>
+      <p class="intro">Divide a total bill evenly across a group. Enter the total (already including tax and any service charge), the number of people, and an optional extra percentage for tip or shared items. The calculator shows the exact per-person share, the amount if rounded up to the nearest dollar, and the difference. It assumes equal splits — for uneven shares, adjust the total manually for each person. Great for restaurants, group trips, and household bills.</p>
+
+      <div class="field"><label for="total">Total bill ($)</label>
+        <input type="number" id="total" placeholder="240" min="0" step="0.01" /></div>
+      <div class="field"><label for="people">Number of people</label>
+        <input type="number" id="people" placeholder="4" min="1" step="1" /></div>
+      <div class="field"><label for="extra">Extra tip / shared items (%)</label>
+        <input type="number" id="extra" placeholder="18" min="0" step="0.5" /></div>
+
+      <button class="btn" data-calc="calcBillSplit">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $240 total, 4 people, 18% extra for tip.</strong></p>
+        <ul>
+          <li>Adjusted total: <strong>$283.20</strong></li>
+          <li>Per person (exact): <strong>$70.80</strong></li>
+          <li>Rounded up per person: <strong>$71</strong></li>
+        </ul>
+        <p>Rounding up adds 80¢ total across the group — negligible and often appreciated.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Even split only — no per-person itemized allocation.</li>
+        <li>The "extra %" is applied to the entire bill, not to a pre-tax subtotal.</li>
+        <li>No handling of one person paying more (use the Tip Calculator or adjust the total).</li>
+        <li>Rounded-up figure assumes everyone pays the rounded amount.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Adjusted total = bill × (1 + extra% / 100)</strong></p>
+        <p><strong>Per person = adjusted total ÷ people</strong></p>
+        <p><strong>Rounded up = ceil(per person)</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>How do I split unevenly?</h3>
+        <p>This tool assumes equal shares. For uneven splits, calculate each person's subtotal separately, then run this calculator on each subtotal with 1 person, and add each person's tip.</p></div>
+      <div class="faq-item"><h3>Should tip be on pre- or post-tax?</h3>
+        <p>Etiquette varies. If you enter the post-tax total with an extra 18%, you're tipping on tax too. To tip only on the pre-tax subtotal, enter the pre-tax amount and add the local tax back manually.</p></div>
+      <div class="faq-item"><h3>Why round up?</h3>
+        <p>Rounding to the nearest dollar avoids coin churn and often makes the math trivial. The overage is usually pennies per person.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="tip.html">Tip Calculator</a></li>
+        <li><a href="sales-tax.html">Sales Tax Calculator</a></li>
+        <li><a href="budget.html">Budget Calculator</a></li>
+        <li><a href="currency-converter.html">Currency Converter</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Emily Post Institute — Group Dining Etiquette.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/bill-split.js"></script>
+</body>
+</html>
