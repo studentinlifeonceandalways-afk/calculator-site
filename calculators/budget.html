@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Calculator — 50/30/20 Rule | CalcHub</title>
+  <meta name="description" content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/budget.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Budget</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Budget Calculator (50/30/20 Rule)</h1>
+      <p class="intro">Split your monthly take-home pay into three buckets — needs, wants, and savings — using the popular 50/30/20 rule or your own percentages. Enter net (after-tax) monthly income and the three percentages; the calculator returns dollar amounts for each category. It assumes a single monthly snapshot and does not account for irregular income, seasonal expenses, or variable bills. Percentages must total 100%.</p>
+
+      <div class="field"><label for="income">Monthly take-home pay ($)</label>
+        <input type="number" id="income" placeholder="4500" min="0" step="50" /></div>
+      <div class="field"><label for="needsPct">Needs (%)</label>
+        <input type="number" id="needsPct" placeholder="50" min="0" max="100" step="1" /></div>
+      <div class="field"><label for="wantsPct">Wants (%)</label>
+        <input type="number" id="wantsPct" placeholder="30" min="0" max="100" step="1" /></div>
+      <div class="field"><label for="savingsPct">Savings (%)</label>
+        <input type="number" id="savingsPct" placeholder="20" min="0" max="100" step="1" /></div>
+
+      <button class="btn" data-calc="calcBudget">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $4,500/month, 50/30/20.</strong></p>
+        <ul>
+          <li>Needs: <strong>$2,250</strong></li>
+          <li>Wants: <strong>$1,350</strong></li>
+          <li>Savings: <strong>$900</strong></li>
+        </ul>
+        <p>At $900/month saved, you'd build a $10,800 emergency fund in about 12 months.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Uses net (take-home) income — taxes and pre-tax deductions are already removed.</li>
+        <li>Percentages must total exactly 100%.</li>
+        <li>The rule is a guideline, not a law — high-cost cities often push needs above 50%.</li>
+        <li>Ignores irregular income, annual expenses, and debt minimums (count those as needs).</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Needs = income × needs%</strong></p>
+        <p><strong>Wants = income × wants%</strong></p>
+        <p><strong>Savings = income × savings%</strong></p>
+        <p>Percentages must sum to 100.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>What counts as "needs" vs "wants"?</h3>
+        <p>Needs are must-pay essentials: rent/mortgage, groceries, utilities, insurance, minimum debt payments, transportation to work. Wants are discretionary: dining out, subscriptions, travel, hobbies.</p></div>
+      <div class="faq-item"><h3>My rent is 60% of income — is the rule broken?</h3>
+        <p>It's a guideline. High-cost cities often force needs above 50%. In that case, trim wants first and treat any savings above 0 as a win while you build income.</p></div>
+      <div class="faq-item"><h3>Should savings come before or after expenses?</h3>
+        <p>Automate savings first — pay yourself like a bill. If you save "whatever's left," the amount is usually zero. Move savings to the top of your budget order.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="net-worth.html">Net Worth Calculator</a></li>
+        <li><a href="emergency-fund.html">Emergency Fund Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+        <li><a href="savings-goal.html">Savings Goal Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB — Budgeting; Elizabeth Warren & Amelia Warren Tyagi, "All Your Worth" (50/30/20 origin).</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/budget.js"></script>
+</body>
+</html>
