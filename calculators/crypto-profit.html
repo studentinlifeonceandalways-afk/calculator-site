@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Profit Calculator | CalcHub</title>
+  <meta name="description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/crypto-profit.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Crypto Profit</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Crypto Profit Calculator</h1>
+      <p class="intro">Calculate profit, ROI, and net proceeds from a crypto trade or holding. Enter the quantity, your buy price, sell price, and any fees (as a percentage of each transaction). The calculator returns total cost basis, net proceeds after fees, profit or loss, and return on investment. Crypto prices are highly volatile — this tool does not fetch live prices, and the sell price you enter may be minutes or hours stale by the time you execute. Use it for planning and record-keeping, not real-time decisions.</p>
+
+      <div class="field"><label for="quantity">Quantity (coins/tokens)</label>
+        <input type="number" id="quantity" placeholder="0.5" min="0" step="0.00000001" /></div>
+      <div class="field"><label for="buyPrice">Buy price per unit ($)</label>
+        <input type="number" id="buyPrice" placeholder="30000" min="0" step="0.01" /></div>
+      <div class="field"><label for="sellPrice">Sell price per unit ($)</label>
+        <input type="number" id="sellPrice" placeholder="45000" min="0" step="0.01" /></div>
+      <div class="field"><label for="buyFee">Buy fee (%)</label>
+        <input type="number" id="buyFee" placeholder="0.5" min="0" max="20" step="0.01" /></div>
+      <div class="field"><label for="sellFee">Sell fee (%)</label>
+        <input type="number" id="sellFee" placeholder="0.5" min="0" max="20" step="0.01" /></div>
+
+      <button class="btn" data-calc="calcCryptoProfit">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: 0.5 BTC bought at $30,000, sold at $45,000, 0.5% fees each side.</strong></p>
+        <ul>
+          <li>Total cost basis (incl. buy fee): <strong>$15,075</strong></li>
+          <li>Net proceeds (after sell fee): <strong>$22,387.50</strong></li>
+          <li>Profit: <strong>$7,312.50</strong></li>
+          <li>ROI: <strong>48.51%</strong></li>
+        </ul>
+        <p>Without fees, profit would be $7,500 — fees ate about $187.50.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Prices are manually entered — NOT fetched live. Crypto moves fast; re-check before trading.</li>
+        <li>Taxes are not modeled. In the US, crypto is property; gains are capital gains (short-term if held &lt; 1 year, long-term if longer).</li>
+        <li>Fees are assumed to apply to the total transaction value on each side.</li>
+        <li>Not suitable for staking rewards, airdrops, DeFi yield, or gas fees separately.</li>
+        <li>Crypto is extremely volatile and speculative. Past prices do not predict future prices.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Cost basis = quantity × buy price × (1 + buy fee%)</strong></p>
+        <p><strong>Net proceeds = quantity × sell price × (1 − sell fee%)</strong></p>
+        <p><strong>Profit = net proceeds − cost basis</strong></p>
+        <p><strong>ROI = profit ÷ cost basis × 100%</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>How are crypto taxes calculated?</h3>
+        <p>In the US, crypto is treated as property. Sales trigger capital gains or losses. Held ≤ 1 year = short-term (ordinary income rates); &gt; 1 year = long-term (0/15/20%). Mining and staking are ordinary income. Track every transaction.</p></div>
+      <div class="faq-item"><h3>Why doesn't this show live prices?</h3>
+        <p>Live prices require an API. GitHub Pages is static. You enter your buy and sell prices directly, which also lets you model hypothetical scenarios ("what if BTC hits $80k?").</p></div>
+      <div class="faq-item"><h3>Does this include gas fees?</h3>
+        <p>Only if you roll them into the buy or sell fee percentage. For on-chain trades, add gas to the fee input, or track gas separately and reduce your cost basis manually.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        <li><a href="dividend-income.html">Dividend Income Calculator</a></li>
+        <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+        <li><a href="income-tax.html">Income Tax Estimator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS Notice 2014-21; IRS FAQ on Virtual Currency; SEC Investor Bulletin on Crypto Assets.</p>
+        <p>This calculator is for informational purposes only and is not financial or tax advice. Crypto assets are volatile and speculative — you can lose your entire investment.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/crypto-profit.js"></script>
+</body>
+</html>
