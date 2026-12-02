@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter (Manual Rate) | CalcHub</title>
+  <meta name="description" content="Convert between currencies using an exchange rate you enter yourself. Enter amount and rate to get instant converted value. No API, no stale rates." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/currency-converter.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Currency Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Currency Converter (Manual Rate)</h1>
+      <p class="intro">Convert an amount from one currency to another using an exchange rate you supply. Unlike live converters, this tool does not call a data API — you enter the current rate from your bank, Google, XE, or any trusted source. This avoids stale rates and works entirely offline once the page loads. Enter the amount, the rate (1 unit of source = X units of target), and the calculator does the multiplication. It does not include bank spreads or transfer fees.</p>
+
+      <div class="field"><label for="amount">Amount to convert</label>
+        <input type="number" id="amount" placeholder="100" min="0" step="0.01" /></div>
+      <div class="field"><label for="rate">Exchange rate (1 source = X target)</label>
+        <input type="number" id="rate" placeholder="0.92" min="0" step="0.0001" /></div>
+      <div class="field"><label for="fromCur">From currency (label)</label>
+        <input type="text" id="fromCur" placeholder="USD" maxlength="6" /></div>
+      <div class="field"><label for="toCur">To currency (label)</label>
+        <input type="text" id="toCur" placeholder="EUR" maxlength="6" /></div>
+
+      <button class="btn" data-calc="calcCurrencyConverter">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $100 USD, rate 0.92 USD → EUR (you looked it up today).</strong></p>
+        <ul>
+          <li>Converted amount: <strong>92.00 EUR</strong></li>
+          <li>Rate used: <strong>0.92</strong></li>
+        </ul>
+        <p>If your bank's rate is 0.90, you'd receive 90 EUR — always check the actual rate before trading.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>You supply the rate — this tool does NOT fetch live data. Rates change constantly.</li>
+        <li>Bank spreads, transfer fees, and card foreign-transaction fees are not modeled.</li>
+        <li>Currency labels are display only; they don't change the math.</li>
+        <li>Not suitable for accounting or tax purposes without exact recorded rates.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Converted = amount × rate</strong></p>
+        <p>Rate is expressed as "1 unit of source = X units of target".</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Where do I find the current rate?</h3>
+        <p>Google "USD to EUR", check xe.com, or open your bank's foreign exchange page. For a purchase, use the rate your bank actually charges — it includes their spread.</p></div>
+      <div class="faq-item"><h3>Why doesn't this fetch live rates?</h3>
+        <p>Live rates require an API and a backend. GitHub Pages is static — no server to call. Entering the rate yourself avoids stale data and keeps the tool free and private.</p></div>
+      <div class="faq-item"><h3>What about fees?</h3>
+        <p>Multiply the converted amount by (1 − fee%) to estimate fees. Most cards charge 2–3% foreign transaction fees; wire transfers have flat fees plus a spread.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="tip.html">Tip Calculator</a></li>
+        <li><a href="bill-split.html">Bill Split Calculator</a></li>
+        <li><a href="budget.html">Budget Calculator</a></li>
+        <li><a href="sales-tax.html">Sales Tax Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Federal Reserve H.10 Foreign Exchange Rates; OANDA, XE (for user lookup).</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/currency-converter.js"></script>
+</body>
+</html>
