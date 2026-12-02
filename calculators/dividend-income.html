@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dividend Income Calculator | CalcHub</title>
+  <meta name="description" content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/dividend-income.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Dividend Income</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Dividend Income Calculator</h1>
+      <p class="intro">Estimate the cash flow from a dividend-paying stock position. Enter your share count, the annual dividend per share, and the current share price to see annual income, quarterly and monthly equivalents, and the dividend yield. The calculator assumes the dividend stays flat — it does not model dividend growth, DRIP reinvestment, special dividends, or taxes. Use it as a planning tool for income-focused portfolios.</p>
+
+      <div class="field"><label for="shares">Number of shares</label>
+        <input type="number" id="shares" placeholder="500" min="0" step="1" /></div>
+      <div class="field"><label for="dividendPerShare">Annual dividend per share ($)</label>
+        <input type="number" id="dividendPerShare" placeholder="2.40" min="0" step="0.01" /></div>
+      <div class="field"><label for="pricePerShare">Current price per share ($)</label>
+        <input type="number" id="pricePerShare" placeholder="60" min="0" step="0.01" /></div>
+
+      <button class="btn" data-calc="calcDividendIncome">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: 500 shares, $2.40 annual dividend, $60 price.</strong></p>
+        <ul>
+          <li>Annual dividend income: <strong>$1,200</strong></li>
+          <li>Quarterly / monthly: <strong>$300 / $100</strong></li>
+          <li>Dividend yield: <strong>4.00%</strong></li>
+        </ul>
+        <p>Position value is $30,000 — the yield is what makes income comparable across stocks.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Dividend per share stays flat; no growth, cuts, or special dividends.</li>
+        <li>No reinvestment (DRIP) — the model shows cash in hand, not total return.</li>
+        <li>Taxes on qualified vs ordinary dividends are not modeled.</li>
+        <li>Quarterly/monthly figures assume an even spread of a stable annual dividend.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Annual income = shares × annual dividend per share</strong></p>
+        <p><strong>Yield = annual dividend per share ÷ price per share × 100%</strong></p>
+        <p>Quarterly = annual ÷ 4, monthly = annual ÷ 12.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>What's a good dividend yield?</h3>
+        <p>2–4% is typical for stable large-caps. Above 6% often signals risk or an unsustainable payout ratio. Compare yield against the company's sector, not just the market.</p></div>
+      <div class="faq-item"><h3>Should I reinvest dividends?</h3>
+        <p>Reinvesting (DRIP) compounds returns and is standard for growth. Reinvesting is not modeled here — this tool shows cash flow, not total return.</p></div>
+      <div class="faq-item"><h3>Are dividends taxed?</h3>
+        <p>Yes. Qualified dividends are taxed at long-term capital gains rates; ordinary dividends at income tax rates. Foreign dividends may face withholding tax.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="investment-return.html">Investment Return Calculator</a></li>
+        <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
+        <li><a href="crypto-profit.html">Crypto Profit Calculator</a></li>
+        <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SEC Investor.gov — Dividends; FINRA — Dividend Investing.</p>
+        <p>This calculator is for informational purposes only and is not investment advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/dividend-income.js"></script>
+</body>
+</html>
