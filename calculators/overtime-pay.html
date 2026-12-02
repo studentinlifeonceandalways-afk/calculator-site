@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtime Pay Calculator | CalcHub</title>
+  <meta name="description" content="Calculate weekly and annual pay including overtime at 1.5×, 2×, or a custom multiplier. Enter hourly rate, regular hours, and overtime hours." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/overtime-pay.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header"><div class="container">
+    <a href="../index.html" class="logo">CalcHub</a>
+    <nav>
+      <a href="../finance.html" class="active">Finance</a>
+      <a href="../health.html">Health</a>
+      <a href="../business.html">Business</a>
+      <a href="../realestate.html">Real Estate</a>
+      <a href="../construction.html">Construction</a>
+      <a href="../math.html">Math</a>
+      <a href="../date.html">Date</a>
+      <a href="../converter.html">Converter</a>
+      <a href="../food.html">Food</a>
+    </nav>
+  </div></header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../finance.html">Finance</a> <span>›</span>
+      <span>Overtime Pay</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Overtime Pay Calculator</h1>
+      <p class="intro">Calculate weekly and annual gross pay including overtime at the standard 1.5× rate, double time, or any multiplier you specify. Enter hourly base rate, regular hours per week, overtime hours per week, and weeks worked per year. The result shows regular pay, overtime premium, and total. It assumes non-exempt status under the Fair Labor Standards Act (FLSA) and a steady weekly pattern.</p>
+
+      <div class="field"><label for="rate">Hourly base rate ($)</label>
+        <input type="number" id="rate" placeholder="22" min="0" step="0.01" /></div>
+      <div class="field"><label for="regHours">Regular hours per week</label>
+        <input type="number" id="regHours" placeholder="40" min="0" step="0.5" /></div>
+      <div class="field"><label for="otHours">Overtime hours per week</label>
+        <input type="number" id="otHours" placeholder="5" min="0" step="0.5" /></div>
+      <div class="field"><label for="multiplier">Overtime multiplier</label>
+        <input type="number" id="multiplier" placeholder="1.5" min="1" step="0.1" /></div>
+      <div class="field"><label for="weeks">Weeks per year</label>
+        <input type="number" id="weeks" placeholder="52" min="1" max="52" step="1" /></div>
+
+      <button class="btn" data-calc="calcOvertimePay">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario: $22/hour, 40 regular + 5 OT hours at 1.5×, 52 weeks.</strong></p>
+        <ul>
+          <li>Weekly gross: <strong>$1,045</strong></li>
+          <li>Overtime premium: <strong>$165/week</strong></li>
+          <li>Annual gross: <strong>$54,340</strong></li>
+        </ul>
+        <p>Overtime adds $8,580/year over the same hours at straight time.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box"><ul>
+        <li>Assumes non-exempt (FLSA-covered) employee — salaried exempt roles typically don't get OT.</li>
+        <li>Federal OT applies after 40 hours in a workweek; some states differ (e.g., CA daily OT after 8 hours).</li>
+        <li>Assumes a steady weekly pattern; real OT fluctuates.</li>
+        <li>Gross pay only — OT is taxed at ordinary income rates, no special tax bracket.</li>
+      </ul></div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Weekly regular = rate × regular hours</strong></p>
+        <p><strong>Weekly OT = rate × multiplier × OT hours</strong></p>
+        <p><strong>Annual = (regular + OT) × weeks</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item"><h3>Is overtime taxed more than regular pay?</h3>
+        <p>No. Overtime is taxed at the same marginal rates as regular income. A bigger paycheck may push you into a higher withholding bracket, but the OT itself isn't specially taxed.</p></div>
+      <div class="faq-item"><h3>What about double time?</h3>
+        <p>Set the multiplier to 2. Some states (California) require double time after 12 hours in a day or 8+ on the 7th consecutive day. Check state rules.</p></div>
+      <div class="faq-item"><h3>Does the FLSA "40-hour" rule always apply?</h3>
+        <p>For most non-exempt workers, yes. Healthcare has an 8/80 rule. Some states (California, Colorado) require daily OT after 8 or 12 hours in addition to weekly.</p></div>
+
+      <div class="related"><h2>Related calculators</h2><ul>
+        <li><a href="hourly-to-salary.html">Hourly to Salary Calculator</a></li>
+        <li><a href="salary-to-hourly.html">Salary to Hourly Calculator</a></li>
+        <li><a href="paycheck.html">Paycheck Calculator</a></li>
+        <li><a href="income-tax.html">Income Tax Estimator</a></li>
+      </ul></div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> U.S. Department of Labor — FLSA Overtime Pay; state labor departments.</p>
+        <p>This calculator is for informational purposes only and is not tax or legal advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div></footer>
+  <script src="../js/common.js"></script>
+  <script src="../js/overtime-pay.js"></script>
+</body>
+</html>
