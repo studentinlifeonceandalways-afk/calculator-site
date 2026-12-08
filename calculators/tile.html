@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tile Calculator — Tiles, Boxes, and Cost | CalcHub</title>
+  <meta name="description" content="Estimate tile count, boxes, and cost from room size, tile dimensions, grout line, and waste. Free tile calculator with no sign-up required." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/tile.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Tile Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Tile Calculator</h1>
+      <p class="intro">This tile calculator estimates how many individual tiles, how many boxes, and what the total material cost will be for a floor or wall. It accounts for the grout line between tiles (which reduces the number of tiles needed per square foot) and adds a waste factor for cuts. Enter your surface dimensions in feet and your tile dimensions in inches to get a practical order quantity rounded up to whole boxes.</p>
+
+      <div class="field">
+        <label for="length">Surface length (ft)</label>
+        <input type="number" id="length" placeholder="10" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Surface width (ft)</label>
+        <input type="number" id="width" placeholder="12" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="tileW">Tile width (in)</label>
+        <input type="number" id="tileW" placeholder="12" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="tileH">Tile height (in)</label>
+        <input type="number" id="tileH" placeholder="12" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="grout">Grout line (in)</label>
+        <input type="number" id="grout" placeholder="0.125" min="0" step="0.005" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="tilesPerBox">Tiles per box</label>
+        <input type="number" id="tilesPerBox" placeholder="10" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerBox">Cost per box</label>
+        <input type="number" id="costPerBox" placeholder="35" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcTile">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>10 ft × 12 ft surface, 12 in × 12 in tiles, 1/8 in grout, 10% waste, 10 per box, $35 per box:</strong></p>
+        <ul>
+          <li>Surface area: <strong>120 sq ft</strong></li>
+          <li>Tiles (with grout): <strong>118</strong></li>
+          <li>Tiles with waste: <strong>130</strong></li>
+          <li>Boxes needed: <strong>13</strong></li>
+          <li>Estimated cost: <strong>$455.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Excludes subfloor prep, leveling, thinset, grout, trim, and tile edge profiles.</li>
+          <li>Assumes a single rectangular surface; add results for multiple rooms or walls.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>TileArea = (TileW + Grout) × (TileH + Grout) ÷ 144; Tiles = ⌈SurfaceArea ÷ TileArea⌉; TilesWithWaste = ⌈Tiles × (1 + Waste ÷ 100)⌉; Boxes = ⌈TilesWithWaste ÷ TilesPerBox⌉</strong></p>
+        <p>Tile dimensions and grout are in inches; the ÷144 converts square inches to square feet. Boxes are rounded up to whole boxes.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does the grout line really change how many tiles I need?</h3>
+        <p>Yes. A 1/8-inch grout line adds a small but real amount of coverage per tile, so you'll need slightly fewer tiles than the tile's bare dimensions would suggest. Larger grout lines (1/4 inch or 3/8 inch) reduce the count more noticeably.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much waste should I allow for diagonal tile?</h3>
+        <p>Use 10% for straight-lay tile and 15% for diagonal or herringbone patterns. Rooms with many corners or obstacles may need 15–20%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my surface isn't a perfect rectangle?</h3>
+        <p>Split the surface into rectangles, calculate each separately, and add the results. This calculator does not model angled walls or curved edges.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="flooring.html">Flooring Calculator</a></li>
+          <li><a href="wallpaper.html">Wallpaper Calculator</a></li>
+          <li><a href="gravel.html">Gravel Calculator</a></li>
+          <li><a href="square-footage.html">Square Footage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Tile Council of North America (TCNA) installation guidelines; manufacturer coverage rates.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/tile.js"></script>
+</body>
+</html>
