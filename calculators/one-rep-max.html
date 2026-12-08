@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One-Rep Max Calculator — Epley and Brzycki Estimates | CalcHub</title>
+  <meta name="description" content="Estimate your one-rep max from a submaximal lift using the Epley and Brzycki formulas, plus a percentage table for planning working sets." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/one-rep-max.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>One-Rep Max Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>One-Rep Max Calculator</h1>
+      <p class="intro">Your one-rep max (1RM) is the heaviest weight you can lift once with good form. Testing it directly is risky, so most lifters estimate it from a set of 3 to 10 reps. This calculator applies the Epley and Brzycki formulas to a submaximal set and returns both estimates plus their average. It also shows the weights that correspond to common training percentages. Estimates become unreliable above about 12 reps.</p>
+
+      <div class="field">
+        <label for="weight">Weight lifted (kg)</label>
+        <input type="number" id="weight" placeholder="80" min="1" max="600" step="0.5" />
+      </div>
+
+      <div class="field">
+        <label for="reps">Repetitions completed</label>
+        <input type="number" id="reps" placeholder="5" min="1" max="20" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcOneRepMax">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A lifter completes 5 reps at 80 kg on the bench press:</strong></p>
+        <ul>
+          <li>Epley estimate: <strong>93.3 kg</strong></li>
+          <li>Brzycki estimate: <strong>90.0 kg</strong></li>
+          <li>Average 1RM: <strong>91.7 kg</strong></li>
+          <li>80% of 1RM for working sets: <strong>73.3 kg</strong></li>
+        </ul>
+        <p>The two formulas diverge as reps climb. At 10 reps they typically disagree by 3–5 kg on a lift of this size.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Estimates only. Do not attempt a true 1RM without prior training, a proper warm-up, safety pins or a spotter, and good technique.</li>
+          <li>Both formulas are most accurate between 3 and 8 reps. Above 10–12 reps the error grows quickly.</li>
+          <li>Accuracy varies by exercise. Squat and deadlift estimates tend to run high; isolation exercises and upper-body presses tend to run low.</li>
+          <li>Assumes the set was taken close to technical failure. A set stopped well short of failure will overestimate the true 1RM.</li>
+          <li>Fatigue, sleep, and nutrition on the testing day all shift the result by a few percent.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Epley: 1RM = Weight × (1 + Reps ÷ 30)</strong></p>
+        <p><strong>Brzycki: 1RM = Weight × 36 ÷ (37 − Reps)</strong></p>
+        <p><strong>Average 1RM = (Epley + Brzycki) ÷ 2</strong></p>
+        <p>Both formulas model the drop in performance as reps increase. Brzycki's denominator collapses toward zero at 37 reps, which is why it becomes unstable at high rep counts. Training percentages are simply the average 1RM multiplied by the target percentage.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Which formula is more accurate?</h3>
+        <p>Neither is universally better. Epley tends to run slightly high on high-rep sets; Brzycki tends to run slightly low on low-rep sets. Averaging them reduces the error.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for any exercise?</h3>
+        <p>It works best for compound barbell lifts. For single-joint or machine exercises, treat the estimate as a rough guide only.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I actually try my estimated 1RM?</h3>
+        <p>Not without training for it. Most lifters can hit about 90–95% of their estimated 1RM on a first attempt, and the last few percent require technique work and a spotter.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How often should I retest?</h3>
+        <p>Every 6–12 weeks is typical. More frequent testing adds fatigue without much information.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="pace.html">Pace Calculator</a></li>
+          <li><a href="heart-rate-zone.html">Heart Rate Zone Calculator</a></li>
+          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Epley B, "Poundage Chart," <em>Boyd Epley Workout</em> (1985); Brzycki M, "Strength Testing — Predicting a One-Rep Max from Reps-to-Fatigue," <em>J Phys Educ Recreat Dance</em> (1993); National Strength and Conditioning Association, <em>Essentials of Strength Training and Conditioning</em>, 4th edition.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/one-rep-max.js"></script>
+</body>
+</html>
