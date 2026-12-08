@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRR / ARR Calculator — Recurring Revenue | CalcHub</title>
+  <meta name="description" content="Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/mrr-arr.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>MRR / ARR Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>MRR / ARR Calculator</h1>
+      <p class="intro">Monthly recurring revenue (MRR) and annual recurring revenue (ARR) are the core top-line metrics for subscription businesses. This calculator multiplies your subscriber count by average revenue per account (ARPA) to produce both numbers, whatever period your ARPA is entered in. It assumes a clean subscription base and does not include one-time fees, setup charges, or professional services. Use it for a snapshot; cohort-level MRR requires a billing system.</p>
+
+      <div class="field">
+        <label for="subscribers">Active subscribers</label>
+        <input type="number" id="subscribers" placeholder="500" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="arpa">Average revenue per account ($)</label>
+        <input type="number" id="arpa" placeholder="99" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="arpaPeriod">ARPA period</label>
+        <select id="arpaPeriod">
+          <option value="monthly">Monthly</option>
+          <option value="annual">Annual</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcMrrArr">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>500 subscribers at $99/month:</strong></p>
+        <ul>
+          <li>MRR: <strong>$49,500.00</strong></li>
+          <li>ARR: <strong>$594,000.00</strong></li>
+        </ul>
+        <p>If ARPA were entered as $1,188/year instead, the same MRR and ARR would result.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Excludes one-time fees, setup charges, overages, and professional services revenue.</li>
+          <li>Assumes every subscriber pays the same ARPA; real bases have tiered pricing.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Normalization convention: MRR = ARR ÷ 12, regardless of billing frequency (monthly, quarterly, annual).</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>If ARPA is monthly:</strong> MRR = Subscribers × ARPA; ARR = MRR × 12</p>
+        <p><strong>If ARPA is annual:</strong> ARR = Subscribers × ARPA; MRR = ARR ÷ 12</p>
+        <p>ARPA is average revenue per account, not per user.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should annual contracts be counted as ARR immediately?</h3>
+        <p>Yes under standard SaaS convention — annual contract value is recognized as ARR and normalized to MRR by dividing by 12, even if cash is collected upfront.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does MRR include usage-based revenue?</h3>
+        <p>Only if it's recurring and predictable. True usage overages are usually reported separately as "usage revenue" or "non-recurring."</p>
+      </div>
+      <div class="faq-item">
+        <h3>What about trials and free plans?</h3>
+        <p>Exclude them. Only paying subscribers belong in the subscriber count for MRR/ARR purposes.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="churn.html">Churn Rate Calculator</a></li>
+          <li><a href="saas-quick-ratio.html">SaaS Quick Ratio Calculator</a></li>
+          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
+          <li><a href="cac.html">Customer Acquisition Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SaaS Capital; Bessemer Venture Partners, State of the Cloud.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/mrr-arr.js"></script>
+</body>
+</html>
