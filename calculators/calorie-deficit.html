@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calorie Deficit Calculator — Daily Target for Weight Loss | CalcHub</title>
+  <meta name="description" content="Find the daily calorie target that matches your chosen weekly weight-loss or weight-gain rate, based on your BMR, activity level, and a safe rate of change." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/calorie-deficit.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Calorie Deficit Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Calorie Deficit Calculator</h1>
+      <p class="intro">This calculator converts a chosen weekly rate of weight change into a daily calorie target. It first estimates your maintenance calories from the Mifflin-St Jeor equation and an activity multiplier, then applies the standard 7,700 kcal per kilogram of body mass convention to work out how large a daily deficit or surplus you would need. It does not prescribe a diet, count macros, or account for water-weight fluctuations.</p>
+
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="age">Age (years)</label>
+        <input type="number" id="age" placeholder="35" min="1" max="120" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" placeholder="175" min="50" max="250" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" placeholder="75" min="10" max="400" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="activity">Activity level</label>
+        <select id="activity">
+          <option value="1.2">Sedentary — desk job, little exercise</option>
+          <option value="1.375">Lightly active — 1–3 workouts per week</option>
+          <option value="1.55">Moderately active — 3–5 workouts per week</option>
+          <option value="1.725">Very active — 6–7 workouts per week</option>
+          <option value="1.9">Extra active — physical job or twice-daily training</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="goal">Goal</label>
+        <select id="goal">
+          <option value="lose">Lose weight</option>
+          <option value="gain">Gain weight</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rate">Target rate (kg per week)</label>
+        <input type="number" id="rate" placeholder="0.5" min="0.1" max="1" step="0.05" />
+      </div>
+
+      <button class="btn" data-calc="calcCalorieDeficit">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 35-year-old female, 165 cm, 70 kg, moderately active, aiming to lose 0.5 kg per week:</strong></p>
+        <ul>
+          <li>BMR: <strong>1,421 kcal/day</strong></li>
+          <li>Maintenance (×1.55): <strong>2,203 kcal/day</strong></li>
+          <li>Daily deficit for 0.5 kg/week: <strong>550 kcal/day</strong></li>
+          <li>Daily target: <strong>1,653 kcal/day</strong></li>
+        </ul>
+        <p>A 1.0 kg/week goal would require a 1,100 kcal deficit and would drop this person below the 1,200 kcal/day floor, so the calculator would reject it.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uses the 7,700 kcal ≈ 1 kg of body mass convention. Real-world fat loss includes water and lean tissue, so the scale rarely moves in a straight line.</li>
+          <li>Maintenance calories are estimated from the Mifflin-St Jeor equation and a self-reported activity multiplier, both of which carry error. Track your actual weight for 2–3 weeks and adjust.</li>
+          <li>Do not go below 1,200 kcal/day (women) or 1,500 kcal/day (men) without medical supervision. The calculator throws an error if your inputs produce a target below those floors.</li>
+          <li>The sex input drives the binary BMR coefficient only. It is not valid for every body type or hormone profile.</li>
+          <li>Not appropriate during pregnancy, lactation, or recovery from illness or surgery.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + (5 male / −161 female)</strong></p>
+        <p><strong>Maintenance = BMR × activity multiplier</strong></p>
+        <p><strong>Daily change = (rate in kg per week × 7,700) ÷ 7</strong></p>
+        <p><strong>Target = Maintenance − Daily change (lose) or Maintenance + Daily change (gain)</strong></p>
+        <p>The 7,700 figure is the approximate energy stored in one kilogram of adipose tissue. Dividing by 7 spreads the weekly goal across each day.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why is my target rejected as too low?</h3>
+        <p>Targets under 1,200 kcal/day for women or 1,500 kcal/day for men risk nutrient deficiencies and metabolic adaptation. Reduce your weekly rate instead of cutting further.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is a 1 kg per week loss safe?</h3>
+        <p>For people with a lot of weight to lose it can be reasonable for a short period. For most people, 0.25–0.75 kg per week is more sustainable and preserves more lean mass.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need to hit the target every single day?</h3>
+        <p>No. What matters is the weekly average. Many people eat slightly more on training days and less on rest days and hit the same weekly total.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the scale stall in week two?</h3>
+        <p>Early weight loss includes glycogen and the water bound to it. A stall after the first week usually reflects water shifts, not a failure of the deficit.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="calorie.html">Calorie Calculator</a></li>
+          <li><a href="macro.html">Macro Calculator</a></li>
+          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Mifflin MD et al., <em>Am J Clin Nutr</em> (1990); National Institutes of Health Body Weight Planner; Wishnofsky M, "Caloric equivalents of gained or lost weight," <em>Am J Clin Nutr</em> (1958).</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/calorie-deficit.js"></script>
+</body>
+</html>
