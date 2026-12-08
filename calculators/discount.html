@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discount Calculator — Price &amp; Savings | CalcHub</title>
+  <meta name="description" content="Calculate final price, amount saved, and gross margin impact from an original price, discount percentage, and unit cost. Business discount and margin calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/discount.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Discount Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Discount Calculator</h1>
+      <p class="intro">This calculator shows what a discount actually costs you. Enter the original price, the discount percentage, and your unit cost to see the final selling price, the dollar amount saved by the customer, and how the gross margin shifts before and after the discount. It's useful for evaluating promotional pricing, negotiating with distributors, or checking whether a discount still leaves a viable margin. It does not model demand lift or volume changes.</p>
+
+      <div class="field">
+        <label for="originalPrice">Original price ($)</label>
+        <input type="number" id="originalPrice" placeholder="100" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="discountPercent">Discount (%)</label>
+        <input type="number" id="discountPercent" placeholder="20" min="0" max="100" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="unitCost">Unit cost ($)</label>
+        <input type="number" id="unitCost" placeholder="50" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcDiscount">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$100 price, 20% discount, $50 cost:</strong></p>
+        <ul>
+          <li>Final price: <strong>$80.00</strong></li>
+          <li>Amount saved: <strong>$20.00</strong></li>
+          <li>Margin before: <strong>50.00%</strong></li>
+          <li>Margin after: <strong>37.50%</strong></li>
+        </ul>
+        <p>A 20% discount drops margin by 12.5 percentage points — much more than most sellers expect.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Discount is applied to the original price only; no tax, shipping, or payment fees are included.</li>
+          <li>Margin before and after are gross margins (price minus unit cost, divided by price).</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>If unit cost is zero, margins will compute as 100% — enter real cost for meaningful margin analysis.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Final price = Original price × (1 − Discount ÷ 100)</strong></p>
+        <p><strong>Amount saved = Original price − Final price</strong></p>
+        <p>Margin % = (Price − Cost) ÷ Price × 100, computed separately before and after the discount.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why does a 20% discount drop my margin by more than 20%?</h3>
+        <p>Because margin is a ratio. A 20% price cut on a 50% margin reduces the dollar profit by 40%, and margin falls to 37.5%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for wholesale or distributor pricing?</h3>
+        <p>Yes — enter your list price as "original price" and the wholesale discount as "discount %." The margin check tells you whether the deal works.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's the maximum discount that keeps a positive margin?</h3>
+        <p>Any discount greater than (1 − Cost ÷ Price) × 100% results in a negative margin. With a $50 cost on a $100 price, a discount above 50% loses money on every unit.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+          <li><a href="markup.html">Markup Calculator</a></li>
+          <li><a href="profit-margin.html">Profit Margin Calculator</a></li>
+          <li><a href="commission.html">Commission Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard cost-plus pricing conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/discount.js"></script>
+</body>
+</html>
