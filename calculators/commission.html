@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commission Calculator — Earnings &amp; Comp | CalcHub</title>
+  <meta name="description" content="Calculate commission earned from a sale amount and commission rate, or a flat per-sale amount, plus optional annualized base salary and total compensation." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/commission.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Commission Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Commission Calculator</h1>
+      <p class="intro">This calculator computes commission earned on a sale, either as a percentage of the sale amount or as a flat fee per sale. It also accepts an optional annual base salary to show total annual compensation. Use it for quoting sales comp plans, checking a commission statement, or comparing a percentage structure against a flat-fee structure. It does not model tiered rates, clawbacks, or quota accelerators.</p>
+
+      <div class="field">
+        <label for="saleAmount">Sale amount ($)</label>
+        <input type="number" id="saleAmount" placeholder="5000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="rateType">Rate type</label>
+        <select id="rateType">
+          <option value="percent">Percent of sale</option>
+          <option value="flat">Flat per sale</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="rate">Rate (% or $ per sale)</label>
+        <input type="number" id="rate" placeholder="10" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="baseSalary">Annual base salary ($, optional)</label>
+        <input type="number" id="baseSalary" placeholder="0" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcCommission">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$5,000 sale at 10% commission, $40,000 base salary:</strong></p>
+        <ul>
+          <li>Commission earned: <strong>$500.00</strong></li>
+          <li>Base salary annualized: <strong>$40,000.00</strong></li>
+          <li>Total annual comp: <strong>$40,500.00</strong></li>
+        </ul>
+        <p>If the rate type were "flat" with a rate of $500, the result would be identical for this sale.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Single-tier commissions only; no quota accelerators, splits, or clawbacks are modeled.</li>
+          <li>Base salary is annualized and added to a single commission event. For total annual comp, add commissions across all sales.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>No payroll taxes, benefits, or deductions are included in "total annual comp."</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Percent mode:</strong> Commission = Sale amount × (Rate ÷ 100)</p>
+        <p><strong>Flat mode:</strong> Commission = Flat rate per sale</p>
+        <p>Total annual comp = Base salary + Commission (for a single sale).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Are commissions taxed like regular income?</h3>
+        <p>In the US, yes — commissions are ordinary W-2 wages and subject to income tax, FICA, and withholding. The calculator does not model taxes.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my commission is tiered?</h3>
+        <p>Run each tier as a separate calculation using the applicable rate and add the results. This calculator handles one tier per run.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should commission be calculated on gross or net sale?</h3>
+        <p>Depends on the comp plan. Most plans pay on gross sale, but some pay on net of returns or net of discounts. Check your plan document.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="markup.html">Markup Calculator</a></li>
+          <li><a href="discount.html">Discount Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard sales compensation conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/commission.js"></script>
+</body>
+</html>
