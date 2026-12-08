@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HVAC BTU Load Calculator — Sizing Estimate | CalcHub</title>
+  <meta name="description" content="Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/hvac-btu-load.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>HVAC BTU Load Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>HVAC BTU Load Calculator</h1>
+      <p class="intro">This tool gives a rough heating and cooling BTU estimate for a home or room, based on conditioned area, ceiling height, a climate factor (BTU per square foot for your region), insulation quality, and the number of windows. It is a simplified approximation — NOT an ACCA Manual J load calculation — and should be treated only as a sanity check before you contact an HVAC contractor. Oversizing and undersizing both cause real comfort and efficiency problems.</p>
+
+      <div class="field">
+        <label for="area">Conditioned area (sq ft)</label>
+        <input type="number" id="area" placeholder="1500" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="ceiling">Ceiling height (ft)</label>
+        <input type="number" id="ceiling" placeholder="8" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="climate">Climate factor (BTU per sq ft)</label>
+        <input type="number" id="climate" placeholder="30" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="insulation">Insulation quality</label>
+        <select id="insulation">
+          <option value="1.15">Poor</option>
+          <option value="1.00" selected>Average</option>
+          <option value="0.90">Good</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="windows">Number of windows</label>
+        <input type="number" id="windows" placeholder="10" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcHvacBtuLoad">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>1,500 sq ft, 8 ft ceilings, 30 BTU/sq ft, average insulation, 10 windows:</strong></p>
+        <ul>
+          <li>Base BTU: <strong>45,000</strong></li>
+          <li>Ceiling adjustment: <strong>1.00×</strong></li>
+          <li>Insulation adjustment: <strong>1.00×</strong></li>
+          <li>Window add: <strong>10,000 BTU</strong></li>
+          <li>Adjusted BTU: <strong>55,000</strong></li>
+          <li>Recommended tonnage: <strong>4.58 tons</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Simplified area-and-climate estimate; NOT a Manual J load calculation.</li>
+          <li>Does not model window U-values, duct losses, infiltration, or orientation.</li>
+          <li>Oversizing and undersizing both cause problems — confirm with an ACCA-certified contractor.</li>
+          <li>Climate factor varies widely by region; use a figure from your local utility or HVAC contractor, not a generic value.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>BaseBTU = Area × ClimateFactor; CeilingFactor = CeilingHeight ÷ 8; Adjusted = BaseBTU × CeilingFactor × InsulationFactor + Windows × 1,000; Tons = Adjusted ÷ 12,000</strong></p>
+        <p>Area in square feet, climate factor in BTU per square foot, ceiling in feet, windows counted individually. Insulation factor from the select (1.15 poor, 1.00 average, 0.90 good).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a ton of cooling?</h3>
+        <p>One ton of cooling equals 12,000 BTU per hour. A 3-ton unit removes about 36,000 BTU per hour. Sizing is normally based on a Manual J calculation, not just square footage.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why isn't this a Manual J calculation?</h3>
+        <p>ACCA Manual J accounts for wall and window U-values, orientation, infiltration, duct losses, and internal gains. This tool uses a simplified multiplier so it can run in a browser without live data — accurate enough to spot large imbalances, not to size a system.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What climate factor should I use?</h3>
+        <p>Common ranges are 20–25 BTU/sq ft for mild climates, 30–35 for moderate, and 40–50 for hot climates. Your HVAC contractor or local utility can provide a locally calibrated number.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="insulation.html">Insulation Calculator</a></li>
+          <li><a href="electrical-load.html">Electrical Load Calculator</a></li>
+          <li><a href="solar-panel-savings.html">Solar Panel Savings Calculator</a></li>
+          <li><a href="square-footage.html">Square Footage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> ACCA Manual J (simplified approximation — not a Manual J calculation).</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/hvac-btu-load.js"></script>
+</body>
+</html>
