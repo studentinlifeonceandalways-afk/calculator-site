@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flooring Calculator — Boxes and Cost | CalcHub</title>
+  <meta name="description" content="Estimate flooring area, boxes needed, and total cost from room length, width, waste factor, and coverage per box. Free calculator, no sign-up required." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/flooring.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Flooring Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Flooring Calculator</h1>
+      <p class="intro">This flooring calculator estimates how much floor area you need to cover, how many boxes of flooring to buy after waste, and what the material will cost. Enter the room's length and width, the manufacturer's coverage per box, and your local price. Waste is added to cover cuts, offcuts, and future repairs. It works for laminate, vinyl plank, engineered hardwood, and similar boxed flooring sold by square-foot coverage.</p>
+
+      <div class="field">
+        <label for="length">Room length (ft)</label>
+        <input type="number" id="length" placeholder="12" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Room width (ft)</label>
+        <input type="number" id="width" placeholder="15" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="coverage">Coverage per box (sq ft)</label>
+        <input type="number" id="coverage" placeholder="20" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="costPerBox">Cost per box</label>
+        <input type="number" id="costPerBox" placeholder="45" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcFlooring">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>12 ft × 15 ft room, 10% waste, 20 sq ft per box, $45 per box:</strong></p>
+        <ul>
+          <li>Floor area: <strong>180 sq ft</strong></li>
+          <li>Area with waste: <strong>198 sq ft</strong></li>
+          <li>Boxes needed: <strong>10</strong></li>
+          <li>Estimated cost: <strong>$450.00</strong></li>
+        </ul>
+        <p>Rounded up to whole boxes, so you never run short mid-installation.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Excludes subfloor preparation, leveling compound, trim, underlayment, and transition strips.</li>
+          <li>Assumes a single rectangular room; multiply or add results for multiple rooms.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Area = Length × Width; AreaWithWaste = Area × (1 + Waste ÷ 100); Boxes = ⌈AreaWithWaste ÷ CoveragePerBox⌉; Cost = Boxes × CostPerBox</strong></p>
+        <p>Length and width are in feet, coverage is in square feet per box, waste is a percentage, and cost is per box. Boxes are rounded up because flooring cannot be purchased in fractional boxes.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What waste percentage should I use for flooring?</h3>
+        <p>Most installers recommend 10% for straightforward rectangular rooms, 15% for diagonal layouts or rooms with many corners, and up to 20% for herringbone or complex patterns. Keeping spare planks is also useful for future repairs.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I measure in feet or inches?</h3>
+        <p>This calculator expects feet. Convert inches to feet by dividing by 12. For an L-shaped room, split it into two rectangles and add the areas.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include underlayment?</h3>
+        <p>No. Underlayment is usually sold separately per square foot or per roll, so add it manually to the total cost.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="tile.html">Tile Calculator</a></li>
+          <li><a href="wallpaper.html">Wallpaper Calculator</a></li>
+          <li><a href="square-footage.html">Square Footage Calculator</a></li>
+          <li><a href="lumber.html">Lumber Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Manufacturer coverage rates; standard waste-factor convention.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/flooring.js"></script>
+</body>
+</html>
