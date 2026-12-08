@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Improvement ROI Calculator | CalcHub</title>
+  <meta name="description" content="Estimate return on investment for a home improvement project from project cost, value added, and optional hold period." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/home-improvement-roi.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Home Improvement ROI Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Home Improvement ROI Calculator</h1>
+      <p class="intro">This calculator estimates the return on investment for a home improvement project using the classic cost-vs-value method: how much the project adds to the home's appraised or resale value, divided by what it cost. It reports ROI as a percentage, net gain in dollars, and — if you enter a holding period — an annualized ROI. Results vary widely by market and project quality; use the output to compare projects, not as a promise of resale value.</p>
+
+      <div class="field">
+        <label for="projectCost">Project cost</label>
+        <input type="number" id="projectCost" placeholder="25000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="valueAdded">Value added to home</label>
+        <input type="number" id="valueAdded" placeholder="20000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="years">Years held (optional)</label>
+        <input type="number" id="years" placeholder="0" min="0" step="0.5" />
+      </div>
+
+      <button class="btn" data-calc="calcHomeImprovementRoi">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$25,000 kitchen remodel, $20,000 added value, held 10 years:</strong></p>
+        <ul>
+          <li>ROI: <strong>−20.00%</strong></li>
+          <li>Net gain: <strong>−$5,000.00</strong></li>
+          <li>Annualized ROI: <strong>−2.21%</strong></li>
+        </ul>
+        <p>Negative ROI is common for high-end remodels; cost-vs-value surveys often show only partial recovery at resale.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>ROI is cost versus appraised or resale value added, not versus enjoyment or energy savings.</li>
+          <li>Results vary widely by market, neighborhood, and project quality.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>ROI = (ValueAdded − ProjectCost) ÷ ProjectCost × 100; NetGain = ValueAdded − ProjectCost; AnnualizedROI = (ValueAdded ÷ ProjectCost)^(1 ÷ Years) − 1 when Years &gt; 0</strong></p>
+        <p>Values in the same currency; years may be fractional. Annualized ROI is a compound growth rate, not a simple division.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What ROI should I expect from a remodel?</h3>
+        <p>Cost-vs-value surveys usually show national averages between 50% and 80% for major remodels, with some projects (like garage door replacement or minor kitchen updates) recovering more. Your local market can differ significantly.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include energy savings in the ROI?</h3>
+        <p>Only if you're comparing projects that differ mainly in operating cost. This calculator's ROI is purely resale value versus cost, which keeps the comparison consistent across project types.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does annualized ROI mean?</h3>
+        <p>It converts total ROI over a multi-year holding period into an equivalent per-year compound rate. A 20% total gain over 10 years is roughly a 1.8% annualized gain, not 2% per year.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="solar-panel-savings.html">Solar Panel Savings Calculator</a></li>
+          <li><a href="roofing.html">Roofing Calculator</a></li>
+          <li><a href="flooring.html">Flooring Calculator</a></li>
+          <li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard ROI convention; cost-vs-value survey methodology.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/home-improvement-roi.js"></script>
+</body>
+</html>
