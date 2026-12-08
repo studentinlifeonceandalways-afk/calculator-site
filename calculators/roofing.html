@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roofing Calculator — Squares and Cost | CalcHub</title>
+  <meta name="description" content="Estimate roof area, squares, and material cost from footprint, roof pitch, waste, and price per square. Free roofing calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/roofing.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Roofing Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Roofing Calculator</h1>
+      <p class="intro">Roofing materials are sold by the "square," where one square covers 100 square feet of roof surface. Because a pitched roof has more surface area than the building's footprint, this calculator first applies a pitch multiplier based on the rise per 12 inches of run, then converts to squares and applies your waste factor and price. Use it to estimate shingles, underlayment, and similar roofing materials by the square.</p>
+
+      <div class="field">
+        <label for="length">Footprint length (ft)</label>
+        <input type="number" id="length" placeholder="40" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Footprint width (ft)</label>
+        <input type="number" id="width" placeholder="30" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="pitch">Roof pitch (rise per 12)</label>
+        <input type="number" id="pitch" placeholder="6" min="0" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerSquare">Cost per square</label>
+        <input type="number" id="costPerSquare" placeholder="400" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcRoofing">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>40 ft × 30 ft footprint, 6/12 pitch, 10% waste, $400 per square:</strong></p>
+        <ul>
+          <li>Pitch multiplier: <strong>1.118</strong></li>
+          <li>Roof area: <strong>1,341.64 sq ft</strong></li>
+          <li>Squares: <strong>13.42</strong></li>
+          <li>Squares with waste: <strong>14.76</strong></li>
+          <li>Estimated cost: <strong>$5,903.12</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Does not account for decking repair, flashing, ventilation, tear-off layers, or ice-and-water shield requirements.</li>
+          <li>Assumes a simple gable roof over a rectangular footprint; complex roofs with hips, valleys, and dormers need more material.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>PitchMultiplier = √(144 + Pitch²) ÷ 12; RoofArea = FootprintArea × PitchMultiplier; Squares = ⌈(RoofArea ÷ 100) × (1 + Waste ÷ 100)⌉; Cost = Squares × CostPerSquare</strong></p>
+        <p>Footprint in square feet; pitch entered as rise per 12 inches of run. One square = 100 square feet of roof surface.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What does "per square" mean in roofing?</h3>
+        <p>One roofing square equals 100 square feet of roof surface. Shingles, underlayment, and some flashing are typically priced by the square, so contractors quote in squares rather than raw square feet.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does pitch matter?</h3>
+        <p>A steeper roof has more surface area than the same footprint at a lower pitch, so it needs more shingles and underlayment. The pitch multiplier adjusts the footprint area to the actual roof area.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I order waste on top of squares?</h3>
+        <p>Yes. Standard waste is 10% for a simple gable roof, 15% for a hip roof, and 20% or more for complex roofs with multiple valleys and dormers.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="lumber.html">Lumber Calculator</a></li>
+          <li><a href="decking.html">Decking Calculator</a></li>
+          <li><a href="insulation.html">Insulation Calculator</a></li>
+          <li><a href="home-improvement-roi.html">Home Improvement ROI Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Roofing square = 100 sq ft; pitch-multiplier convention.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/roofing.js"></script>
+</body>
+</html>
