@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Airbnb Income Calculator | CalcHub</title>
+  <meta name="description" content="Estimate gross and net short-term rental income from nightly rate, occupancy, cleaning fees, platform fee percentage, and monthly carrying costs." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/airbnb-income.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Airbnb Income</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Airbnb Income Calculator</h1>
+      <p class="intro">Short-term rental income is driven by three numbers: nightly rate, occupancy, and how many nights the property is actually available. Cleaning fees add revenue per stay but also reset between guests, and platform commissions take a slice of the gross. This calculator estimates gross booking revenue, subtracts platform fees and monthly carrying costs, and returns annual and monthly net income.</p>
+
+      <div class="field">
+        <label for="rate">Average nightly rate</label>
+        <input type="number" id="rate" placeholder="180" min="0" step="5" />
+      </div>
+      <div class="field">
+        <label for="nightsAvail">Nights available per year</label>
+        <input type="number" id="nightsAvail" placeholder="300" min="1" max="365" step="1" />
+      </div>
+      <div class="field">
+        <label for="occupancy">Occupancy rate (%)</label>
+        <input type="number" id="occupancy" placeholder="65" min="0" max="100" step="1" />
+      </div>
+      <div class="field">
+        <label for="cleaning">Cleaning fee per stay</label>
+        <input type="number" id="cleaning" placeholder="75" min="0" step="5" />
+      </div>
+      <div class="field">
+        <label for="avgStay">Average nights per stay</label>
+        <input type="number" id="avgStay" placeholder="4" min="1" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="platformFee">Platform fee (%)</label>
+        <input type="number" id="platformFee" placeholder="3" min="0" max="100" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="monthlyCost">Monthly carrying costs</label>
+        <input type="number" id="monthlyCost" placeholder="1600" min="0" step="50" />
+      </div>
+
+      <button class="btn" data-calc="calcAirbnbIncome">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$180 nightly rate, 300 nights available, 65% occupancy, $75 cleaning, 4-night stays, 3% platform fee, $1,600 monthly costs:</strong></p>
+        <ul>
+          <li>Occupied nights: <strong>195</strong></li>
+          <li>Gross booking revenue: <strong>$38,475.00</strong></li>
+          <li>Net annual income: <strong>$18,020.75</strong></li>
+          <li>Net monthly average: <strong>$1,501.73</strong></li>
+        </ul>
+        <p>Cleaning fees appear in both gross and net because they are paid by guests but consumed by turnover labor.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Local short-term rental regulations, licensing, occupancy caps, and lodging taxes are not modeled — these can eliminate or heavily tax the income.</li>
+          <li>Cleaning fees are treated as revenue; the actual cleaning labor cost should be included in monthly carrying costs.</li>
+          <li>Utilities, supplies, damage, and property tax are only included to the extent you enter them in monthly carrying costs.</li>
+          <li>Occupancy is applied evenly across available nights; real demand is seasonal and weekend-weighted.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Occupied nights = Nights available × Occupancy % ÷ 100</strong></p>
+        <p><strong>Stays = Occupied nights ÷ Average nights per stay</strong></p>
+        <p><strong>Gross revenue = (Nightly rate × Occupied nights) + (Cleaning fee × Stays)</strong></p>
+        <p><strong>Net annual income = Gross revenue × (1 − Platform fee % ÷ 100) − (Monthly costs × 12)</strong></p>
+        <p>Net monthly average is the annual figure divided by 12.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What occupancy rate is realistic?</h3>
+        <p>Mature listings in strong markets often run 60–75%. New listings typically start lower for the first few months while reviews accumulate, so model your first year conservatively.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is the platform fee my only cost?</h3>
+        <p>No. Hosts also pay cleaning turnover, supplies, utilities, insurance, lodging taxes, and management fees if they use a co-host. Those belong in monthly carrying costs.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I count cleaning fees as income?</h3>
+        <p>They are guest revenue, but they are largely offset by turnover labor. Counting them in gross while also including cleaning cost in monthly expenses gives the most accurate net.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="landlord-cash-flow.html">Landlord Cash Flow Calculator</a></li>
+          <li><a href="cash-on-cash-return.html">Cash-on-Cash Return Calculator</a></li>
+          <li><a href="rental-yield.html">Rental Yield Calculator</a></li>
+          <li><a href="cap-rate.html">Cap Rate Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Platform fee schedules — verify current rates</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/airbnb-income.js"></script>
+</body>
+</html>
