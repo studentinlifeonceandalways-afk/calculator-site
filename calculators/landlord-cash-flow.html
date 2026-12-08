@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landlord Cash Flow Calculator | CalcHub</title>
+  <meta name="description" content="Calculate monthly and annual net rental cash flow from rent, vacancy allowance, operating expenses, and your mortgage payment, plus net operating income." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/landlord-cash-flow.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Landlord Cash Flow</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Landlord Cash Flow Calculator</h1>
+      <p class="intro">Rental cash flow is what remains after vacancy, operating expenses, and the mortgage are paid. The number most landlords quote is gross rent; the number that matters is net cash flow, because a property can look profitable and still drain your bank account. This calculator applies a vacancy allowance, deducts monthly operating expenses, subtracts your mortgage payment, and shows both net operating income and annual cash flow.</p>
+
+      <div class="field">
+        <label for="rent">Monthly rent</label>
+        <input type="number" id="rent" placeholder="2200" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="vacancy">Vacancy and credit loss (%)</label>
+        <input type="number" id="vacancy" placeholder="5" min="0" max="100" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="opex">Monthly operating expenses</label>
+        <input type="number" id="opex" placeholder="550" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="mortgage">Monthly mortgage payment (PITI)</label>
+        <input type="number" id="mortgage" placeholder="1400" min="0" step="50" />
+      </div>
+
+      <button class="btn" data-calc="calcLandlordCashFlow">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$2,200 rent, 5% vacancy, $550 monthly expenses, $1,400 mortgage:</strong></p>
+        <ul>
+          <li>Effective annual rent: <strong>$25,080.00</strong></li>
+          <li>Annual net operating income: <strong>$18,480.00</strong></li>
+          <li>Annual cash flow: <strong>$1,680.00</strong></li>
+          <li>Monthly cash flow: <strong>$140.00</strong></li>
+        </ul>
+        <p>Thin but positive — a single major repair would push this property negative for the year.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Operating expenses should include property tax, insurance, management, maintenance, HOA dues, and utilities you pay — but not the mortgage.</li>
+          <li>Capital expenditure reserves (roof, HVAC, flooring) are not modeled here; setting aside 5–10% of rent is a common convention.</li>
+          <li>Tax treatment, depreciation, and mortgage interest deductibility are not modeled.</li>
+          <li>Vacancy is applied as a flat percentage of the year; actual turnover is lumpy and seasonal.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Effective annual rent = Monthly rent × 12 × (1 − Vacancy % ÷ 100)</strong></p>
+        <p><strong>Net operating income = Effective annual rent − (Monthly operating expenses × 12)</strong></p>
+        <p><strong>Annual cash flow = NOI − (Monthly mortgage payment × 12)</strong></p>
+        <p><strong>Monthly cash flow = Annual cash flow ÷ 12</strong></p>
+        <p>NOI is the pre-financing metric used for cap rate; cash flow is the post-financing figure that hits your account.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What counts as an operating expense?</h3>
+        <p>Anything required to keep the property rented and functioning: taxes, insurance, repairs, management, HOA, landscaping, and utilities you cover. Debt service and capital improvements are separate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much vacancy should I assume?</h3>
+        <p>5–8% is typical for stable residential markets, translating to roughly three to four weeks vacant per year. High-turnover or student markets often warrant more.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my cash flow lower than my NOI?</h3>
+        <p>Because NOI excludes the mortgage. Once principal and interest are deducted, what remains is cash flow — and with high leverage it can be small or negative even on a solid property.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="airbnb-income.html">Airbnb Income Calculator</a></li>
+          <li><a href="cash-on-cash-return.html">Cash-on-Cash Return Calculator</a></li>
+          <li><a href="rental-yield.html">Rental Yield Calculator</a></li>
+          <li><a href="cap-rate.html">Cap Rate Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard net operating income convention</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/landlord-cash-flow.js"></script>
+</body>
+</html>
