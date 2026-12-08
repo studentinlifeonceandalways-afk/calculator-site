@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pace Calculator — Running Pace, Speed, and Split Time | CalcHub</title>
+  <meta name="description" content="Convert a distance and finish time into running pace per kilometre and per mile, plus average speed in km/h and mph. Works for any race distance." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/pace.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Pace Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Pace Calculator</h1>
+      <p class="intro">Enter a distance and a finish time to get your average running pace in minutes per kilometre and per mile, plus your average speed in km/h and mph. This is useful for planning race splits, checking whether a training run hit its target, or converting a treadmill speed into an outdoor pace. It gives an average over the whole distance — it does not model hills, wind, or negative splits.</p>
+
+      <div class="field">
+        <label for="distance">Distance (km)</label>
+        <input type="number" id="distance" placeholder="10" min="0.1" max="500" step="0.01" />
+      </div>
+
+      <div class="field">
+        <label for="hours">Time — hours</label>
+        <input type="number" id="hours" placeholder="0" min="0" max="48" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="minutes">Time — minutes</label>
+        <input type="number" id="minutes" placeholder="50" min="0" max="59" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="seconds">Time — seconds</label>
+        <input type="number" id="seconds" placeholder="0" min="0" max="59" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcPace">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 10 km run completed in 50 minutes:</strong></p>
+        <ul>
+          <li>Pace: <strong>5:00 per km</strong></li>
+          <li>Pace: <strong>8:03 per mile</strong></li>
+          <li>Average speed: <strong>12.00 km/h</strong> (7.46 mph)</li>
+        </ul>
+        <p>To break 45 minutes for the same 10 km, you would need a pace of 4:30 per km, or about 13.33 km/h.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Reports an average across the whole distance. Real races and runs vary with terrain, wind, and fatigue.</li>
+          <li>Assumes a measured, accurate distance. GPS watches typically read 1–3% long on winding courses.</li>
+          <li>Does not predict race times from training paces — that requires a model such as Riegel's formula and recent race data.</li>
+          <li>Treadmill distance is not equivalent to outdoor distance at the same speed because of belt-driven differences in effort.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Total time (minutes) = hours × 60 + minutes + seconds ÷ 60</strong></p>
+        <p><strong>Pace per km = Total time ÷ Distance in km</strong></p>
+        <p><strong>Speed (km/h) = Distance ÷ (Total time ÷ 60)</strong></p>
+        <p><strong>Pace per mile = Pace per km × 1.60934</strong></p>
+        <p>Pace is the reciprocal of speed, expressed in minutes and seconds rather than in kilometres per hour. Converting to mile pace multiplies by the 1.60934 km-per-mile factor.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a good pace?</h3>
+        <p>It depends entirely on your fitness and the distance. A recreational 5K runner might average 6:00 per km; a competitive marathoner might hold 4:00 per km for 42 km.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my watch pace different from this?</h3>
+        <p>Watches calculate instantaneous and smoothed pace, which jumps around. This calculator gives the average across the whole run, which is what race results are based on.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I convert treadmill speed to pace?</h3>
+        <p>Enter the treadmill distance and time. A treadmill set to 12 km/h for 50 minutes covers 10 km, giving a 5:00/km pace.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for cycling or swimming?</h3>
+        <p>You can, but the units are less conventional. Cycling usually uses km/h and swimming uses time per 100 m, which is a different calculation.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="heart-rate-zone.html">Heart Rate Zone Calculator</a></li>
+          <li><a href="one-rep-max.html">One-Rep Max Calculator</a></li>
+          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
+          <li><a href="water-intake.html">Water Intake Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> International Association of Athletics Federations competition regulations on distance measurement; American College of Sports Medicine, <em>ACSM's Guidelines for Exercise Testing and Prescription</em>, 11th edition.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/pace.js"></script>
+</body>
+</html>
