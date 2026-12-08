@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaaS Quick Ratio Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the SaaS Quick Ratio from new and expansion MRR versus churned and contraction MRR. A growth-efficiency benchmark for subscription businesses." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/saas-quick-ratio.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>SaaS Quick Ratio Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>SaaS Quick Ratio Calculator</h1>
+      <p class="intro">The SaaS Quick Ratio measures how efficiently a subscription business converts growth investment into net new recurring revenue. It divides the MRR you add (new + expansion) by the MRR you lose (churn + contraction). A ratio above 4 indicates strong, efficient growth; a ratio below 1 means you are shrinking. Enter the four MRR components for the period and get the ratio. It does not adjust for seasonality or one-time revenue.</p>
+
+      <div class="field">
+        <label for="newMrr">New MRR ($)</label>
+        <input type="number" id="newMrr" placeholder="20000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="expansionMrr">Expansion MRR ($)</label>
+        <input type="number" id="expansionMrr" placeholder="5000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="churnedMrr">Churned MRR ($)</label>
+        <input type="number" id="churnedMrr" placeholder="6000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="contractionMrr">Contraction MRR ($)</label>
+        <input type="number" id="contractionMrr" placeholder="1500" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcSaasQuickRatio">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>New $20,000, expansion $5,000, churned $6,000, contraction $1,500:</strong></p>
+        <ul>
+          <li>SaaS Quick Ratio: <strong>3.33</strong></li>
+        </ul>
+        <p>That's (20,000 + 5,000) ÷ (6,000 + 1,500) = 3.33 — solid growth but below the 4.0 benchmark.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>All four inputs are MRR values for the same period.</li>
+          <li>New MRR is from new customers; expansion is from existing customers upgrading; contraction is existing customers downgrading; churn is lost accounts.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>One-time fees and services revenue are excluded from all components.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Quick Ratio = (New MRR + Expansion MRR) ÷ (Churned MRR + Contraction MRR)</strong></p>
+        <p>The numerator is gross MRR added; the denominator is gross MRR lost. The ratio tells you how many dollars of growth you get per dollar of loss.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What's a good Quick Ratio?</h3>
+        <p>Above 4 is strong. Between 2 and 4 is healthy. Between 1 and 2 is slow growth. Below 1 means the business is contracting.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is this different from net revenue retention?</h3>
+        <p>NRR measures expansion within the existing customer base only. The Quick Ratio combines new and expansion growth against total losses.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include reactivations?</h3>
+        <p>Common practice is to count reactivations as new MRR. Just be consistent period over period.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mrr-arr.html">MRR / ARR Calculator</a></li>
+          <li><a href="churn.html">Churn Rate Calculator</a></li>
+          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
+          <li><a href="cac.html">Customer Acquisition Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SaaS Capital; Bessemer Venture Partners, State of the Cloud.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/saas-quick-ratio.js"></script>
+</body>
+</html>
