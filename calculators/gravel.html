@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravel Calculator — Cubic Yards and Tons | CalcHub</title>
+  <meta name="description" content="Estimate gravel volume in cubic yards, weight in tons, and total cost from length, width, depth, and density. Free and no sign-up." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/gravel.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Gravel Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Gravel Calculator</h1>
+      <p class="intro">This gravel calculator estimates how much gravel you need for a driveway, path, drainage bed, or sub-base. Enter length, width, and depth to get cubic yards, then use your supplier's density (tons per cubic yard) to convert to tons. A waste factor accounts for compaction and settling. Because delivered volume compresses under traffic and rain, ordering a bit over the calculated amount is standard practice.</p>
+
+      <div class="field">
+        <label for="length">Length (ft)</label>
+        <input type="number" id="length" placeholder="20" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Width (ft)</label>
+        <input type="number" id="width" placeholder="30" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="depth">Depth (in)</label>
+        <input type="number" id="depth" placeholder="4" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="density">Density (tons per cubic yard)</label>
+        <input type="number" id="density" placeholder="1.4" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="5" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerTon">Cost per ton</label>
+        <input type="number" id="costPerTon" placeholder="50" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcGravel">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>20 ft × 30 ft area, 4 in deep, 1.4 tons per cubic yard, 5% waste, $50 per ton:</strong></p>
+        <ul>
+          <li>Volume: <strong>7.41 cubic yards</strong></li>
+          <li>Weight: <strong>10.37 tons</strong></li>
+          <li>With waste: <strong>10.89 tons</strong></li>
+          <li>Estimated cost: <strong>$544.44</strong></li>
+        </ul>
+        <p>Compaction will reduce the delivered volume, so order slightly over.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Compaction and settling reduce delivered volume; order 5–10% over the calculated amount.</li>
+          <li>Density varies by aggregate type (crushed stone, pea gravel, and river rock differ). Confirm your supplier's density.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>CuFt = Length × Width × (Depth ÷ 12); CuYd = CuFt ÷ 27; Tons = CuYd × Density × (1 + Waste ÷ 100); Cost = Tons × CostPerTon</strong></p>
+        <p>Length and width in feet, depth in inches, density in tons per cubic yard. Cost is per ton.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How deep should a gravel driveway be?</h3>
+        <p>A residential driveway typically uses a 4–6 inch base layer of crushed stone, sometimes with a 2–3 inch top layer of smaller gravel. Check with your local supplier or contractor for your soil and traffic conditions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is density needed?</h3>
+        <p>Gravel is usually sold by the ton, while you measure by volume. Density (tons per cubic yard) is the bridge between the two. A cubic yard of pea gravel weighs less than a cubic yard of crushed stone.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does compaction matter?</h3>
+        <p>Yes. Delivered gravel is loose; after compaction it takes up less volume. The 5–10% waste factor covers this and normal loss during spreading.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mulch.html">Mulch Calculator</a></li>
+          <li><a href="topsoil.html">Topsoil Calculator</a></li>
+          <li><a href="asphalt.html">Asphalt Calculator</a></li>
+          <li><a href="concrete.html">Concrete Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Supplier density and coverage schedules; standard cubic-yard convention.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/gravel.js"></script>
+</body>
+</html>
