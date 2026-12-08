@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Macro Calculator — Protein, Carbs, and Fat in Grams | CalcHub</title>
+  <meta name="description" content="Split a daily calorie target into grams of protein, carbohydrate, and fat using a balanced, high-protein, low-carb, endurance, or ketogenic ratio." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/macro.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Macro Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Macro Calculator</h1>
+      <p class="intro">This calculator turns a daily calorie number into grams of protein, carbohydrate, and fat for five common macronutrient splits. Enter the calorie target you already decided on — from the calorie deficit calculator, for example — and choose the split that matches your training and preferences. It shows the calorie contribution of each macro so you can see exactly where the percentages land. It does not evaluate whether a split is appropriate for you.</p>
+
+      <div class="field">
+        <label for="calories">Daily calorie target (kcal)</label>
+        <input type="number" id="calories" placeholder="2000" min="500" max="8000" step="10" />
+      </div>
+
+      <div class="field">
+        <label for="split">Macronutrient split</label>
+        <select id="split">
+          <option value="balanced">Balanced — 30% protein / 40% carbs / 30% fat</option>
+          <option value="highprotein">High protein — 40% protein / 30% carbs / 30% fat</option>
+          <option value="lowcarb">Low carb — 25% protein / 40% carbs / 35% fat</option>
+          <option value="endurance">Endurance — 25% protein / 55% carbs / 20% fat</option>
+          <option value="keto">Ketogenic — 25% protein / 5% carbs / 70% fat</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcMacro">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>2,000 kcal per day on a balanced 30/40/30 split:</strong></p>
+        <ul>
+          <li>Protein: <strong>150 g</strong> (600 kcal)</li>
+          <li>Carbohydrate: <strong>200 g</strong> (800 kcal)</li>
+          <li>Fat: <strong>67 g</strong> (600 kcal)</li>
+        </ul>
+        <p>Switching the same 2,000 kcal to a ketogenic 25/5/70 split gives roughly 125 g protein, 25 g carbs, and 156 g fat.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uses the Atwater factors: 4 kcal per gram of protein, 4 kcal per gram of carbohydrate, 9 kcal per gram of fat. Alcohol (7 kcal/g) and fibre are not modelled.</li>
+          <li>Percentages are a starting point, not a prescription. Individual protein needs depend on body weight and training status — see the protein intake calculator.</li>
+          <li>Ketogenic and very-low-carb splits can be inappropriate for some medical conditions and for endurance athletes. Discuss with a clinician or registered dietitian.</li>
+          <li>Gram targets are rounded to whole grams, so the three totals may not sum to exactly the calorie input.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Protein grams = (Calories × Protein%) ÷ 4</strong></p>
+        <p><strong>Carb grams = (Calories × Carb%) ÷ 4</strong></p>
+        <p><strong>Fat grams = (Calories × Fat%) ÷ 9</strong></p>
+        <p>Protein and carbohydrate supply roughly 4 kcal per gram; fat supplies roughly 9 kcal per gram. Multiplying the calorie target by each percentage gives the calories allocated to that macro, and dividing by its kcal-per-gram value gives the gram target.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Which split should I pick?</h3>
+        <p>Most recreational lifters do well on 1.6–2.2 g of protein per kg of body weight with the remainder split between carbs and fat according to preference. Endurance athletes generally benefit from a higher carbohydrate share.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the percentage split matter more than total calories?</h3>
+        <p>Total calories drive weight change; the split affects body composition, satiety, and training performance. Hit your calorie and protein targets first, then distribute the rest.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do the grams not add up to the exact calorie total?</h3>
+        <p>Each macro is rounded to a whole gram, and whole grams of protein and carbs are worth 4 kcal each. The rounding difference is typically under 20 kcal.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is keto right for me?</h3>
+        <p>Ketogenic diets can be effective for some people, but they require medical supervision if you have diabetes, kidney disease, or a history of disordered eating, and they can impair high-intensity performance.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="calorie.html">Calorie Calculator</a></li>
+          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
+          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Institute of Medicine, <em>Dietary Reference Intakes for Energy, Carbohydrate, Fiber, Fat, Fatty Acids</em> (2005); National Institutes of Health Office of Dietary Supplements macronutrient fact sheets.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/macro.js"></script>
+</body>
+</html>
