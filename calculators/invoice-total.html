@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Total Calculator — Subtotal to Total | CalcHub</title>
+  <meta name="description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/invoice-total.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Invoice Total Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Invoice Total Calculator</h1>
+      <p class="intro">This calculator builds a final invoice total from a subtotal, an optional discount, a tax rate, and shipping charges. It applies the discount to the subtotal first, then applies tax to the discounted amount, then adds shipping — the sequence most jurisdictions and accounting systems expect. Use it to double-check invoices, model pricing, or train staff. It does not generate invoice documents, numbers, or customer records.</p>
+
+      <div class="field">
+        <label for="subtotal">Subtotal ($)</label>
+        <input type="number" id="subtotal" placeholder="1000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="discountPercent">Discount (%)</label>
+        <input type="number" id="discountPercent" placeholder="10" min="0" max="100" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="taxRate">Tax rate (%)</label>
+        <input type="number" id="taxRate" placeholder="8" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="shipping">Shipping ($)</label>
+        <input type="number" id="shipping" placeholder="25" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcInvoiceTotal">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$1,000 subtotal, 10% discount, 8% tax, $25 shipping:</strong></p>
+        <ul>
+          <li>Discount: <strong>$100.00</strong></li>
+          <li>Tax on $900: <strong>$72.00</strong></li>
+          <li>Invoice total: <strong>$997.00</strong></li>
+        </ul>
+        <p>Tax is applied to the discounted subtotal, not the original. Shipping is added after tax.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+          <li>Tax is applied after discount. Some jurisdictions tax shipping; this calculator assumes shipping is not taxed.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>This tool does not store, transmit, or generate invoice numbers, payee names, or customer data — only numerical components.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Discount = Subtotal × (Discount % ÷ 100)</strong></p>
+        <p><strong>Tax = (Subtotal − Discount) × (Tax rate ÷ 100)</strong></p>
+        <p><strong>Total = Subtotal − Discount + Tax + Shipping</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should tax be calculated before or after discount?</h3>
+        <p>After discount in most jurisdictions — the customer is taxed on what they actually pay. Check your local rules; a few places differ.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is shipping taxable?</h3>
+        <p>Depends on jurisdiction and whether shipping is separately stated. This calculator assumes shipping is non-taxable. If it is taxable, add it to the pre-tax subtotal before applying tax.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for a quote?</h3>
+        <p>Yes — the same arithmetic applies. Just label the output "quote total" rather than "invoice total" in your customer-facing document.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="vat-gst.html">VAT / GST Calculator</a></li>
+          <li><a href="payroll-cost.html">Payroll Cost Calculator</a></li>
+          <li><a href="discount.html">Discount Calculator</a></li>
+          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard invoicing and tax calculation conventions.</p>
+        <p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/invoice-total.js"></script>
+</body>
+</html>
