@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payroll Cost Calculator — Employer Cost | CalcHub</title>
+  <meta name="description" content="Calculate total employer payroll cost from gross salary, employer tax rate, benefits per employee, and headcount. Annual and per-employee employer cost." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/payroll-cost.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Payroll Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Payroll Cost Calculator</h1>
+      <p class="intro">Employing someone costs more than their gross salary. This calculator estimates the total annual employer cost per employee and across a headcount, using gross salary, an employer tax rate, and an annual benefits amount. The employer tax rate is a user input because it varies by country, state, and wage base — the placeholder shows the US FICA match only, not total employer burden. It does not model wage caps, state unemployment rates, or workers' compensation.</p>
+
+      <div class="field">
+        <label for="grossSalary">Gross salary per employee ($/year)</label>
+        <input type="number" id="grossSalary" placeholder="60000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="employerTaxRate">Employer tax rate (%)</label>
+        <input type="number" id="employerTaxRate" placeholder="7.65" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="benefits">Benefits per employee ($/year)</label>
+        <input type="number" id="benefits" placeholder="12000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="headcount">Headcount</label>
+        <input type="number" id="headcount" placeholder="1" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcPayrollCost">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$60,000 salary, 7.65% employer tax, $12,000 benefits, 1 employee:</strong></p>
+        <ul>
+          <li>Employer tax: <strong>$4,590.00</strong></li>
+          <li>Cost per employee: <strong>$76,590.00</strong></li>
+          <li>Total annual payroll cost: <strong>$76,590.00</strong></li>
+        </ul>
+        <p>At 10 employees, the total annual cost would be $765,900.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Employer tax rates vary widely by jurisdiction. The placeholder uses 7.65% (US FICA match only) — do not assume this is universal.</li>
+          <li>Benefits should include health insurance, retirement match, and any other employer-paid items.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Does not include recruiting costs, workers' comp, state unemployment, or wage-base caps.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Employer tax = Gross salary × (Employer tax rate ÷ 100)</strong></p>
+        <p><strong>Cost per employee = Gross salary + Employer tax + Benefits</strong></p>
+        <p><strong>Total cost = Cost per employee × Headcount</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What employer taxes should I include?</h3>
+        <p>In the US: Social Security (6.2%), Medicare (1.45%), and state/federal unemployment. In other countries, employer social contributions vary widely. Enter the total combined rate.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are FICA taxes capped?</h3>
+        <p>Social Security tax is capped at a wage base that changes annually. This calculator does not model the cap, so for high salaries it may overstate the FICA match.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should contractor payments be included?</h3>
+        <p>Contractors don't incur employer taxes or most benefits, so they should be modeled separately. This calculator is for W-2 employees.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+          <li><a href="commission.html">Commission Calculator</a></li>
+          <li><a href="freelance-project-quote.html">Freelance Project Quote Calculator</a></li>
+          <li><a href="agency-hourly-rate.html">Agency Hourly Rate Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IRS Publication 15; SBA employer tax guidance.</p>
+        <p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/payroll-cost.js"></script>
+</body>
+</html>
