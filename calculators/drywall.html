@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drywall Calculator — Sheets and Cost | CalcHub</title>
+  <meta name="description" content="Estimate drywall sheets and total cost from wall area, sheet size, waste, and price per sheet. Free drywall calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/drywall.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Drywall Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Drywall Calculator</h1>
+      <p class="intro">This drywall calculator estimates how many sheets of drywall you need to cover a given wall area, how many sheets to order once waste is added, and the total material cost. Choose between standard sheet sizes (4×8, 4×10, or 4×12 feet) and enter your price per sheet. Sheets are rounded up because drywall is sold in whole sheets and cutting around doors and windows wastes material.</p>
+
+      <div class="field">
+        <label for="area">Wall area (sq ft)</label>
+        <input type="number" id="area" placeholder="400" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="sheetSize">Sheet size</label>
+        <select id="sheetSize">
+          <option value="32">4 × 8 ft (32 sq ft)</option>
+          <option value="40">4 × 10 ft (40 sq ft)</option>
+          <option value="48">4 × 12 ft (48 sq ft)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerSheet">Cost per sheet</label>
+        <input type="number" id="costPerSheet" placeholder="15" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcDrywall">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>400 sq ft of wall, 4×8 sheets (32 sq ft), 10% waste, $15 per sheet:</strong></p>
+        <ul>
+          <li>Sheets: <strong>13</strong></li>
+          <li>Sheets with waste: <strong>14</strong></li>
+          <li>Estimated cost: <strong>$210.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Excludes joint compound, tape, corner bead, screws, adhesive, and trim.</li>
+          <li>Does not subtract door and window openings; for a closer estimate, subtract those areas from the total wall area.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>SheetArea = Size selected (32, 40, or 48 sq ft); Sheets = ⌈WallArea ÷ SheetArea⌉; SheetsWithWaste = ⌈Sheets × (1 + Waste ÷ 100)⌉; Cost = SheetsWithWaste × CostPerSheet</strong></p>
+        <p>Wall area in square feet, sheet area determined by the selected sheet size. Sheets rounded up to whole sheets.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should I subtract doors and windows?</h3>
+        <p>You can for a tighter estimate, but most tradespeople don't because cutoffs around openings are rarely reusable. Keeping openings in the area is a safer default.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What sheet size should I use?</h3>
+        <p>4×8 is the most common and easiest to handle. 4×12 covers more area with fewer joints but is heavy and requires more room to maneuver. Match the sheet size to the ceiling height when possible to reduce butt joints.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much waste should I allow?</h3>
+        <p>10% is standard for simple rectangular rooms; 15% for rooms with many openings, angles, or high ceilings. Add more if you are learning.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="paint.html">Paint Calculator</a></li>
+          <li><a href="insulation.html">Insulation Calculator</a></li>
+          <li><a href="lumber.html">Lumber Calculator</a></li>
+          <li><a href="square-footage.html">Square Footage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Gypsum Association GA-216; manufacturer sheet sizes and coverage.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/drywall.js"></script>
+</body>
+</html>
