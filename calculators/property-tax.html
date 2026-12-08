@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Tax Calculator | CalcHub</title>
+  <meta name="description" content="Estimate annual and monthly property tax from an assessed value and a mill rate or percentage rate. Enter your own local rate; no jurisdiction default is assumed." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/property-tax.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Property Tax</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Property Tax Calculator</h1>
+      <p class="intro">Property tax is levied by local taxing authorities on an assessed value, not on the market price you paid. Most U.S. jurisdictions express the rate as mills, where one mill equals $1 of tax per $1,000 of assessed value. This calculator converts an assessed value and a mill rate into annual and monthly tax, and shows the equivalent percentage rate so you can compare jurisdictions.</p>
+
+      <div class="field">
+        <label for="assessed">Assessed value</label>
+        <input type="number" id="assessed" placeholder="250000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="mills">Tax rate (mills per $1,000 of assessed value)</label>
+        <input type="number" id="mills" placeholder="18.5" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcPropertyTax">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$250,000 assessed value at 18.5 mills:</strong></p>
+        <ul>
+          <li>Annual property tax: <strong>$4,625.00</strong></li>
+          <li>Monthly equivalent: <strong>$385.42</strong></li>
+          <li>Effective rate: <strong>1.85%</strong> of assessed value</li>
+        </ul>
+        <p>Escrow impounds typically collect one-twelfth of the annual bill each month.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Assessed value is not market value. Many jurisdictions assess at a statutory fraction of market value or cap annual increases.</li>
+          <li>Exemptions (homestead, senior, veteran, agricultural) and assessment caps are not modeled; they can materially reduce the bill.</li>
+          <li>Special assessments, bond levies, and municipal add-ons may be separate from the general mill rate you enter.</li>
+          <li>One mill equals $1 per $1,000 of assessed value; if your jurisdiction quotes a percentage, divide the percentage by 0.1 to convert to mills.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Annual tax = Assessed value ÷ 1,000 × Mill rate</strong></p>
+        <p><strong>Monthly tax = Annual tax ÷ 12</strong></p>
+        <p><strong>Effective percentage = Mill rate ÷ 10</strong></p>
+        <p>The assessed value comes from your local assessor, not from the listing price. The mill rate is the total of all levies that apply to your parcel.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a mill?</h3>
+        <p>A mill is one-thousandth of a currency unit. In property tax, one mill means $1 of tax for every $1,000 of assessed value, so 18.5 mills equals 1.85% of the assessed value.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my tax bill different from this estimate?</h3>
+        <p>Most often because of exemptions, assessment caps, or additional levies not included in your mill rate. Your assessor's parcel record and the tax bill itself show the exact components.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the purchase price set my property tax?</h3>
+        <p>Not directly. Some jurisdictions reassess on sale, others phase increases in, and some cap annual growth. The assessed value, not the sale price, drives the calculation.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="closing-costs.html">Closing Costs Calculator</a></li>
+          <li><a href="home-equity.html">Home Equity Calculator</a></li>
+          <li><a href="rent-vs-buy.html">Rent vs Buy Calculator</a></li>
+          <li><a href="landlord-cash-flow.html">Landlord Cash Flow Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> State and county assessor methodology; mill-rate convention</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/property-tax.js"></script>
+</body>
+</html>
