@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pregnancy Due Date Calculator — LMP or Conception Date | CalcHub</title>
+  <meta name="description" content="Estimate your delivery date from the first day of your last menstrual period or from a known conception date, using Naegele's rule and gestational age." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/pregnancy-due-date.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Pregnancy Due Date Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Pregnancy Due Date Calculator</h1>
+      <p class="intro">This calculator estimates an expected delivery date from either the first day of your last menstrual period (Naegele's rule) or a known conception date. It also reports your current gestational age and trimester if you enter a date in the past. The estimate assumes a 28-day cycle with ovulation on day 14. Ultrasound dating in the first trimester is more accurate and should always take precedence.</p>
+
+      <div class="field">
+        <label for="method">Calculate from</label>
+        <select id="method">
+          <option value="lmp">First day of last menstrual period</option>
+          <option value="conception">Conception date</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="startDate">Date</label>
+        <input type="date" id="startDate" />
+      </div>
+
+      <button class="btn" data-calc="calcPregnancyDueDate">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Last menstrual period began 1 March 2026 (28-day cycle assumed):</strong></p>
+        <ul>
+          <li>Estimated due date: <strong>6 December 2026</strong></li>
+          <li>Estimated conception: <strong>15 March 2026</strong></li>
+          <li>Weeks at the due date: <strong>40 weeks 0 days</strong></li>
+        </ul>
+        <p>If the conception date of 15 March 2026 is entered directly, the calculator adds 266 days and returns the same 6 December 2026 date.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Not a substitute for ultrasound dating. First-trimester ultrasound is the clinical standard and can shift the estimated date by a week or more.</li>
+          <li>Naegele's rule assumes a regular 28-day cycle with ovulation on day 14. Cycles outside 21–35 days make the LMP-based estimate less reliable.</li>
+          <li>Only about 4% of births occur on the estimated due date. Most occur within two weeks either side.</li>
+          <li>This tool collects only the date you enter. It stores nothing, transmits nothing, and does not create a record.</li>
+          <li>Twins, fertility treatment, and known ovulation-tracking data all change the correct calculation. Discuss with your clinician.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>From LMP: Due date = LMP + 280 days</strong></p>
+        <p><strong>From conception: Due date = Conception date + 266 days</strong></p>
+        <p><strong>Gestational age = today − LMP, in weeks and days</strong></p>
+        <p>Pregnancy is dated from the first day of the last menstrual period rather than from conception, which is why the LMP-based figure is 280 days (40 weeks) and the conception-based figure is 266 days (38 weeks). The difference is the roughly 14 days between the start of the cycle and ovulation.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Which date should I use, LMP or conception?</h3>
+        <p>Use conception only if you know it precisely — for example from IVF or ovulation tracking. Otherwise use the first day of your last period, which is what clinicians use by default.</p>
+      </div>
+      <div class="faq-item">
+        <h3>My ultrasound date differs from this result. Which is right?</h3>
+        <p>The ultrasound date. Early ultrasound measurement of the embryo is more accurate than a menstrual-history estimate, and clinicians will use it for dating.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How accurate is a due date?</h3>
+        <p>It is a statistical estimate. Roughly 60% of births occur within a week of the estimate and about 90% within two weeks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this work for twins or fertility treatment?</h3>
+        <p>Not reliably. Twins deliver earlier on average, and IVF dating uses the embryo transfer date, which requires a different calculation.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="ovulation.html">Ovulation Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="water-intake.html">Water Intake Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> American College of Obstetricians and Gynecologists, "Methods for Estimating the Due Date," Committee Opinion No. 700 (2017); Naegele's rule as described in ACOG patient education materials.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/pregnancy-due-date.js"></script>
+</body>
+</html>
