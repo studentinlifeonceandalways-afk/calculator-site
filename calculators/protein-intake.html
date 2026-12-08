@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protein Intake Calculator — Daily Grams by Weight and Goal | CalcHub</title>
+  <meta name="description" content="Estimate your daily protein target in grams from body weight, training activity, and whether you are maintaining, losing, or gaining weight." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/protein-intake.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Protein Intake Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Protein Intake Calculator</h1>
+      <p class="intro">This calculator estimates a daily protein target in grams using body weight, training activity, and whether you are trying to maintain, lose, or gain weight. The ranges follow position stands from the American College of Sports Medicine and the Academy of Nutrition and Dietetics, which recommend roughly 1.2–2.0 g per kilogram per day for people who train regularly. It does not diagnose deficiency or replace a dietitian's assessment.</p>
+
+      <div class="field">
+        <label for="weight">Body weight (kg)</label>
+        <input type="number" id="weight" placeholder="75" min="20" max="400" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="activity">Training activity</label>
+        <select id="activity">
+          <option value="1.0">Sedentary — no structured training</option>
+          <option value="1.2">Light — recreational activity 1–2 days per week</option>
+          <option value="1.5">Endurance — running or cycling 3+ days per week</option>
+          <option value="1.8">Strength — resistance training 3+ days per week</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="goal">Current goal</label>
+        <select id="goal">
+          <option value="maintain">Maintain weight</option>
+          <option value="lose">Lose fat</option>
+          <option value="gain">Build muscle</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcProteinIntake">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 75 kg lifter training four days per week and trying to build muscle:</strong></p>
+        <ul>
+          <li>Base rate for strength training: <strong>1.8 g/kg</strong></li>
+          <li>Goal multiplier for muscle gain: <strong>×1.05</strong></li>
+          <li>Daily target: <strong>142 g</strong> (about 1.9 g/kg)</li>
+          <li>Practical range: <strong>128–156 g per day</strong></li>
+        </ul>
+        <p>Spread across four meals, that is roughly 35 g of protein per meal.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Rates are expressed per kilogram of total body weight. People with a high body-fat percentage may get a more accurate target from lean body mass.</li>
+          <li>Kidney disease, liver disease, and some metabolic disorders require individualised protein prescriptions. Do not use this calculator in those cases.</li>
+          <li>The ranges assume adequate total calorie intake. Protein is used for energy if calories are too low, which blunts its muscle-sparing effect.</li>
+          <li>Very high intakes (above about 2.5 g/kg) offer no additional benefit for most people and may displace other nutrients.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Daily protein (g) = Weight(kg) × Base rate(g/kg) × Goal multiplier</strong></p>
+        <p><strong>Range = target × 0.9 to target × 1.1</strong></p>
+        <p>Base rates rise with training load: 1.0 g/kg for sedentary adults, 1.2 for light activity, 1.5 for endurance training, and 1.8 for resistance training. The goal multiplier nudges the target up slightly during fat loss (to protect lean mass) and during muscle gain.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Can I get enough protein from plants?</h3>
+        <p>Yes. Soy, lentils, beans, tofu, tempeh, and seitan all provide complete or complementary amino acid profiles. Plant-based eaters may need about 10% more total protein because plant sources are slightly less digestible.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does timing matter?</h3>
+        <p>Total daily intake matters far more than timing. If you want to optimise, spread protein across three to five meals of roughly 25–40 g each.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is more protein bad for my kidneys?</h3>
+        <p>In people with healthy kidneys, higher protein intakes within the ranges above have not been shown to cause harm. If you have chronic kidney disease, follow your nephrologist's advice.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I use lean mass instead of total weight?</h3>
+        <p>If you know your body-fat percentage, using lean mass with a rate of 2.0–2.4 g/kg often produces a more precise target for people with higher body fat.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="macro.html">Macro Calculator</a></li>
+          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="ideal-weight.html">Ideal Weight Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> American College of Sports Medicine, Academy of Nutrition and Dietetics, and Dietitians of Canada joint position stand on nutrition and athletic performance (<em>Med Sci Sports Exerc</em>, 2016); Phillips SM &amp; Van Loon LJC, <em>J Sports Sci</em> (2011).</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/protein-intake.js"></script>
+</body>
+</html>
