@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shipping Cost Calculator — Total Cost | CalcHub</title>
+  <meta name="description" content="Calculate total shipping cost from a base rate, per-package rate, units shipped, and a fuel surcharge percentage. Useful for e-commerce and fulfillment quotes." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/shipping-cost.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Shipping Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Shipping Cost Calculator</h1>
+      <p class="intro">This calculator estimates total shipping cost for a shipment or batch using a base rate, a per-package rate, the number of packages, and a fuel surcharge percentage. It's built for e-commerce sellers, dropshippers, and small warehouses that want a quick landed shipping estimate before quoting a customer or pricing a product. It does not account for dimensional weight, zone-based pricing, or negotiated carrier rates — enter the effective per-package rate that applies to your situation.</p>
+
+      <div class="field">
+        <label for="baseRate">Base rate ($)</label>
+        <input type="number" id="baseRate" placeholder="10" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="perPackageRate">Per-package rate ($)</label>
+        <input type="number" id="perPackageRate" placeholder="5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="unitsShipped">Packages shipped</label>
+        <input type="number" id="unitsShipped" placeholder="50" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="fuelSurcharge">Fuel surcharge (%)</label>
+        <input type="number" id="fuelSurcharge" placeholder="8" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcShippingCost">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$10 base, $5 per package, 50 packages, 8% fuel surcharge:</strong></p>
+        <ul>
+          <li>Pre-surcharge subtotal: <strong>$260.00</strong></li>
+          <li>Fuel surcharge: <strong>$20.80</strong></li>
+          <li>Total shipping cost: <strong>$280.80</strong></li>
+        </ul>
+        <p>The per-package cost includes base + per-package, so $260 ÷ 50 = $5.20 per package before surcharge.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Fuel surcharge is applied to the pre-surcharge subtotal, which is the common carrier convention.</li>
+          <li>No dimensional-weight, zone-based, or residential-delivery surcharges are modeled.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>For a single-package quote, set units to 1 and use base + per-package as the effective rate.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Pre-surcharge = Base rate + (Per-package rate × Packages)</strong></p>
+        <p><strong>Fuel surcharge = Pre-surcharge × (Surcharge % ÷ 100)</strong></p>
+        <p><strong>Total = Pre-surcharge + Fuel surcharge</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Where do I find the fuel surcharge rate?</h3>
+        <p>Carriers publish it monthly on their websites. It changes frequently, so enter the current rate for the month you're shipping.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include packaging cost?</h3>
+        <p>This calculator covers carrier cost only. Add boxes, tape, and dunnage separately — they typically add $0.50 to $3.00 per package depending on size.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I handle multi-box shipments?</h3>
+        <p>Treat each box as one package. If boxes go to the same address, most carriers still charge per box, so use the total box count as "packages."</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+          <li><a href="inventory-turnover.html">Inventory Turnover Calculator</a></li>
+          <li><a href="dropshipping-profit.html">Dropshipping Profit Calculator</a></li>
+          <li><a href="etsy-amazon-fee.html">Etsy / Amazon Fee Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard carrier rate-card conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/shipping-cost.js"></script>
+</body>
+</html>
