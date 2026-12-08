@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asphalt Calculator — Tons and Cost | CalcHub</title>
+  <meta name="description" content="Estimate asphalt volume in cubic yards, weight in tons, and cost from driveway dimensions, thickness, and density. Free tool." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/asphalt.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Asphalt Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Asphalt Calculator</h1>
+      <p class="intro">Asphalt for driveways, parking pads, and paths is priced per ton, but you measure your project in square feet and inches. This calculator bridges the gap: it converts length, width, and compacted thickness into cubic yards, then into tons using your supplier's density (typically about 1.4–1.5 tons per cubic yard for hot-mix asphalt). A waste factor covers compaction and raking losses.</p>
+
+      <div class="field">
+        <label for="length">Length (ft)</label>
+        <input type="number" id="length" placeholder="40" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Width (ft)</label>
+        <input type="number" id="width" placeholder="12" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="thickness">Thickness (in)</label>
+        <input type="number" id="thickness" placeholder="3" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="density">Density (tons per cubic yard)</label>
+        <input type="number" id="density" placeholder="1.45" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="5" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerTon">Cost per ton</label>
+        <input type="number" id="costPerTon" placeholder="120" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcAsphalt">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>40 ft × 12 ft driveway, 3 in compacted thickness, 1.45 tons per cubic yard, 5% waste, $120 per ton:</strong></p>
+        <ul>
+          <li>Volume: <strong>4.44 cubic yards</strong></li>
+          <li>Weight: <strong>6.44 tons</strong></li>
+          <li>With waste: <strong>6.77 tons</strong></li>
+          <li>Estimated cost: <strong>$812.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Compaction reduces delivered volume; order 5–10% over the calculated amount.</li>
+          <li>Density varies with mix design; confirm with your asphalt supplier.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>CuFt = Length × Width × (Thickness ÷ 12); CuYd = CuFt ÷ 27; Tons = CuYd × Density × (1 + Waste ÷ 100); Cost = Tons × CostPerTon</strong></p>
+        <p>Length and width in feet, thickness in inches, density in tons per cubic yard. Cost is per ton.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How thick should a residential asphalt driveway be?</h3>
+        <p>Two to three inches of compacted asphalt over a properly prepared base is typical for passenger vehicles. Heavier use or poor soils may require more. Confirm with a local paving contractor.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does thickness refer to loose or compacted asphalt?</h3>
+        <p>Use the compacted thickness in this calculator. Loose asphalt is thicker before rolling, so if your supplier quotes loose depth, confirm the compacted value.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is asphalt density around 1.45?</h3>
+        <p>Hot-mix asphalt is dense and heavy. A cubic yard typically weighs about 1.4 to 1.5 tons depending on aggregate and binder content. Your supplier can give you a project-specific figure.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="gravel.html">Gravel Calculator</a></li>
+          <li><a href="concrete.html">Concrete Calculator</a></li>
+          <li><a href="mulch.html">Mulch Calculator</a></li>
+          <li><a href="topsoil.html">Topsoil Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Asphalt Institute density conventions; supplier coverage schedules.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/asphalt.js"></script>
+</body>
+</html>
