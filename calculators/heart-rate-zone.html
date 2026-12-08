@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Rate Zone Calculator — Training Zones Z1 to Z5 | CalcHub</title>
+  <meta name="description" content="Calculate training zones Z1 through Z5 in beats per minute from your age, using either the 220-minus-age estimate or the Tanaka formula." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/heart-rate-zone.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Heart Rate Zone Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Heart Rate Zone Calculator</h1>
+      <p class="intro">This calculator estimates your five training zones in beats per minute from your age. It offers two ways to estimate maximum heart rate: the familiar 220-minus-age formula and the Tanaka formula, which fits better to measured data in adults. Zones are expressed as percentages of estimated maximum heart rate. For accurate zones, a measured maximum or a lactate threshold test is far better than an age-based estimate.</p>
+
+      <div class="field">
+        <label for="age">Age (years)</label>
+        <input type="number" id="age" placeholder="35" min="10" max="100" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="formula">Max heart rate formula</label>
+        <select id="formula">
+          <option value="simple">220 − age (classic estimate)</option>
+          <option value="tanaka">208 − 0.7 × age (Tanaka, 2001)</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcHeartRateZone">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 35-year-old using the Tanaka formula:</strong></p>
+        <ul>
+          <li>Estimated maximum heart rate: <strong>184 bpm</strong></li>
+          <li>Zone 2 (60–70%): <strong>110–128 bpm</strong></li>
+          <li>Zone 4 (80–90%): <strong>147–165 bpm</strong></li>
+          <li>Zone 5 (90–100%): <strong>166–184 bpm</strong></li>
+        </ul>
+        <p>The classic 220 − age formula would give 185 bpm for the same person, close but not identical.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The 220 − age formula has a standard deviation of roughly 10–12 bpm, meaning about a third of people are more than 10 bpm away from the estimate in either direction.</li>
+          <li>Tanaka's formula reduces but does not eliminate that error, and it was derived largely from healthy adults without heart disease.</li>
+          <li>Zones based on percentage of maximum heart rate are a simplification. Zones based on lactate threshold or ventilatory threshold are more accurate for trained athletes.</li>
+          <li>Beta blockers, some antidepressants, and other medications lower heart rate substantially. Do not apply these zones without clinical advice if you take them.</li>
+          <li>Not appropriate for people with known cardiovascular disease or symptoms during exercise.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>220 − age (classic)</strong> or <strong>208 − 0.7 × age (Tanaka)</strong></p>
+        <p><strong>Zone 1: 50–60%</strong> — recovery and warm-up</p>
+        <p><strong>Zone 2: 60–70%</strong> — aerobic base</p>
+        <p><strong>Zone 3: 70–80%</strong> — tempo</p>
+        <p><strong>Zone 4: 80–90%</strong> — threshold</p>
+        <p><strong>Zone 5: 90–100%</strong> — VO2 max and anaerobic</p>
+        <p>Each boundary is calculated by multiplying the estimated maximum heart rate by the zone percentage. The results are rounded to whole beats per minute.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should I use 220 − age or Tanaka?</h3>
+        <p>Tanaka is generally a better default for adults under 40 and over 60. For most recreational training, either is fine as a starting point, and you should adjust based on how the zones feel.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How can I find my real maximum heart rate?</h3>
+        <p>A supervised maximal test or a hard 5 km race effort gives a much better number. Do not attempt a maximal test without medical clearance and prior training.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my heart rate higher than the zone suggests at an easy pace?</h3>
+        <p>Heat, dehydration, caffeine, illness, and cardiac drift all raise heart rate. Age-based zones are averages, not personal truths.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What about the Karvonen method?</h3>
+        <p>Karvonen uses heart rate reserve (max minus resting) instead of percentage of max. It produces somewhat lower zone boundaries for people with a low resting heart rate and is used by many coaches.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="pace.html">Pace Calculator</a></li>
+          <li><a href="one-rep-max.html">One-Rep Max Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="water-intake.html">Water Intake Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Tanaka H, Monahan KD, Seals DR, "Age-predicted maximal heart rate revisited," <em>J Am Coll Cardiol</em> (2001); American College of Sports Medicine, <em>ACSM's Guidelines for Exercise Testing and Prescription</em>, 11th edition.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/heart-rate-zone.js"></script>
+</body>
+</html>
