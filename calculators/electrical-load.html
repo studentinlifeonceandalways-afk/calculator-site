@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Load Calculator — Service Amps | CalcHub</title>
+  <meta name="description" content="Estimate connected load, demand load, and service amperage using a simplified NEC optional-method approach. Free electrical load calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/electrical-load.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Electrical Load Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Electrical Load Calculator</h1>
+      <p class="intro">This tool estimates a dwelling's electrical service load using a simplified interpretation of NEC Article 220's optional method. It combines general lighting load, small-appliance circuits, laundry, fixed appliances, and the largest motor into a connected VA total, applies a demand reduction on the portion above 10 kVA, and converts the result to amps at your service voltage. It is a sanity check, not a replacement for a licensed electrician's service calculation.</p>
+
+      <div class="field">
+        <label for="floorArea">Floor area (sq ft)</label>
+        <input type="number" id="floorArea" placeholder="2000" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="vaPerSqFt">General lighting VA per sq ft</label>
+        <input type="number" id="vaPerSqFt" placeholder="3" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="smallCircuits">Small appliance circuits (count)</label>
+        <input type="number" id="smallCircuits" placeholder="2" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="laundry">Laundry circuit (1,500 VA)</label>
+        <select id="laundry">
+          <option value="0">No</option>
+          <option value="1" selected>Yes</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="applianceVA">Fixed appliance VA total</label>
+        <input type="number" id="applianceVA" placeholder="8000" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="largestMotor">Largest motor VA</label>
+        <input type="number" id="largestMotor" placeholder="1500" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="voltage">Service voltage</label>
+        <select id="voltage">
+          <option value="120">120 V</option>
+          <option value="240" selected>240 V</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcElectricalLoad">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>2,000 sq ft, 3 VA/sq ft, 2 small-appliance circuits, laundry yes, 8,000 VA appliances, 1,500 VA largest motor, 240 V:</strong></p>
+        <ul>
+          <li>Connected load: <strong>21,500 VA</strong></li>
+          <li>Demand (after 40% reduction above 10 kVA, +25% motor): <strong>15,975 VA</strong></li>
+          <li>Service amps at 240 V: <strong>66.6 A</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Simplified NEC Article 220 optional method with user-supplied VA/sq ft and appliance ratings.</li>
+          <li>Does not replace a licensed electrician's service calculation or a permit review.</li>
+          <li>Panel sizing, conduit fill, breaker coordination, and grounding are out of scope.</li>
+          <li>VA per square foot and small-appliance circuit assumptions vary by code cycle and jurisdiction.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Lighting = FloorArea × VAPerSqFt; SmallApp = Circuits × 1,500; Laundry = 1,500 if selected; Connected = Lighting + SmallApp + Laundry + Appliances; Demand = (Connected ≤ 10,000 ? Connected : 10,000 + 0.40 × (Connected − 10,000)) + 0.25 × LargestMotor; Amps = Demand ÷ Voltage</strong></p>
+        <p>VA = volt-amps. Floor area in square feet, voltage in volts.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why apply a demand reduction above 10 kVA?</h3>
+        <p>NEC Article 220's optional method assumes the first 10 kVA of connected load contributes fully and the remainder is intermittent in practice, applying a 40% factor. It is a code-sanctioned simplification, not a guarantee of actual peak use.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why add 25% for the largest motor?</h3>
+        <p>Motors draw more current at startup than at run time. Adding 25% of the largest motor's VA accounts for that starting surge within the demand calculation.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this enough to size my panel?</h3>
+        <p>No. Panel sizing, service conductor sizing, breaker selection, grounding, and load diversity all matter. Use this as a rough check, and have a licensed electrician run the actual calculation.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a></li>
+          <li><a href="solar-panel-savings.html">Solar Panel Savings Calculator</a></li>
+          <li><a href="insulation.html">Insulation Calculator</a></li>
+          <li><a href="home-improvement-roi.html">Home Improvement ROI Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> NFPA 70 (NEC) Article 220 optional method.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/electrical-load.js"></script>
+</body>
+</html>
