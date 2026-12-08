@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topsoil Calculator — Cubic Yards and Tons | CalcHub</title>
+  <meta name="description" content="Estimate topsoil volume in cubic yards, weight in tons, and cost from area, depth, density, and waste. Free topsoil calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/topsoil.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Topsoil Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Topsoil Calculator</h1>
+      <p class="intro">Topsoil is usually sold by the cubic yard, and sometimes by the ton, depending on your supplier. This calculator converts length, width, and depth into cubic yards, then optionally into tons using a density figure your supplier can provide. A waste factor accounts for settling and slight overfill. Use it for new garden beds, lawn top-dressing, grading repairs, or raised beds before you order a delivery.</p>
+
+      <div class="field">
+        <label for="length">Length (ft)</label>
+        <input type="number" id="length" placeholder="20" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="width">Width (ft)</label>
+        <input type="number" id="width" placeholder="10" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="depth">Depth (in)</label>
+        <input type="number" id="depth" placeholder="6" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="density">Density (tons per cubic yard)</label>
+        <input type="number" id="density" placeholder="1.2" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerCuYd">Cost per cubic yard</label>
+        <input type="number" id="costPerCuYd" placeholder="35" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcTopsoil">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>20 ft × 10 ft bed, 6 in deep, 1.2 tons per cubic yard, 10% waste, $35 per cubic yard:</strong></p>
+        <ul>
+          <li>Volume: <strong>3.70 cubic yards</strong></li>
+          <li>With waste: <strong>4.07 cubic yards</strong></li>
+          <li>Weight: <strong>4.89 tons</strong></li>
+          <li>Estimated cost: <strong>$142.59</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Compaction and settling reduce delivered volume; order 5–10% over the calculated amount.</li>
+          <li>Topsoil density varies with moisture and organic content; confirm with your supplier.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>CuFt = Length × Width × (Depth ÷ 12); CuYd = CuFt ÷ 27 × (1 + Waste ÷ 100); Tons = CuYd × Density; Cost = CuYd × CostPerCuYd</strong></p>
+        <p>Length and width in feet, depth in inches, density in tons per cubic yard. Cost is per cubic yard.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How deep should topsoil be for a new lawn?</h3>
+        <p>Four to six inches of quality topsoil is typical for a new lawn. For garden beds, six to twelve inches is common. Check local extension guidance for your soil type.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is a cubic yard of topsoil a ton?</h3>
+        <p>No. A cubic yard of topsoil usually weighs between 1.0 and 1.4 tons depending on moisture and organic matter. Use your supplier's density figure for accuracy.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use bags instead of bulk?</h3>
+        <p>Yes. Bulk is usually cheaper for anything above about one cubic yard. Bagged topsoil is sold in 0.75 or 1.0 cubic-foot bags; convert by dividing total cubic feet by the bag size.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="gravel.html">Gravel Calculator</a></li>
+          <li><a href="mulch.html">Mulch Calculator</a></li>
+          <li><a href="asphalt.html">Asphalt Calculator</a></li>
+          <li><a href="concrete.html">Concrete Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Supplier density schedules; standard cubic-yard convention.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/topsoil.js"></script>
+</body>
+</html>
