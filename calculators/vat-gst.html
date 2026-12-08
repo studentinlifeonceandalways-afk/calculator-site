@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAT / GST Calculator — Add or Extract Tax | CalcHub</title>
+  <meta name="description" content="Add VAT/GST to a net amount or extract VAT/GST from a gross amount using a user-supplied rate. Shows net, tax, and gross components. Works for any jurisdiction." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/vat-gst.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>VAT / GST Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>VAT / GST Calculator</h1>
+      <p class="intro">VAT (Value Added Tax) and GST (Goods and Services Tax) are consumption taxes used in most countries outside the United States. This calculator supports two modes: adding tax to a net (pre-tax) amount, or extracting tax from a gross (tax-inclusive) amount. Because rates vary by country, state, and product category, the rate is a user input — nothing is hardcoded. Enter the rate that applies to your jurisdiction and transaction.</p>
+
+      <div class="field">
+        <label for="amount">Amount ($)</label>
+        <input type="number" id="amount" placeholder="100" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="vatRate">VAT / GST rate (%)</label>
+        <input type="number" id="vatRate" placeholder="20" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="add">Add tax to net amount</option>
+          <option value="extract">Extract tax from gross amount</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcVatGst">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$100 net amount at 20% VAT, add mode:</strong></p>
+        <ul>
+          <li>Net amount: <strong>$100.00</strong></li>
+          <li>VAT: <strong>$20.00</strong></li>
+          <li>Gross amount: <strong>$120.00</strong></li>
+        </ul>
+        <p>In extract mode with a $120 gross and 20% rate, net = $100 and VAT = $20 — the same numbers, reversed.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+          <li>Single-rate only; reduced rates, zero-rating, and exemptions are not modeled.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>This is not the same as US sales tax; it does not replace the Finance sales-tax calculator.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Add mode:</strong> Tax = Net × Rate; Gross = Net + Tax</p>
+        <p><strong>Extract mode:</strong> Net = Gross ÷ (1 + Rate); Tax = Gross − Net</p>
+        <p>Rate is expressed as a percentage; divide by 100 in the formula.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why is extracting VAT not just gross × rate?</h3>
+        <p>Because the gross amount already includes tax. To back out the tax you divide by (1 + rate) first, then subtract. Gross × rate would overstate the tax.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What rates should I enter?</h3>
+        <p>Whatever applies to your jurisdiction and product. EU VAT ranges from roughly 17% to 27%; GST rates range from 5% to 18% across countries. Always verify with the local tax authority.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is VAT the same as sales tax?</h3>
+        <p>No. VAT is collected at each stage of the supply chain with input credits; US-style sales tax is collected once at the final sale. The math is similar but the filing obligations are very different.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+          <li><a href="discount.html">Discount Calculator</a></li>
+          <li><a href="commission.html">Commission Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> OECD International VAT/GST Guidelines.</p>
+        <p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/vat-gst.js"></script>
+</body>
+</html>
