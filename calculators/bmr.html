@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMR Calculator — Mifflin-St Jeor Basal Metabolic Rate | CalcHub</title>
+  <meta name="description" content="Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/bmr.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>BMR Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>BMR Calculator</h1>
+      <p class="intro">Basal metabolic rate (BMR) is the number of calories your body burns in a day at complete rest, just to keep your heart beating, lungs breathing, and cells working. This calculator uses the Mifflin-St Jeor equation, the formula most clinical dietitians now prefer over the older Harris-Benedict equation. It returns your BMR plus a few common daily totals once activity is added. It does not measure body composition or account for medical conditions.</p>
+
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="age">Age (years)</label>
+        <input type="number" id="age" placeholder="35" min="1" max="120" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" placeholder="175" min="50" max="250" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="weight">Weight (kg)</label>
+        <input type="number" id="weight" placeholder="75" min="10" max="400" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcBmr">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 35-year-old male, 175 cm tall, weighing 75 kg:</strong></p>
+        <ul>
+          <li>BMR: <strong>1,694 kcal/day</strong></li>
+          <li>Sedentary daily total (×1.2): <strong>2,033 kcal/day</strong></li>
+          <li>Lightly active daily total (×1.375): <strong>2,329 kcal/day</strong></li>
+        </ul>
+        <p>The same person at 45 years old with the same height and weight would have a BMR about 50 kcal/day lower, because the age term subtracts 5 kcal per year.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The Mifflin-St Jeor equation uses a binary male/female coefficient. It is a population average and is not valid for every body type, hormone profile, or intersex physiology.</li>
+          <li>BMR is not the same as total daily energy expenditure. Activity multipliers are rough conventions, not measurements.</li>
+          <li>Pregnancy, lactation, thyroid disorders, extreme obesity, and high-level athletics all shift real metabolic rate away from the prediction.</li>
+          <li>Height and weight are entered in metric units. To convert: inches × 2.54 = cm, pounds × 0.4536 = kg.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Men: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5</strong></p>
+        <p><strong>Women: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161</strong></p>
+        <p>Weight contributes 10 kcal per kilogram, height contributes 6.25 kcal per centimetre, and age subtracts 5 kcal per year. The constant (+5 or −161) captures average sex differences in lean mass. Activity multipliers of 1.2 (sedentary), 1.375 (light), 1.55 (moderate), 1.725 (very active), and 1.9 (extra active) are applied to BMR to estimate a daily total.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is BMR the same as the calories I should eat?</h3>
+        <p>No. BMR is what you would burn lying still all day. To get a realistic daily calorie target, multiply BMR by an activity factor that reflects how much you move.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why Mifflin-St Jeor instead of Harris-Benedict?</h3>
+        <p>Validation studies since the 1990s find Mifflin-St Jeor more accurate for most modern adults, typically within 10% of measured resting energy expenditure. Harris-Benedict tends to overestimate by 5–15%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does building muscle raise my BMR?</h3>
+        <p>Yes, but modestly. Each kilogram of lean tissue burns only a few extra calories per day at rest. The larger effect of training is on total daily expenditure, not BMR itself.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this if I am pregnant?</h3>
+        <p>Not reliably. Pregnancy adds roughly 300 kcal/day in the second trimester and 450 kcal/day in the third on top of normal needs, and the equation has no term for gestation. Speak with your clinician.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="calorie.html">Calorie Calculator</a></li>
+          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
+          <li><a href="macro.html">Macro Calculator</a></li>
+          <li><a href="ideal-weight.html">Ideal Weight Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Mifflin MD et al., "A new predictive equation for resting energy expenditure in healthy individuals," <em>Am J Clin Nutr</em> (1990); National Institutes of Health body weight planner documentation.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/bmr.js"></script>
+</body>
+</html>
