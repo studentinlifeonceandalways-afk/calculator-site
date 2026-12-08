@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insulation Calculator — Bags and Cost | CalcHub</title>
+  <meta name="description" content="Estimate insulation bags and cost from area, target R-value, bag coverage at that R-value, and price per bag. Free insulation calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/insulation.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Insulation Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Insulation Calculator</h1>
+      <p class="intro">This insulation calculator estimates how many bags of loose-fill or batts you need to cover a given area to a target R-value, and what the material will cost. It uses the manufacturer's stated bag coverage at your target R-value, since coverage falls as R-value rises. Enter area, target R-value, R-value per inch, bag coverage at that R, and price per bag. Works for attic, wall, and crawl space insulation projects.</p>
+
+      <div class="field">
+        <label for="area">Area to insulate (sq ft)</label>
+        <input type="number" id="area" placeholder="1000" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="targetR">Target R-value</label>
+        <input type="number" id="targetR" placeholder="38" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="rPerInch">R-value per inch</label>
+        <input type="number" id="rPerInch" placeholder="3.7" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="bagCoverage">Bag coverage at target R (sq ft)</label>
+        <input type="number" id="bagCoverage" placeholder="40" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="5" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerBag">Cost per bag</label>
+        <input type="number" id="costPerBag" placeholder="55" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcInsulation">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>1,000 sq ft, R-38 target, 3.7 per inch, 40 sq ft per bag at R-38, 5% waste, $55 per bag:</strong></p>
+        <ul>
+          <li>Required depth: <strong>10.27 in</strong></li>
+          <li>Bags: <strong>27</strong></li>
+          <li>Estimated cost: <strong>$1,485.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Assumes uniform cavity depth and no thermal bridging; existing insulation removal not included.</li>
+          <li>Bag coverage varies by manufacturer and by target R-value; always verify the printed coverage on the bag.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Depth = TargetR ÷ RPerInch; Bags = ⌈(Area × (1 + Waste ÷ 100)) ÷ BagCoverage⌉; Cost = Bags × CostPerBag</strong></p>
+        <p>Area in square feet, R-values dimensionless, coverage in square feet per bag at the target R.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What R-value should I target?</h3>
+        <p>The DOE/ENERGY STAR recommended R-value depends on climate zone: roughly R-30 to R-60 for attics, R-13 to R-21 for walls, and R-13 to R-30 for floors. Check the current map for your zone before buying.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does coverage drop as R-value goes up?</h3>
+        <p>Higher R-values require more material thickness. The same bag covers less square footage at R-49 than at R-30 because the insulation must be piled deeper.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include vapor barrier?</h3>
+        <p>No. Vapor barriers and air sealing materials are separate. In most climates, air sealing gaps before insulating saves more energy than adding extra R-value.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="drywall.html">Drywall Calculator</a></li>
+          <li><a href="paint.html">Paint Calculator</a></li>
+          <li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a></li>
+          <li><a href="roofing.html">Roofing Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> DOE / ENERGY STAR recommended R-values by climate zone; manufacturer R-value per inch.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/insulation.js"></script>
+</body>
+</html>
