@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Equity Calculator | CalcHub</title>
+  <meta name="description" content="Calculate home equity, loan-to-value, and combined loan-to-value from your home value and mortgage balances. See how much equity you hold today." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/home-equity.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Home Equity</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Home Equity Calculator</h1>
+      <p class="intro">Home equity is the portion of your property you actually own — the market value minus everything secured against it. Lenders look at two ratios when you apply for a HELOC or second mortgage: LTV on the first lien and CLTV across all liens combined. This calculator returns your equity plus both ratios so you can see how much room you have before borrowing.</p>
+
+      <div class="field">
+        <label for="value">Current home value</label>
+        <input type="number" id="value" placeholder="400000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="loan1">First mortgage balance</label>
+        <input type="number" id="loan1" placeholder="240000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="loan2">Other secured balances (HELOC, second lien)</label>
+        <input type="number" id="loan2" placeholder="0" min="0" step="1000" />
+      </div>
+
+      <button class="btn" data-calc="calcHomeEquity">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$400,000 home with a $240,000 first mortgage and $30,000 HELOC:</strong></p>
+        <ul>
+          <li>Total equity: <strong>$130,000.00</strong></li>
+          <li>First-lien LTV: <strong>60.00%</strong></li>
+          <li>Combined LTV (CLTV): <strong>67.50%</strong></li>
+        </ul>
+        <p>Equity is a paper figure until the home is sold or refinanced.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Home value is your own estimate; automated valuations and appraisals can differ materially from it.</li>
+          <li>HELOC limits and lender CLTV caps (commonly 80–90%) are not modeled — this shows your ratios, not your approval amount.</li>
+          <li>Closing costs, prepayment penalties, and lien release fees reduce the cash you would net from a sale.</li>
+          <li>Second-lien balances should include any drawn portion of a HELOC, not just the credit limit.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Equity = Home value − First mortgage − Other secured balances</strong></p>
+        <p><strong>LTV = First mortgage ÷ Home value × 100</strong></p>
+        <p><strong>CLTV = (First mortgage + Other secured balances) ÷ Home value × 100</strong></p>
+        <p>LTV measures the first lien alone; CLTV measures all liens against the same property. Lenders generally price and approve against CLTV.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How much equity do I need for a HELOC?</h3>
+        <p>Many lenders cap total CLTV at 80–90%, meaning you need roughly 10–20% equity left after the new line. Requirements vary by lender, credit profile, and property type.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does equity increase automatically?</h3>
+        <p>Two things move it: paying down principal and changes in market value. A standard amortizing mortgage builds equity slowly at first, then faster in later years.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between LTV and CLTV?</h3>
+        <p>LTV counts only the first mortgage. CLTV adds every secured lien on the property. If you have only one mortgage, the two numbers are identical.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="property-tax.html">Property Tax Calculator</a></li>
+          <li><a href="closing-costs.html">Closing Costs Calculator</a></li>
+          <li><a href="cash-on-cash-return.html">Cash-on-Cash Return Calculator</a></li>
+          <li><a href="down-payment-assistance.html">Down Payment Assistance Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB home equity guidance; CLTV definition</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/home-equity.js"></script>
+</body>
+</html>
