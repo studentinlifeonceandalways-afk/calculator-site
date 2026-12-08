@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropshipping Profit Calculator | CalcHub</title>
+  <meta name="description" content="Calculate net profit per unit from selling price, product cost, shipping, platform fees, and ad cost. Essential dropshipping unit-economics calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/dropshipping-profit.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Dropshipping Profit Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Dropshipping Profit Calculator</h1>
+      <p class="intro">Dropshipping margins look healthier than they usually are because ad cost and platform fees quietly eat the profit. This calculator estimates net profit per unit from selling price, product cost, shipping cost, a percentage-based platform fee, and per-unit ad cost. Use it before you scale a product to confirm unit economics actually work — and to check whether a price cut or a higher ad CPA still leaves a margin. It does not model returns, chargebacks, or currency conversion costs.</p>
+
+      <div class="field">
+        <label for="sellingPrice">Selling price ($)</label>
+        <input type="number" id="sellingPrice" placeholder="50" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="productCost">Product cost ($)</label>
+        <input type="number" id="productCost" placeholder="15" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="shippingCost">Shipping cost ($)</label>
+        <input type="number" id="shippingCost" placeholder="5" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="platformFee">Platform fee (%)</label>
+        <input type="number" id="platformFee" placeholder="3" min="0" max="100" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="adCost">Ad cost per unit ($)</label>
+        <input type="number" id="adCost" placeholder="10" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcDropshippingProfit">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$50 price, $15 product, $5 shipping, 3% fee, $10 ad cost:</strong></p>
+        <ul>
+          <li>Platform fee: <strong>$1.50</strong></li>
+          <li>Total costs: <strong>$31.50</strong></li>
+          <li>Net profit per unit: <strong>$18.50</strong></li>
+          <li>Margin: <strong>37.00%</strong></li>
+        </ul>
+        <p>If ad cost rose to $20 per unit, net profit would fall to $8.50 — a 17% margin.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+          <li>Platform fee is treated as a percentage of selling price. Flat per-transaction fees should be modeled separately.</li>
+          <li>Ad cost per unit should reflect the average cost to acquire one sale, not total ad spend.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Does not include returns, chargebacks, currency conversion, or VAT remitted by the platform.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Platform fee = Selling price × (Fee % ÷ 100)</strong></p>
+        <p><strong>Total costs = Product cost + Shipping + Platform fee + Ad cost</strong></p>
+        <p><strong>Net profit = Selling price − Total costs</strong></p>
+        <p><strong>Margin % = Net profit ÷ Selling price × 100</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What's a healthy dropshipping margin?</h3>
+        <p>After all costs including ads, 20–30% net margin is healthy. Many products that look profitable at 60% gross margin collapse to 5–10% net once ad cost is included.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I estimate ad cost per unit?</h3>
+        <p>Divide total ad spend by the number of units sold in the same period. For new products, use a conservative benchmark until you have your own data.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should returns be included?</h3>
+        <p>Ideally yes. A typical dropshipping return rate is 3–10%; each return can turn a modest profit into a loss once shipping both ways is factored in.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="etsy-amazon-fee.html">Etsy / Amazon Fee Calculator</a></li>
+          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
+          <li><a href="roas.html">Ad Spend / ROAS Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard unit-economics conventions for e-commerce and dropshipping.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice. Platform fees and ad performance change frequently — verify current numbers with the platform.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/dropshipping-profit.js"></script>
+</body>
+</html>
