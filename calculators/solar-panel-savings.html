@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar Panel Savings Calculator | CalcHub</title>
+  <meta name="description" content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/solar-panel-savings.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Solar Panel Savings Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Solar Panel Savings Calculator</h1>
+      <p class="intro">This solar calculator estimates annual electricity production, annual bill savings, net installed cost after incentives, simple payback years, and cumulative savings over a chosen analysis period. It uses only the numbers you enter: system size, annual production per installed kilowatt for your location, your electricity rate, the share of production that actually offsets usage, installed cost, incentive percentage, and analysis years. No live irradiance, utility, or incentive data is fetched.</p>
+
+      <div class="field">
+        <label for="systemSize">System size (kW)</label>
+        <input type="number" id="systemSize" placeholder="8" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="productionPerKW">Annual production per kW (kWh)</label>
+        <input type="number" id="productionPerKW" placeholder="1400" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="rate">Electricity rate (per kWh)</label>
+        <input type="number" id="rate" placeholder="0.16" min="0" step="0.001" />
+      </div>
+      <div class="field">
+        <label for="offset">Offset % of production</label>
+        <input type="number" id="offset" placeholder="90" min="0" max="100" step="1" />
+      </div>
+      <div class="field">
+        <label for="installedCost">Installed cost</label>
+        <input type="number" id="installedCost" placeholder="20000" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="incentive">Incentive (%)</label>
+        <input type="number" id="incentive" placeholder="30" min="0" max="100" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="years">Analysis period (years)</label>
+        <input type="number" id="years" placeholder="25" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcSolarPanelSavings">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>8 kW system, 1,400 kWh per kW, $0.16 per kWh, 90% offset, $20,000 installed, 30% incentive, 25 years:</strong></p>
+        <ul>
+          <li>Annual production: <strong>11,200 kWh</strong></li>
+          <li>Annual savings: <strong>$1,612.80</strong></li>
+          <li>Net cost after incentive: <strong>$14,000.00</strong></li>
+          <li>Simple payback: <strong>8.68 years</strong></li>
+          <li>Savings over 25 years: <strong>$40,320.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Excludes net-metering policy changes, utility rate escalation, panel degradation, inverter replacement, and financing cost; payback is undiscounted.</li>
+          <li>Production-per-kW input should reflect your location, roof orientation, tilt, and shading; verify with a local installer or PVWatts.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>AnnualKWh = SystemSize × ProductionPerKW; AnnualSavings = AnnualKWh × Rate × (Offset ÷ 100); NetCost = InstalledCost × (1 − Incentive ÷ 100); PaybackYears = NetCost ÷ AnnualSavings; TotalSavings = AnnualSavings × Years − NetCost</strong></p>
+        <p>System size in kW, production in kWh per kW per year, rate in currency per kWh, offset and incentive as percentages.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a typical production-per-kW value?</h3>
+        <p>In the U.S., most locations produce about 1,100–1,600 kWh per installed kW per year, depending on latitude, weather, tilt, and shading. A local installer or NREL PVWatts can give a site-specific number.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why an "offset %" field?</h3>
+        <p>Some production may be exported to the grid at a lower net-metering rate than it offsets at retail. If you use 100% of production behind the meter, enter 100. If half is exported at a lower rate, a blended offset like 70–80% is more realistic.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does payback include panel degradation?</h3>
+        <p>No. Real panels lose about 0.5% per year, so actual lifetime savings will be slightly lower than this simple calculation suggests. Incentives and utility rules also change.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="electrical-load.html">Electrical Load Calculator</a></li>
+          <li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a></li>
+          <li><a href="home-improvement-roi.html">Home Improvement ROI Calculator</a></li>
+          <li><a href="insulation.html">Insulation Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> DOE / NREL PVWatts methodology (conceptual; no live data).</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/solar-panel-savings.js"></script>
+</body>
+</html>
