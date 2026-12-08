@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Turnover Calculator | CalcHub</title>
+  <meta name="description" content="Calculate inventory turnover (turns per year) and days in inventory from annual COGS and average inventory value. Standard retail and e-commerce inventory metric." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/inventory-turnover.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Inventory Turnover Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Inventory Turnover Calculator</h1>
+      <p class="intro">Inventory turnover measures how many times a year you sell through your average inventory. This calculator divides annual cost of goods sold (COGS) by average inventory value and also reports days in inventory. Higher turns generally mean more efficient capital use, but very high turns can signal stockouts or under-investment in inventory. It uses COGS, not revenue, and the simple annual-average method — not a rolling average or per-SKU analysis.</p>
+
+      <div class="field">
+        <label for="cogs">Annual COGS ($)</label>
+        <input type="number" id="cogs" placeholder="500000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="avgInventory">Average inventory value ($)</label>
+        <input type="number" id="avgInventory" placeholder="100000" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcInventoryTurnover">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$500,000 annual COGS, $100,000 average inventory:</strong></p>
+        <ul>
+          <li>Inventory turns per year: <strong>5.00</strong></li>
+          <li>Days in inventory: <strong>73.0</strong></li>
+        </ul>
+        <p>A turn rate of 5 means you sell through and replace your average inventory five times per year.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uses COGS ÷ average inventory. Average inventory is typically (beginning + ending) ÷ 2 from the balance sheet.</li>
+          <li>Higher turns are not always better — stockouts and lost sales matter. Compare against your category benchmark.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Days in inventory uses a 365-day year; some accountants use 360.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Turns = COGS ÷ Average inventory value</strong></p>
+        <p><strong>Days in inventory = 365 ÷ Turns</strong></p>
+        <p>Average inventory = (Beginning inventory + Ending inventory) ÷ 2.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should I use revenue or COGS?</h3>
+        <p>Use COGS. Revenue-based calculations mix margin into the metric and make cross-company comparison unreliable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's a good turnover rate?</h3>
+        <p>Depends on the industry: grocery and FMCG run 10–15+; apparel 3–6; specialty industrial goods can be 2–4. Compare to your category, not a universal benchmark.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my turnover so high?</h3>
+        <p>Very high turns often indicate understocking or frequent stockouts. Look at sell-through and out-of-stock rates alongside turnover.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+          <li><a href="dropshipping-profit.html">Dropshipping Profit Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Corporate Finance Institute; SEC Form 10-K MD&amp;A conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/inventory-turnover.js"></script>
+</body>
+</html>
