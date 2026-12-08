@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fence Calculator — Posts, Rails, Pickets, Cost | CalcHub</title>
+  <meta name="description" content="Estimate fence posts, rails, pickets, gates, and total cost from linear feet, spacing, and picket size. Free fence material calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/fence.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Fence Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Fence Calculator</h1>
+      <p class="intro">This fence calculator estimates the materials for a picket or privacy fence: posts, rail linear feet, individual pickets, gates, and total cost. Enter the fence run in linear feet, your post spacing, the number of rails per section, picket width and gap, and the number of gates. The output is a practical materials list rounded up to whole units. It assumes a straight fence on flat ground; slopes and corners add posts and complexity.</p>
+
+      <div class="field">
+        <label for="linearFeet">Fence length (linear ft)</label>
+        <input type="number" id="linearFeet" placeholder="100" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="postSpacing">Post spacing (ft)</label>
+        <input type="number" id="postSpacing" placeholder="8" min="0" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="rails">Rails per section</label>
+        <input type="number" id="rails" placeholder="2" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="picketWidth">Picket width (in)</label>
+        <input type="number" id="picketWidth" placeholder="5.5" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="picketGap">Picket gap (in)</label>
+        <input type="number" id="picketGap" placeholder="0.25" min="0" step="0.005" />
+      </div>
+      <div class="field">
+        <label for="gates">Number of gates</label>
+        <input type="number" id="gates" placeholder="2" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="costPerLF">Cost per linear foot</label>
+        <input type="number" id="costPerLF" placeholder="25" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcFence">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>100 linear ft, 8 ft post spacing, 2 rails per section, 5.5 in pickets, 1/4 in gap, 2 gates, $25 per linear foot:</strong></p>
+        <ul>
+          <li>Posts: <strong>14</strong></li>
+          <li>Rail linear feet: <strong>208 ft</strong></li>
+          <li>Pickets: <strong>209</strong></li>
+          <li>Gates: <strong>2</strong></li>
+          <li>Estimated cost: <strong>$2,500.00</strong></li>
+        </ul>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Post depth below frost line and property-line setbacks are not modeled; local code governs both.</li>
+          <li>Assumes a straight, level run; corners, slopes, and end posts may require extra posts.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Posts = ⌈LinearFeet ÷ PostSpacing⌉ + 1; Sections = ⌈LinearFeet ÷ PostSpacing⌉; RailLF = Sections × PostSpacing × RailsPerSection; PicketsPerFt = 12 ÷ (PicketWidth + PicketGap); Pickets = ⌈LinearFeet × PicketsPerFt⌉; Cost = LinearFeet × CostPerLF</strong></p>
+        <p>Linear feet and post spacing in feet; picket width and gap in inches. Cost per linear foot includes all typical materials.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What post spacing should I use?</h3>
+        <p>Eight feet is standard for most residential wood fences. Wind load, fence height, and local code may require closer spacing. Confirm with your building department before setting posts.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How deep should posts be set?</h3>
+        <p>At least 24–36 inches and below the frost line in cold climates, with concrete or gravel for drainage. Depth and diameter are code-dependent and vary widely.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do gates count as fence length?</h3>
+        <p>The gate opening is usually included in the linear-foot run. Gate hardware and framing are additional materials not covered by the per-linear-foot price.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="decking.html">Decking Calculator</a></li>
+          <li><a href="lumber.html">Lumber Calculator</a></li>
+          <li><a href="gravel.html">Gravel Calculator</a></li>
+          <li><a href="concrete.html">Concrete Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Manufacturer spacing tables; IRC post-depth provisions (referenced).</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/fence.js"></script>
+</body>
+</html>
