@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub</title>
+  <meta name="description" content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/ideal-weight.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Ideal Weight Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Ideal Weight Calculator</h1>
+      <p class="intro">This calculator gives you two answers to the same question. First, the healthy weight range for your height based on the NIH BMI band of 18.5 to 24.9. Second, a single number from the Devine formula, the clinical rule of thumb still used for drug dosing. Both are population averages. Neither measures body composition, and a number in the range does not mean you are healthy. Results are shown in kilograms and pounds.</p>
+
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" placeholder="175" min="120" max="250" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcIdealWeight">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 175 cm male:</strong></p>
+        <ul>
+          <li>Healthy BMI range (18.5–24.9): <strong>56.7–76.3 kg</strong> (125–168 lb)</li>
+          <li>Devine formula result: <strong>70.6 kg</strong> (156 lb)</li>
+        </ul>
+        <p>The same height for a female gives a Devine result of 66.1 kg (146 lb), about 4.5 kg lower because the female base value is 45.5 kg instead of 50 kg.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>BMI does not distinguish muscle from fat. A muscular athlete can register as overweight while carrying very little fat.</li>
+          <li>The Devine formula was developed in 1974 for drug dosing in a mostly white, male clinical population and has no term for body composition or age.</li>
+          <li>Both formulas use a binary male/female coefficient and are not valid for every body type, hormone profile, or intersex physiology.</li>
+          <li>Weight is not a health outcome on its own. Blood pressure, blood lipids, fitness, and waist circumference matter more.</li>
+          <li>Children, adolescents, and adults over 65 have different healthy ranges. Do not apply these results to them without clinical guidance.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Devine, men: 50 kg + 2.3 kg × (inches over 5 ft)</strong></p>
+        <p><strong>Devine, women: 45.5 kg + 2.3 kg × (inches over 5 ft)</strong></p>
+        <p><strong>BMI range: weight(kg) = BMI × height(m)², for BMI 18.5 and 24.9</strong></p>
+        <p>Height in centimetres is converted to inches by dividing by 2.54. Heights below 5 ft (152.4 cm) use the base value without an increment, which is a known limitation of the formula.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is there a single "ideal" weight?</h3>
+        <p>No. Healthy weight is a range that depends on body composition, age, and health markers. The BMI band is a screening tool, not a target.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the Devine formula give a different number?</h3>
+        <p>Devine was designed for medication dosing, not personal health targets. It produces a single point value, while the BMI range acknowledges that many weights can be healthy.</p>
+      </div>
+      <div class="faq-item">
+        <h3>I am outside the range but feel healthy. Should I worry?</h3>
+        <p>Talk to a clinician. BMI misclassifies muscular people as overweight and can miss metabolic risk in people with a "normal" BMI.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the calculator work for children?</h3>
+        <p>No. Children and adolescents require age- and sex-specific BMI percentile charts. This calculator is for adults only.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="body-fat.html">Body Fat Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Devine BJ, "Gentamicin therapy," <em>Drug Intell Clin Pharm</em> (1974); National Institutes of Health, "Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults" (1998).</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/ideal-weight.js"></script>
+</body>
+</html>
