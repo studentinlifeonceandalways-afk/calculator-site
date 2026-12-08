@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Renovation Budget Calculator | CalcHub</title>
+  <meta name="description" content="Build a home renovation budget from materials, labor, and fixture line items, then add a contingency percentage and permit fees for a realistic total." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/home-renovation-budget.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Home Renovation Budget</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Home Renovation Budget Calculator</h1>
+      <p class="intro">Renovation budgets fail for two predictable reasons: the scope was never written down, and no contingency was set aside. This calculator groups your project into three cost buckets — materials, labor, and fixtures or appliances — applies a contingency percentage on top, and adds flat permit and inspection fees. The result is a working budget number you can take to contractors rather than a rough guess.</p>
+
+      <div class="field">
+        <label for="materials">Materials (drywall, lumber, tile, paint)</label>
+        <input type="number" id="materials" placeholder="9000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="labor">Labor and subcontractors</label>
+        <input type="number" id="labor" placeholder="14000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="fixtures">Fixtures, appliances, and finishes</label>
+        <input type="number" id="fixtures" placeholder="6000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="permits">Permits, inspections, and fees</label>
+        <input type="number" id="permits" placeholder="900" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="contingency">Contingency (%)</label>
+        <input type="number" id="contingency" placeholder="15" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcHomeRenovationBudget">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Bathroom remodel with a 15% contingency:</strong></p>
+        <ul>
+          <li>Subtotal (materials + labor + fixtures): <strong>$29,000.00</strong></li>
+          <li>Contingency at 15%: <strong>$4,350.00</strong></li>
+          <li>Permits and fees: <strong>$900.00</strong></li>
+          <li>Total renovation budget: <strong>$34,250.00</strong></li>
+        </ul>
+        <p>Contingency applies to the construction subtotal, not to permit fees.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Line items are entered as totals; this tool does not price quantities by square foot or linear foot.</li>
+          <li>Structural surprises — hidden water damage, asbestos, foundation issues — are outside the contingency for most projects and can exceed it.</li>
+          <li>Permit timelines, design fees, and the cost of living elsewhere during the work are not included.</li>
+          <li>A 10–20% contingency is a common convention; larger scopes and older homes generally warrant the higher end.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Subtotal = Materials + Labor + Fixtures</strong></p>
+        <p><strong>Contingency amount = Subtotal × Contingency % ÷ 100</strong></p>
+        <p><strong>Total budget = Subtotal + Contingency amount + Permits and fees</strong></p>
+        <p>Permit and inspection fees are flat amounts and are excluded from the contingency base because they rarely change with construction surprises.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How much contingency should I budget?</h3>
+        <p>Most contractors recommend 10–15% for straightforward cosmetic work and 15–20% for projects that open walls or move plumbing and electrical.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are permits really necessary?</h3>
+        <p>For structural, electrical, plumbing, and gas work, yes in nearly every jurisdiction. Unpermitted work can complicate resale, insurance, and inspection later.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include design fees here?</h3>
+        <p>If you are paying a designer or architect separately, add that as a line in the fixtures or labor field, or track it outside this budget and add it to the total manually.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="move-cost.html">Moving Cost Calculator</a></li>
+          <li><a href="home-equity.html">Home Equity Calculator</a></li>
+          <li><a href="closing-costs.html">Closing Costs Calculator</a></li>
+          <li><a href="security-deposit.html">Security Deposit Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard contingency convention in residential construction budgeting</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/home-renovation-budget.js"></script>
+</body>
+</html>
