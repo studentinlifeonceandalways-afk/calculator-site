@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Acquisition Cost Calculator | CalcHub</title>
+  <meta name="description" content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/cac.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Customer Acquisition Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Customer Acquisition Cost Calculator</h1>
+      <p class="intro">Customer acquisition cost (CAC) is the average amount you spend to win one new customer. This calculator divides your total sales and marketing spend over a period by the number of new customers acquired in that same period. It produces blended CAC — which includes all spend, not just paid ads — and works for SaaS, e-commerce, and service businesses. It does not split organic vs. paid customers or attribute spend to specific channels.</p>
+
+      <div class="field">
+        <label for="spend">Total sales &amp; marketing spend ($)</label>
+        <input type="number" id="spend" placeholder="50000" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="newCustomers">New customers acquired</label>
+        <input type="number" id="newCustomers" placeholder="250" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcCac">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$50,000 in spend and 250 new customers:</strong></p>
+        <ul>
+          <li>Blended CAC: <strong>$200.00</strong></li>
+        </ul>
+        <p>If the average customer is worth $600 in gross profit, the LTV:CAC ratio is 3:1 — generally considered healthy.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>This is blended CAC: it includes organic and paid customers together. For paid-only CAC, enter only paid ad spend and paid-attributed customers.</li>
+          <li>Spend should include salaries, tools, agency fees, and ad spend — not just media budget.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Period alignment matters: use spend and customer counts from the same month or quarter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>CAC = Total sales &amp; marketing spend ÷ New customers acquired</strong></p>
+        <p>Both inputs should cover the same measurement period. CAC is usually reported per month, quarter, or year.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What counts as a new customer?</h3>
+        <p>A first-time purchaser or first-time paying subscriber in the period. Reactivated customers and upsells should not be counted as new.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is blended CAC usually higher than paid CAC?</h3>
+        <p>Because it includes salaries, tools, brand spend, and organic team costs in the numerator. Paid CAC isolates media spend only.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's a good CAC?</h3>
+        <p>There's no universal number — it depends on LTV. A common SaaS benchmark is LTV:CAC of 3:1 or higher, with payback under 12 months.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
+          <li><a href="churn.html">Churn Rate Calculator</a></li>
+          <li><a href="mrr-arr.html">MRR / ARR Calculator</a></li>
+          <li><a href="saas-quick-ratio.html">SaaS Quick Ratio Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SaaS Capital; David Skok, "SaaS Metrics 2.0."</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/cac.js"></script>
+</body>
+</html>
