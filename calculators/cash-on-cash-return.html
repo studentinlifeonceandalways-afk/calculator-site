@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cash-on-Cash Return Calculator | CalcHub</title>
+  <meta name="description" content="Calculate cash-on-cash return on a rental property from annual pre-tax cash flow and total cash invested, with cap rate context and equity invested." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/cash-on-cash-return.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Cash-on-Cash Return</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Cash-on-Cash Return Calculator</h1>
+      <p class="intro">Cash-on-cash return measures the annual pre-tax cash flow a rental property produces against the actual cash you put into the deal — down payment, closing costs, and rehab. Unlike cap rate, which ignores financing, it tells you what your own money is earning. Lenders and investors use it to compare leveraged deals side by side. Enter your purchase terms and annual cash flow to see your return and cap-rate context.</p>
+
+      <div class="field">
+        <label for="price">Purchase price</label>
+        <input type="number" id="price" placeholder="300000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="loan">Loan amount</label>
+        <input type="number" id="loan" placeholder="240000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="closing">Closing costs paid in cash</label>
+        <input type="number" id="closing" placeholder="8000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="rehab">Rehab / initial repairs paid in cash</label>
+        <input type="number" id="rehab" placeholder="12000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="cashflow">Annual pre-tax cash flow</label>
+        <input type="number" id="cashflow" placeholder="7200" step="100" />
+      </div>
+      <div class="field">
+        <label for="noi">Annual net operating income (for cap rate)</label>
+        <input type="number" id="noi" placeholder="19800" min="0" step="100" />
+      </div>
+
+      <button class="btn" data-calc="calcCashOnCashReturn">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$300,000 property, 80% loan, $20,000 total cash in:</strong></p>
+        <ul>
+          <li>Total cash invested: <strong>$80,000</strong></li>
+          <li>Cash-on-cash return: <strong>9.00%</strong></li>
+          <li>Cap rate: <strong>6.60%</strong></li>
+        </ul>
+        <p>Purchase price $300,000, loan $240,000, closing $8,000, rehab $12,000, annual cash flow $7,200, NOI $19,800.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Cash-on-cash return is a pre-tax figure and excludes appreciation, principal paydown, and depreciation benefits — it is not a total return.</li>
+          <li>Cash invested is assumed to be down payment plus closing costs plus rehab, with no seller credits or financed repairs.</li>
+          <li>Cash flow should already net out vacancy, operating expenses, and debt service; this page does not build those from scratch.</li>
+          <li>Cap rate uses NOI divided by purchase price and ignores financing entirely — the two metrics answer different questions.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Cash invested = Purchase price − Loan amount + Closing costs + Rehab</strong></p>
+        <p><strong>Cash-on-cash return = Annual pre-tax cash flow ÷ Cash invested × 100</strong></p>
+        <p><strong>Cap rate = Annual NOI ÷ Purchase price × 100</strong></p>
+        <p>All inputs are in the same currency. Cash flow and NOI are annual figures; the return is expressed as a percentage of equity cash, not of total property value.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a good cash-on-cash return?</h3>
+        <p>Many investors target 8–12% for leveraged residential rentals, but acceptable returns vary widely by market, property class, and risk tolerance. A high cash-on-cash return can also signal heavy leverage or optimistic expense assumptions.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How is cash-on-cash different from cap rate?</h3>
+        <p>Cap rate measures a property's unleveraged operating yield — NOI over price. Cash-on-cash measures the return on the cash you actually invested after financing. Two identical properties can have the same cap rate but very different cash-on-cash returns.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should closing costs and rehab count as cash invested?</h3>
+        <p>Yes. Any cash that leaves your pocket to acquire and stabilize the property is part of your basis for this metric. Excluding them overstates the return.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="cap-rate.html">Cap Rate Calculator</a></li>
+          <li><a href="rental-yield.html">Rental Yield Calculator</a></li>
+          <li><a href="landlord-cash-flow.html">Landlord Cash Flow Calculator</a></li>
+          <li><a href="airbnb-income.html">Airbnb Income Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Corporate Finance Institute; CCIM Institute</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/cash-on-cash-return.js"></script>
+</body>
+</html>
