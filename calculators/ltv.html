@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Lifetime Value Calculator | CalcHub</title>
+  <meta name="description" content="Calculate customer lifetime value (LTV) from average order value, purchase frequency, customer lifespan, and gross margin. Revenue LTV and net LTV for SaaS and retail." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/ltv.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Customer Lifetime Value Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Customer Lifetime Value Calculator</h1>
+      <p class="intro">Customer lifetime value (LTV) estimates the total revenue or gross profit a customer generates over their relationship with your business. This calculator uses average order value, purchase frequency per year, expected customer lifespan, and a gross margin percentage. It returns revenue LTV and margin-adjusted (net) LTV so you can compare against CAC and decide whether acquisition spend makes sense. It does not model discounting, inflation, or cohort variation over time.</p>
+
+      <div class="field">
+        <label for="aov">Average order value ($)</label>
+        <input type="number" id="aov" placeholder="80" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="frequency">Purchases per year</label>
+        <input type="number" id="frequency" placeholder="4" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="lifespan">Customer lifespan (years)</label>
+        <input type="number" id="lifespan" placeholder="3" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="grossMargin">Gross margin (%)</label>
+        <input type="number" id="grossMargin" placeholder="60" min="0" max="100" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcLtv">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$80 AOV, 4 purchases/year, 3-year lifespan, 60% margin:</strong></p>
+        <ul>
+          <li>Revenue LTV: <strong>$960.00</strong></li>
+          <li>Net LTV (at 60% margin): <strong>$576.00</strong></li>
+        </ul>
+        <p>If CAC is $200, the net LTV:CAC ratio is 2.88:1 — just under the 3:1 SaaS benchmark.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Revenue LTV multiplies AOV × frequency × lifespan. Net LTV applies the gross margin percentage to revenue LTV.</li>
+          <li>Net LTV is the more meaningful number for comparing against CAC, because CAC is also a cash cost.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>No time-value discounting, churn curve, or expansion revenue is modeled.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Revenue LTV = AOV × Purchases per year × Lifespan (years)</strong></p>
+        <p><strong>Net LTV = Revenue LTV × Gross margin %</strong></p>
+        <p>AOV is revenue per order; frequency is orders per year; lifespan is expected years of activity.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should LTV use revenue or gross margin?</h3>
+        <p>Net LTV (margin-adjusted) is the standard for comparing against CAC. Revenue LTV overstates the value because it ignores the cost of delivering the product.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I estimate lifespan?</h3>
+        <p>Lifespan ≈ 1 ÷ annual churn rate. If annual churn is 25%, expected lifespan is roughly 4 years.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's a good LTV:CAC ratio?</h3>
+        <p>3:1 or higher is a common SaaS target. Below 1:1 means you lose money on every customer acquired.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="cac.html">Customer Acquisition Cost Calculator</a></li>
+          <li><a href="churn.html">Churn Rate Calculator</a></li>
+          <li><a href="mrr-arr.html">MRR / ARR Calculator</a></li>
+          <li><a href="roas.html">Ad Spend / ROAS Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SaaS Capital; David Skok, "SaaS Metrics 2.0."</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/ltv.js"></script>
+</body>
+</html>
