@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Intake Calculator — Daily Fluid Target in Litres | CalcHub</title>
+  <meta name="description" content="Estimate a daily fluid target in litres from body weight, exercise minutes, and climate, based on Institute of Medicine and EFSA guidance." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/water-intake.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Water Intake Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Water Intake Calculator</h1>
+      <p class="intro">This calculator produces a daily fluid target in litres from your body weight, exercise duration, and typical climate. It starts from a weight-based baseline consistent with Institute of Medicine and EFSA total water intake guidance, then adds an allowance for sweat losses during exercise and a small climate adjustment. It counts all fluid, including tea, coffee, milk, and water in food. It does not diagnose dehydration or overhydration.</p>
+
+      <div class="field">
+        <label for="sex">Sex</label>
+        <select id="sex">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="weight">Body weight (kg)</label>
+        <input type="number" id="weight" placeholder="75" min="20" max="400" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="exercise">Exercise per day (minutes)</label>
+        <input type="number" id="exercise" placeholder="45" min="0" max="600" step="5" />
+      </div>
+
+      <div class="field">
+        <label for="climate">Typical climate</label>
+        <select id="climate">
+          <option value="temperate">Temperate</option>
+          <option value="hot">Hot or humid</option>
+          <option value="cold">Cold or heated indoor air</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcWaterIntake">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 75 kg male exercising 45 minutes per day in a temperate climate:</strong></p>
+        <ul>
+          <li>Weight-based baseline: <strong>2.63 L</strong></li>
+          <li>Exercise allowance: <strong>0.53 L</strong></li>
+          <li>Total daily target: <strong>3.16 L</strong> (about 107 fl oz)</li>
+        </ul>
+        <p>In a hot climate the same person would be pushed to roughly 3.47 L by the 10% climate adjustment.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Over-hydration (hyponatremia) is possible. Do not force fluid intake beyond thirst during endurance events, especially in heat.</li>
+          <li>Total fluid includes water from food (roughly 20% of intake), tea, coffee, milk, and soup. Plain drinking water is not the only source.</li>
+          <li>The sex coefficient reflects average lean-mass differences. It is not valid for every body type or hormone profile.</li>
+          <li>Heart failure, kidney disease, liver cirrhosis, and some medications require a clinician-set fluid restriction. Do not use this calculator in those cases.</li>
+          <li>Climate adjustment is a rough heuristic, not a physiological model of sweat rate.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Baseline (L) = weight(kg) × (35 ml/kg male / 31 ml/kg female) ÷ 1000</strong></p>
+        <p><strong>Exercise allowance (L) = (minutes ÷ 30) × 0.35 L</strong></p>
+        <p><strong>Climate multiplier: temperate ×1.0, hot ×1.1, cold ×1.05</strong></p>
+        <p><strong>Total = (Baseline + Exercise allowance) × Climate multiplier</strong></p>
+        <p>The per-kilogram baselines sit at the low end of the Institute of Medicine's adequate intake figures (3.7 L/day for men, 2.7 L/day for women, including food water) after adjusting for a range of body sizes.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does coffee count toward fluid intake?</h3>
+        <p>Yes. Moderate caffeine intake does not cause a net fluid loss in habitual drinkers, and coffee and tea count toward your daily total.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I drink too much water?</h3>
+        <p>Yes. Drinking well beyond thirst can dilute blood sodium and cause hyponatremia. It is rare but has occurred in endurance athletes who over-drink during long events.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I know if I am hydrated?</h3>
+        <p>Pale straw-coloured urine and infrequent thirst are reasonable everyday signs. Urine colour charts are imperfect but practical.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need more water in winter?</h3>
+        <p>Often yes. Cold air and heated indoor air increase respiratory water loss, and thirst signals are blunted in cold weather.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
+          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
+          <li><a href="alcohol-calorie.html">Alcohol Calorie Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Institute of Medicine, <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate</em> (2005); European Food Safety Authority, "Scientific Opinion on Dietary Reference Values for water" (2010).</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/water-intake.js"></script>
+</body>
+</html>
