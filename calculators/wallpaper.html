@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallpaper Calculator — Rolls Needed | CalcHub</title>
+  <meta name="description" content="Estimate wallpaper rolls needed from wall height, total wall length, roll size, pattern repeat, and waste. Free wallcovering calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/wallpaper.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html" class="active">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../construction.html">Construction</a> <span>›</span>
+      <span>Wallpaper Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Wallpaper Calculator</h1>
+      <p class="intro">Wallpaper is sold in rolls, and the number of rolls you need depends on far more than raw wall area: pattern repeat, drop length, and waste all matter. This calculator takes wall height, total wall length, the roll's width and length, and the pattern repeat to estimate usable area per roll and the total rolls required. It is designed for typical straight-pasted and pre-pasted residential wallcoverings.</p>
+
+      <div class="field">
+        <label for="wallHeight">Wall height (ft)</label>
+        <input type="number" id="wallHeight" placeholder="8" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="wallLength">Total wall length (ft)</label>
+        <input type="number" id="wallLength" placeholder="40" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="rollWidth">Roll width (ft)</label>
+        <input type="number" id="rollWidth" placeholder="1.75" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="rollLength">Roll length (ft)</label>
+        <input type="number" id="rollLength" placeholder="33" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="repeat">Pattern repeat (in)</label>
+        <input type="number" id="repeat" placeholder="24" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="waste">Waste factor (%)</label>
+        <input type="number" id="waste" placeholder="10" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcWallpaper">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>8 ft walls, 40 ft total length, 1.75 ft × 33 ft rolls, 24 in repeat, 10% waste:</strong></p>
+        <ul>
+          <li>Effective drop length: <strong>10 ft</strong></li>
+          <li>Strips per roll: <strong>3</strong></li>
+          <li>Usable area per roll: <strong>42 sq ft</strong></li>
+          <li>Rolls needed: <strong>9</strong></li>
+        </ul>
+        <p>Pattern repeat forces extra length per strip, which is why a 33 ft roll yields only 3 full drops.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+          <li>Pattern repeat increases waste; a partial roll cannot always be reused across walls.</li>
+          <li>Assumes a single continuous wall run; complex rooms with many corners will need additional rolls.</li>
+          <li>Excludes windows, doors, and openings; subtract those areas before entering wall length if you want a closer estimate.</li>
+          <li>This calculator does not collect, store, or transmit any data you enter.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>DropLength = WallHeight + (Repeat ÷ 12); StripsPerRoll = ⌊RollLength ÷ DropLength⌋; UsablePerRoll = StripsPerRoll × RollWidth × WallHeight; Rolls = ⌈(WallLength × WallHeight) ÷ UsablePerRoll × (1 + Waste ÷ 100)⌉</strong></p>
+        <p>All lengths are in feet except pattern repeat, which is entered in inches. Rolls are rounded up to whole rolls.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why does pattern repeat reduce the number of strips per roll?</h3>
+        <p>Each strip must be cut long enough to align with the next, so the effective drop length is wall height plus one repeat. If a roll is 33 ft long and the drop needs 10 ft, you get three strips per roll rather than four.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I subtract doors and windows?</h3>
+        <p>You can, but most installers recommend ordering enough to cover them anyway, since offcuts from windows and doors are rarely reusable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What about a random match or no repeat?</h3>
+        <p>Enter 0 for pattern repeat. Straight-match patterns typically need wall height plus one repeat; random-match patterns need wall height only.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="flooring.html">Flooring Calculator</a></li>
+          <li><a href="tile.html">Tile Calculator</a></li>
+          <li><a href="paint.html">Paint Calculator</a></li>
+          <li><a href="drywall.html">Drywall Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Wallcovering manufacturers' coverage tables; pattern-repeat convention.</p>
+        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/wallpaper.js"></script>
+</body>
+</html>
