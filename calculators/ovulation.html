@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub</title>
+  <meta name="description" content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/ovulation.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html" class="active">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../health.html">Health</a> <span>›</span>
+      <span>Ovulation Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Ovulation Calculator</h1>
+      <p class="intro">This calculator estimates your next ovulation date and the fertile window around it from the first day of your last period and your average cycle length. It assumes a luteal phase of about 14 days, which is the convention used in clinical guidance. Results are a planning aid for people trying to conceive. They are not a birth control method and do not diagnose fertility problems.</p>
+
+      <div class="field">
+        <label for="lastPeriod">First day of last period</label>
+        <input type="date" id="lastPeriod" />
+      </div>
+
+      <div class="field">
+        <label for="cycleLength">Average cycle length (days)</label>
+        <input type="number" id="cycleLength" placeholder="28" min="21" max="45" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcOvulation">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Last period began 1 March 2026, cycle length 30 days:</strong></p>
+        <ul>
+          <li>Estimated ovulation: <strong>17 March 2026</strong></li>
+          <li>Fertile window: <strong>12–18 March 2026</strong></li>
+          <li>Next period expected: <strong>31 March 2026</strong></li>
+        </ul>
+        <p>With a 28-day cycle and the same start date, ovulation moves to 15 March and the fertile window to 10–16 March.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Not a contraceptive method. Cycle-based estimates fail often enough that they are not recommended as sole birth control.</li>
+          <li>Does not diagnose infertility. If you have been trying to conceive for 12 months (6 months if over 35), speak with a clinician.</li>
+          <li>Assumes a regular cycle and a 14-day luteal phase. Both vary between people and between cycles.</li>
+          <li>Illness, travel, stress, and thyroid conditions can delay ovulation without changing cycle length predictions.</li>
+          <li>Only the dates and cycle length you enter are used. Nothing is stored or transmitted.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Ovulation date = Last period start + (Cycle length − 14) days</strong></p>
+        <p><strong>Fertile window = Ovulation − 5 days through Ovulation + 1 day</strong></p>
+        <p><strong>Next period = Last period start + Cycle length days</strong></p>
+        <p>The luteal phase — the time from ovulation to the next period — is relatively constant at about 14 days, so ovulation is estimated by counting backwards from the expected next period. Sperm survive up to five days in the reproductive tract and the egg survives about 24 hours, which is why the fertile window opens five days before ovulation and closes one day after.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Can I use this to avoid pregnancy?</h3>
+        <p>No. Calendar-based methods have a typical-use failure rate of roughly 12–24% per year. Use a method your clinician recommends.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How can I confirm ovulation?</h3>
+        <p>Ovulation predictor kits detect the LH surge about 24–36 hours before ovulation. Basal body temperature rises after ovulation but confirms it only in hindsight.</p>
+      </div>
+      <div class="faq-item">
+        <h3>My cycles are irregular. Will this still work?</h3>
+        <p>The estimate becomes unreliable. For irregular cycles, tracking with LH kits or working with a clinician gives a much better picture.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When is the best time to try to conceive?</h3>
+        <p>Every one to two days across the fertile window, especially the two days before estimated ovulation, gives the highest chance per cycle.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="pregnancy-due-date.html">Pregnancy Due Date Calculator</a></li>
+          <li><a href="bmi.html">BMI Calculator</a></li>
+          <li><a href="bmr.html">BMR Calculator</a></li>
+          <li><a href="sleep.html">Sleep Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> American College of Obstetricians and Gynecologists, "Fertility Awareness-Based Methods of Family Planning," Committee Opinion No. 796 (2020); ACOG patient education on ovulation and the menstrual cycle.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/ovulation.js"></script>
+</body>
+</html>
