@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversion Rate Calculator — CVR &amp; Uplift | CalcHub</title>
+  <meta name="description" content="Calculate conversion rate from conversions and visitors, plus projected conversions at 10%, 25%, and 50% relative improvement. Free CVR uplift calculator." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/conversion-rate.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Conversion Rate Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Conversion Rate Calculator</h1>
+      <p class="intro">Conversion rate is the percentage of visitors who complete a desired action — a purchase, a signup, a form fill. This calculator computes your current conversion rate from conversions and visitors, then shows what would happen to conversion volume if you improved the rate by 10%, 25%, or 50% on the same traffic. Use it to size the value of a CRO project before investing in it. It does not adjust for traffic-mix shifts, seasonality, or statistical significance.</p>
+
+      <div class="field">
+        <label for="conversions">Conversions</label>
+        <input type="number" id="conversions" placeholder="250" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="visitors">Visitors</label>
+        <input type="number" id="visitors" placeholder="10000" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcConversionRate">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>250 conversions from 10,000 visitors:</strong></p>
+        <ul>
+          <li>Conversion rate: <strong>2.50%</strong></li>
+          <li>At +10% relative: <strong>275 conversions</strong></li>
+          <li>At +25% relative: <strong>313 conversions</strong></li>
+          <li>At +50% relative: <strong>375 conversions</strong></li>
+        </ul>
+        <p>A 25% relative improvement in CVR yields 63 additional conversions at the same traffic.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uplift scenarios are relative, not absolute: +10% on a 2.5% rate yields 2.75%, not 12.5%.</li>
+          <li>Assumes traffic remains constant and the visitor mix does not change.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Does not test for statistical significance; small samples can produce noisy rates.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Conversion rate % = (Conversions ÷ Visitors) × 100</strong></p>
+        <p><strong>Conversions at +X% relative uplift = Visitors × (Current rate × (1 + X/100)) ÷ 100</strong></p>
+        <p>Conversions must not exceed visitors.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What's a good conversion rate?</h3>
+        <p>Varies widely: e-commerce averages 2–3%; SaaS free-trial pages can hit 5–10%; B2B lead-gen can be 1–2%. Compare against your own baseline and industry benchmarks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is a 50% improvement realistic?</h3>
+        <p>Rarely from one change. Large wins usually come from fixing broken checkout, page speed, or a badly mismatched ad-to-page message.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does my conversion rate fluctuate?</h3>
+        <p>Small samples produce wide confidence intervals. At 10,000 visitors and 250 conversions, the 95% confidence interval is roughly 2.2% to 2.8%.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="roas.html">Ad Spend / ROAS Calculator</a></li>
+          <li><a href="email-list-growth.html">Email List Growth Calculator</a></li>
+          <li><a href="cac.html">Customer Acquisition Cost Calculator</a></li>
+          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard conversion-rate measurement conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/conversion-rate.js"></script>
+</body>
+</html>
