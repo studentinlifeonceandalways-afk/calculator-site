@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markup Calculator — Price from Cost &amp; Markup | CalcHub</title>
+  <meta name="description" content="Calculate selling price from unit cost and desired markup percentage, plus the equivalent profit margin. Free cost-plus markup calculator for product pricing." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/markup.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Markup Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Markup Calculator</h1>
+      <p class="intro">This calculator converts a product cost and a desired markup percentage into a selling price, the dollar profit per unit, and the equivalent profit margin. Markup is the percentage added on top of cost, while margin is the percentage of the selling price that is profit — the two numbers answer different questions and are often confused. Enter your unit cost and target markup to see both views side by side. It does not account for fixed overhead, volume discounts, or taxes.</p>
+
+      <div class="field">
+        <label for="cost">Unit cost ($)</label>
+        <input type="number" id="cost" placeholder="25.00" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="markup">Desired markup (%)</label>
+        <input type="number" id="markup" placeholder="40" min="0" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcMarkup">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Cost of $25 with a 40% markup:</strong></p>
+        <ul>
+          <li>Selling price: <strong>$35.00</strong></li>
+          <li>Profit per unit: <strong>$10.00</strong></li>
+          <li>Equivalent margin: <strong>28.57%</strong></li>
+        </ul>
+        <p>Note that a 40% markup is not a 40% margin — the same sale yields 28.57% margin.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Markup is applied to unit cost only; fixed overhead and operating expenses are not included.</li>
+          <li>No sales tax, VAT, shipping, or payment processing fees are factored in.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>The result is a cost-plus price, not a market-clearing or value-based price.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Selling price = Cost × (1 + Markup ÷ 100)</strong></p>
+        <p>Margin % = (Selling price − Cost) ÷ Selling price × 100. Markup is expressed relative to cost; margin is expressed relative to price.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What's the difference between markup and margin?</h3>
+        <p>Markup is profit as a percentage of cost. Margin is profit as a percentage of selling price. A 50% markup equals a 33.3% margin; a 100% markup equals a 50% margin.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can markup be negative?</h3>
+        <p>No. A negative markup would mean selling below cost, which is a loss, not a markup. This calculator requires a markup of zero or more.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include shipping in the unit cost?</h3>
+        <p>If you pay inbound freight to get the product to you, yes — include landed cost (product + freight + duties) as the unit cost for accurate pricing.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="profit-margin.html">Profit Margin Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+          <li><a href="discount.html">Discount Calculator</a></li>
+          <li><a href="breakeven.html">Break-Even Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard cost-plus pricing conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/markup.js"></script>
+</body>
+</html>
