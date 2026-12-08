@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Deposit Calculator | CalcHub</title>
+  <meta name="description" content="Calculate the refundable security deposit balance after itemized deductions, and compare the deposit against a state maximum expressed in months of rent." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/security-deposit.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Security Deposit</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Security Deposit Calculator</h1>
+      <p class="intro">A security deposit is the tenant's money held against unpaid rent or damage beyond normal wear. At move-out, the landlord returns the balance minus documented deductions. State statutes set maximum deposit amounts — often one or two months of rent — and require written itemization and a return deadline. This calculator computes the refundable balance and flags whether the deposit exceeds a maximum you specify.</p>
+
+      <div class="field">
+        <label for="rent">Monthly rent</label>
+        <input type="number" id="rent" placeholder="1800" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="deposit">Security deposit collected</label>
+        <input type="number" id="deposit" placeholder="1800" min="0" step="50" />
+      </div>
+      <div class="field">
+        <label for="deductions">Total documented deductions</label>
+        <input type="number" id="deductions" placeholder="250" min="0" step="25" />
+      </div>
+      <div class="field">
+        <label for="maxMonths">State maximum (months of rent, 0 = no limit)</label>
+        <input type="number" id="maxMonths" placeholder="2" min="0" step="0.5" />
+
+      </div>
+
+      <button class="btn" data-calc="calcSecurityDeposit">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$1,800 rent, $1,800 deposit, $250 in deductions, 2-month statutory maximum:</strong></p>
+        <ul>
+          <li>Deposit as months of rent: <strong>1.00</strong></li>
+          <li>Maximum allowed deposit: <strong>$3,600.00</strong></li>
+          <li>Refundable balance: <strong>$1,550.00</strong></li>
+        </ul>
+        <p>The deposit is within the limit; deductions must still be itemized in writing.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Deposit maximums, interest requirements, and return deadlines vary by state and sometimes by city — the maximum here is the figure you enter.</li>
+          <li>Deductions require documentation such as receipts, invoices, and move-out photos; normal wear and tear generally cannot be charged.</li>
+          <li>Pre-existing damage documented at move-in should not appear as a deduction.</li>
+          <li>Penalties for wrongful withholding and required interest payments are not modeled.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Refundable balance = Security deposit − Documented deductions</strong></p>
+        <p><strong>Deposit in months = Security deposit ÷ Monthly rent</strong></p>
+        <p><strong>Maximum allowed = Monthly rent × Maximum months</strong> (skipped when the maximum is 0)</p>
+        <p>Deductions cannot exceed the deposit itself; if they do, the balance is zero and the landlord would need a separate claim for the shortfall.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How much can a landlord charge for a deposit?</h3>
+        <p>Many states cap it at one or two months of rent, with lower caps for furnished units or applicants with pets in some jurisdictions. Some states have no statutory cap.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What counts as normal wear and tear?</h3>
+        <p>Faded paint, minor carpet wear, small nail holes, and worn finishes from ordinary use. Cleaning beyond ordinary, unrepaired damage, and missing items are typically chargeable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>When must the deposit be returned?</h3>
+        <p>Deadlines range from 14 to 60 days depending on the state, and many require an itemized statement. Missing the deadline can trigger penalties in some jurisdictions.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="landlord-cash-flow.html">Landlord Cash Flow Calculator</a></li>
+          <li><a href="move-cost.html">Moving Cost Calculator</a></li>
+          <li><a href="rental-yield.html">Rental Yield Calculator</a></li>
+          <li><a href="home-renovation-budget.html">Home Renovation Budget Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> State landlord-tenant statutes — maximums vary by state</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/security-deposit.js"></script>
+</body>
+</html>
