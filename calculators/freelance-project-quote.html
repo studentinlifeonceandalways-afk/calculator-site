@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelance Project Quote Calculator | CalcHub</title>
+  <meta name="description" content="Build a freelance project quote from estimated hours, hourly rate, materials, contingency percentage, and tax. Clear breakdown of labor, contingency, tax, and total." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/freelance-project-quote.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Freelance Project Quote Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Freelance Project Quote Calculator</h1>
+      <p class="intro">This calculator builds a defensible freelance project quote from estimated hours, hourly rate, materials cost, a contingency percentage, and a tax rate. It separates labor, materials, contingency, and tax so you and your client can see exactly what each component contributes. Use it for fixed-fee proposals, retainer estimates, or scope-change quotes. It does not include project management overhead, software subscriptions, or payment processing fees.</p>
+
+      <div class="field">
+        <label for="hours">Estimated hours</label>
+        <input type="number" id="hours" placeholder="40" min="0" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="hourlyRate">Hourly rate ($)</label>
+        <input type="number" id="hourlyRate" placeholder="75" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="materials">Materials / third-party costs ($)</label>
+        <input type="number" id="materials" placeholder="200" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="contingency">Contingency (%)</label>
+        <input type="number" id="contingency" placeholder="10" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="taxRate">Tax rate (%)</label>
+        <input type="number" id="taxRate" placeholder="0" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcFreelanceProjectQuote">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>40 hours at $75, $200 materials, 10% contingency, 0% tax:</strong></p>
+        <ul>
+          <li>Labor: <strong>$3,000.00</strong></li>
+          <li>Contingency: <strong>$320.00</strong></li>
+          <li>Tax: <strong>$0.00</strong></li>
+          <li>Quote total: <strong>$3,520.00</strong></li>
+        </ul>
+        <p>At 8% tax, the same scope would quote at $3,801.60.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Contingency is applied to labor + materials; tax is applied to the pre-tax total after contingency.</li>
+          <li>No payment processing fees, project management time, or software subscriptions are included.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Tax rate should reflect what applies to your jurisdiction; enter 0 if the client handles tax.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Labor = Hours × Hourly rate</strong></p>
+        <p><strong>Subtotal = Labor + Materials</strong></p>
+        <p><strong>Contingency = Subtotal × (Contingency % ÷ 100)</strong></p>
+        <p><strong>Tax = (Subtotal + Contingency) × (Tax % ÷ 100)</strong></p>
+        <p><strong>Quote total = Subtotal + Contingency + Tax</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How much contingency should I add?</h3>
+        <p>10–20% is common on fixed-fee projects. Add more if scope is vague, the client is new, or third parties are involved.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I quote fixed-fee or hourly?</h3>
+        <p>Fixed-fee protects the client but shifts scope risk to you — which is why contingency matters. Hourly shifts risk to the client but caps your upside.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need to charge tax?</h3>
+        <p>Depends on jurisdiction and whether you're VAT/GST-registered. If in doubt, consult a tax professional — do not guess.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="agency-hourly-rate.html">Agency Hourly Rate Calculator</a></li>
+          <li><a href="invoice-total.html">Invoice Total Calculator</a></li>
+          <li><a href="commission.html">Commission Calculator</a></li>
+          <li><a href="payroll-cost.html">Payroll Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard freelance and agency quoting conventions.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/freelance-project-quote.js"></script>
+</body>
+</html>
