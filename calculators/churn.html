@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Churn Rate Calculator — Monthly &amp; Annual | CalcHub</title>
+  <meta name="description" content="Calculate monthly and annual customer churn rate from customers at the start of the period and customers lost. Customer churn, not revenue churn." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/churn.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Churn Rate Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Churn Rate Calculator</h1>
+      <p class="intro">Churn rate measures the percentage of customers who stop doing business with you during a period. This calculator takes the number of customers at the start of the month and the number lost during the month, then reports monthly churn and the annualized equivalent. It computes customer churn, not revenue churn — the two are different and should be tracked separately. It does not account for customers who joined mid-period.</p>
+
+      <div class="field">
+        <label for="startCustomers">Customers at start of month</label>
+        <input type="number" id="startCustomers" placeholder="1000" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="lostCustomers">Customers lost during month</label>
+        <input type="number" id="lostCustomers" placeholder="45" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcChurn">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>1,000 customers at start, 45 lost:</strong></p>
+        <ul>
+          <li>Monthly churn: <strong>4.50%</strong></li>
+          <li>Annualized churn: <strong>42.44%</strong></li>
+        </ul>
+        <p>Annualization assumes the same monthly rate compounds over 12 months: 1 − (1 − 0.045)¹² = 42.44%.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>This is customer churn — the count of lost accounts — not revenue churn or dollar churn.</li>
+          <li>Customers who joined during the month are not included in the denominator.</li>
+          <li>Annualized churn is a simple compounded projection; actual churn usually varies month to month.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Monthly churn % = (Customers lost ÷ Customers at start) × 100</strong></p>
+        <p><strong>Annual churn % = (1 − (1 − monthly churn)¹²) × 100</strong></p>
+        <p>Monthly churn is the base rate; annual churn compounds it over twelve periods.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Customer churn vs. revenue churn — which should I use?</h3>
+        <p>Both. Customer churn tells you how many accounts you're losing; revenue churn tells you how much MRR is leaving. A small number of high-value customers can drive high revenue churn with low customer churn.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is a 4.5% monthly churn good?</h3>
+        <p>It implies roughly 42% annual churn, which is high for SaaS. Best-in-class SMB SaaS is often under 2% monthly; enterprise SaaS is typically under 1%.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should churn include voluntary and involuntary losses?</h3>
+        <p>Yes for total churn. Many teams also track voluntary (cancellations) and involuntary (failed payments) separately.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="mrr-arr.html">MRR / ARR Calculator</a></li>
+          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
+          <li><a href="saas-quick-ratio.html">SaaS Quick Ratio Calculator</a></li>
+          <li><a href="cac.html">Customer Acquisition Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> SaaS Capital; Bessemer Venture Partners, State of the Cloud.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/churn.js"></script>
+</body>
+</html>
