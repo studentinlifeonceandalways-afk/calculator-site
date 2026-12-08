@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Down Payment Assistance Calculator | CalcHub</title>
+  <meta name="description" content="Estimate down payment assistance grant or loan amounts from purchase price, assistance percentage, and program cap, and see the buyer contribution still required." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/down-payment-assistance.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html" class="active">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../realestate.html">Real Estate</a> <span>›</span>
+      <span>Down Payment Assistance</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Down Payment Assistance Calculator</h1>
+      <p class="intro">Down payment assistance programs offer grants, forgivable loans, or deferred second mortgages to cover part of a buyer's down payment and closing costs. Most are run by state housing finance agencies, counties, or nonprofits and cap the benefit at a fixed dollar amount. This calculator estimates the assistance amount from a purchase price, a program percentage, and a cap, then shows what the buyer still has to bring.</p>
+
+      <div class="field">
+        <label for="price">Purchase price</label>
+        <input type="number" id="price" placeholder="320000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="pct">Assistance percentage offered (%)</label>
+        <input type="number" id="pct" placeholder="3" min="0" step="0.1" />
+      </div>
+      <div class="field">
+        <label for="cap">Program cap amount (0 = no cap)</label>
+        <input type="number" id="cap" placeholder="15000" min="0" step="500" />
+      </div>
+      <div class="field">
+        <label for="targetPct">Target down payment (%)</label>
+        <input type="number" id="targetPct" placeholder="3.5" min="0" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcDownPaymentAssistance">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$320,000 purchase, 3% assistance, $15,000 cap, 3.5% target down payment:</strong></p>
+        <ul>
+          <li>Calculated assistance (3%): <strong>$9,600.00</strong></li>
+          <li>Assistance after cap: <strong>$9,600.00</strong></li>
+          <li>Target down payment (3.5%): <strong>$11,200.00</strong></li>
+          <li>Buyer contribution still needed: <strong>$1,600.00</strong></li>
+        </ul>
+        <p>Closing costs are separate and often covered by a second program tier.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>This tool does not determine eligibility. Many programs impose income limits, purchase price limits, first-time-buyer rules, and homebuyer education requirements.</li>
+          <li>Assistance may be a grant, a forgivable loan with a residency period, or a deferred second mortgage with a repayment trigger — the structure affects true cost.</li>
+          <li>Program caps and percentages are user inputs; the placeholder values are not a claim about any specific program.</li>
+          <li>Closing costs, prepaids, and reserves are not included in the target down payment figure.</li>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Raw assistance = Purchase price × Assistance % ÷ 100</strong></p>
+        <p><strong>Assistance paid = min(Raw assistance, Program cap)</strong> (cap ignored when 0)</p>
+        <p><strong>Target down payment = Purchase price × Target % ÷ 100</strong></p>
+        <p><strong>Buyer contribution = max(0, Target down payment − Assistance paid)</strong></p>
+        <p>All amounts are in the same currency as the purchase price.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does down payment assistance have to be repaid?</h3>
+        <p>It depends on the structure. Grants are usually not repaid; forgivable loans disappear after a set occupancy period; deferred loans are typically repaid at sale, refinance, or payoff.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I combine assistance with a low-down-payment loan?</h3>
+        <p>Often yes. Many programs are designed to pair with FHA, conventional 97, or USDA financing. Stacking rules differ, so confirm with the program administrator.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is the assistance amount lower than the percentage suggests?</h3>
+        <p>Because a program cap is applied. Caps are common and often sit between $10,000 and $25,000 regardless of purchase price.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="closing-costs.html">Closing Costs Calculator</a></li>
+          <li><a href="home-equity.html">Home Equity Calculator</a></li>
+          <li><a href="property-tax.html">Property Tax Calculator</a></li>
+          <li><a href="move-cost.html">Moving Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> HUD homebuyer assistance guidance</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/down-payment-assistance.js"></script>
+</body>
+</html>
