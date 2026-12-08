@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Etsy / Amazon Fee Calculator — Net Payout | CalcHub</title>
+  <meta name="description" content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/etsy-amazon-fee.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html" class="active">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../business.html">Business</a> <span>›</span>
+      <span>Etsy / Amazon Fee Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Etsy / Amazon Fee Calculator</h1>
+      <p class="intro">This calculator estimates the net payout from a marketplace sale after three typical fee components: a flat listing fee, a percentage-based referral or commission fee, and a percentage-based payment processing fee. Because fee structures differ by category, plan, and seller status, all rates are user inputs — nothing is hardcoded. Enter the current rates from your platform's fee schedule. It does not include shipping-label costs, advertising, returns, or sales tax withheld by the platform.</p>
+
+      <div class="field">
+        <label for="salePrice">Sale price ($)</label>
+        <input type="number" id="salePrice" placeholder="40" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="listingFee">Listing fee ($ per sale)</label>
+        <input type="number" id="listingFee" placeholder="0.20" min="0" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="referralFee">Referral / commission fee (%)</label>
+        <input type="number" id="referralFee" placeholder="6.5" min="0" max="100" step="0.01" />
+      </div>
+      <div class="field">
+        <label for="processingFee">Payment processing fee (%)</label>
+        <input type="number" id="processingFee" placeholder="3" min="0" max="100" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcEtsyAmazonFee">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$40 sale, $0.20 listing, 6.5% referral, 3% processing:</strong></p>
+        <ul>
+          <li>Total fees: <strong>$4.00</strong></li>
+          <li>Net payout: <strong>$36.00</strong></li>
+          <li>Net margin: <strong>90.00%</strong></li>
+        </ul>
+        <p>That's before product cost — factor in COGS separately to see true profit per sale.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+          <li>Fee structures differ by category and plan — Etsy and Amazon in particular have offsite-ads fees and category-specific referral rates not modeled here.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+          <li>Does not include shipping-label cost, advertising, returns, or tax remitted by the platform.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Referral fee = Sale price × (Referral % ÷ 100)</strong></p>
+        <p><strong>Processing fee = Sale price × (Processing % ÷ 100)</strong></p>
+        <p><strong>Total fees = Listing fee + Referral fee + Processing fee</strong></p>
+        <p><strong>Net payout = Sale price − Total fees</strong></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What rates should I use for Etsy vs Amazon?</h3>
+        <p>Check the current fee pages — they change. Etsy referral is typically 6.5% plus processing; Amazon referral varies by category (often 8–15%) plus a per-item fee. Use current published rates.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I include shipping revenue?</h3>
+        <p>If the customer pays shipping and it's included in your sale price, yes — but the platform may charge referral fees on shipping too. If shipping is separate, add it to sale price for fee purposes.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where does product cost fit in?</h3>
+        <p>It doesn't — this is a fee calculator, not a profit calculator. Subtract product cost from net payout to get gross profit per sale.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="dropshipping-profit.html">Dropshipping Profit Calculator</a></li>
+          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
+          <li><a href="pricing.html">Pricing Calculator</a></li>
+          <li><a href="discount.html">Discount Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Etsy Seller Handbook fee page; Amazon Seller Central referral fee schedule.</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice. Platform fees and ad performance change frequently — verify current numbers with the platform.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/etsy-amazon-fee.js"></script>
+</body>
+</html>
