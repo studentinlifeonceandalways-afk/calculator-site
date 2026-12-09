@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probability Calculator — Single and Two Events | CalcHub</title>
+  <meta name="description" content="Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/probability.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Probability Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Probability Calculator</h1>
+      <p class="intro">Probability expresses how likely an event is as a number between 0 and 1. This calculator handles two cases. For a single event, enter the number of favourable outcomes and the total number of equally likely outcomes — the tool returns the probability, the percentage, and the odds in favour. For two independent events, enter each event's probability as a percentage and the tool applies the multiplication rule for "both" or the addition rule for "either". These are the two rules that underpin almost every introductory probability problem.</p>
+
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="single">Single event (favourable ÷ total)</option>
+          <option value="both">Two independent events — P(A and B)</option>
+          <option value="either">Two independent events — P(A or B)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fav">Single event — favourable outcomes</label>
+        <input type="number" id="fav" placeholder="13" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="total">Single event — total outcomes</label>
+        <input type="number" id="total" placeholder="52" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="probA">Two events — probability of A (%)</label>
+        <input type="number" id="probA" placeholder="50" min="0" max="100" step="any" />
+      </div>
+      <div class="field">
+        <label for="probB">Two events — probability of B (%)</label>
+        <input type="number" id="probB" placeholder="50" min="0" max="100" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcProbability">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Single event: 13 favourable out of 52 (drawing a heart from a deck)</strong></p>
+        <ul>
+          <li>Probability: <strong>0.25</strong></li>
+          <li>Percentage: <strong>25%</strong></li>
+          <li>Odds in favour: <strong>13 : 39</strong></li>
+        </ul>
+        <p>Two independent events at 50% each: P(A and B) = 25%; P(A or B) = 75%.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>For a single event, all outcomes are assumed equally likely. Biased dice or unfair draws are out of scope.</li>
+          <li>The "both" and "either" modes assume <strong>independent</strong> events — the outcome of one does not affect the other.</li>
+          <li>Conditional, mutually exclusive, and dependent events are not modelled. Those need P(A|B) or a contingency table.</li>
+          <li>Probabilities must be between 0% and 100%; favourable outcomes cannot exceed total outcomes.</li>
+          <li>Odds in favour are reported as favourable : unfavourable, not as a decimal ratio.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Single event:</strong> P = favourable ÷ total</p>
+        <p><strong>Both (independent):</strong> P(A and B) = P(A) × P(B)</p>
+        <p><strong>Either (independent):</strong> P(A or B) = P(A) + P(B) − P(A) × P(B)</p>
+        <p>The subtraction in the "either" formula removes the double-counted overlap. Odds in favour = favourable : (total − favourable).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the difference between "and" and "or"?</h3>
+        <p>"And" means both events happen — the probabilities multiply, so the result is smaller than either. "Or" means at least one happens — the probabilities add (minus the overlap), so the result is larger.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do I subtract P(A) × P(B) in the "or" formula?</h3>
+        <p>Adding P(A) + P(B) counts the case where both happen twice. Subtracting the overlap once corrects the double count.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for dependent events?</h3>
+        <p>No — dependent events need P(A and B) = P(A) × P(B|A), which requires a conditional probability you supply separately.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="standard-deviation.html">Standard Deviation Calculator</a></li>
+          <li><a href="average.html">Average Calculator</a></li>
+          <li><a href="ratio.html">Ratio Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> NIST/SEMATECH e-Handbook of Statistical Methods (probability definitions); standard independent-event multiplication and addition rules.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/probability.js"></script>
+</body>
+</html>
