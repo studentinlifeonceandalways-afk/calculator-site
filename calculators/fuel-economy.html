@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Economy Converter — MPG &amp; L/100km | CalcHub</title>
+  <meta name="description" content="Convert between US MPG, UK MPG, litres per 100 km and kilometres per litre using standard DOE and EPA conversion factors. Free fuel economy converter." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/fuel-economy.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Fuel Economy Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Fuel Economy Converter</h1>
+      <p class="intro">Fuel economy is quoted in miles per gallon in the United States, miles per gallon in the United Kingdom using a larger imperial gallon, litres per 100 kilometres across most of Europe, and kilometres per litre in much of Asia. Comparing a car advertised in one unit against a review written in another is easy to get wrong, so this converter applies the standard conversion constants to move a single figure between all four units.</p>
+
+      <div class="field">
+        <label for="economyValue">Fuel economy value</label>
+        <input type="number" id="economyValue" placeholder="30" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="fromUnit">From unit</label>
+        <select id="fromUnit">
+          <option value="mpg-us" selected>Miles per gallon (US)</option>
+          <option value="mpg-uk">Miles per gallon (UK, imperial)</option>
+          <option value="l/100km">Litres per 100 km</option>
+          <option value="km/l">Kilometres per litre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="toUnit">To unit</label>
+        <select id="toUnit">
+          <option value="mpg-us">Miles per gallon (US)</option>
+          <option value="mpg-uk">Miles per gallon (UK, imperial)</option>
+          <option value="l/100km" selected>Litres per 100 km</option>
+          <option value="km/l">Kilometres per litre</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcFuelEconomy">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Converting 30 MPG (US) to the other three units:</strong></p>
+        <ul>
+          <li>Litres per 100 km: <strong>7.8405 L/100km</strong></li>
+          <li>Kilometres per litre: <strong>12.754311 km/L</strong></li>
+          <li>Miles per gallon (UK): <strong>36.028555 mpg</strong></li>
+        </ul>
+        <p>The UK figure is higher because an imperial gallon holds about 4.546 litres against 3.785 US litres.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>US MPG uses the US gallon (3.785411784 L); UK MPG uses the imperial gallon (4.54609 L).</li>
+          <li>Conversions use standard DOE and EPA factors: 1 mile = 1.609344 km.</li>
+          <li>Driving conditions, temperature, payload, tyre pressure and driving style are not modelled — real-world economy will differ from any rated figure.</li>
+          <li>Litres per 100 km is inversely proportional to the other units, so a larger number means worse economy.</li>
+          <li>No currency or fuel price is involved on this page.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>km/L = value × 0.4251437075</strong> for US MPG</p>
+        <p><strong>km/L = value × 0.35400619</strong> for UK MPG</p>
+        <p><strong>km/L = 100 ÷ value</strong> for litres per 100 km</p>
+        <p>The value is converted to kilometres per litre, then converted out to the target unit using the inverse of the same constants. Litres per 100 km is computed as 100 ÷ km/L.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why is UK MPG higher than US MPG for the same car?</h3>
+        <p>An imperial gallon is about 20% larger than a US gallon, so the same car travels more miles on one imperial gallon.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is lower L/100km better?</h3>
+        <p>Yes. Litres per 100 km measures fuel consumed per distance, so a smaller number means better economy — the opposite direction to MPG.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I convert a fuel economy rating to real-world economy?</h3>
+        <p>Not reliably. Official test cycles differ from real driving, and this page converts units only, not test procedures.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does 0 mean?</h3>
+        <p>Zero L/100 km is physically impossible and is rejected, because the conversion divides by that value.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="fuel-cost.html">Fuel Cost Calculator</a></li>
+          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
+          <li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a></li>
+          <li><a href="unit-converter.html">Unit Converter</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> US Department of Energy / EPA fuel-economy conversion factors; US gallon 3.785411784 L; imperial gallon 4.54609 L.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/fuel-economy.js"></script>
+</body>
+</html>
