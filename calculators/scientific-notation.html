@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Notation Calculator — Convert &amp; Multiply | CalcHub</title>
+  <meta name="description" content="Convert any number to scientific notation, or multiply and divide two numbers given in scientific notation. Handles very large and very small values." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/scientific-notation.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Scientific Notation Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Scientific Notation Calculator</h1>
+      <p class="intro">Scientific notation writes a number as a coefficient between 1 and 10 multiplied by a power of ten — 6.022 × 10²³, 1.6 × 10⁻¹⁹. This calculator converts any decimal number into that form, and can also multiply or divide two numbers already in scientific notation. It accepts plain decimals, exponent notation like 4.5e-4, and any mix of the two. Results stay readable for values that a normal calculator would show as a wall of zeros or as 1e+21.</p>
+
+      <div class="field">
+        <label for="mode">Operation</label>
+        <select id="mode">
+          <option value="convert">Convert to scientific notation</option>
+          <option value="multiply">Multiply two numbers</option>
+          <option value="divide">Divide two numbers</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="num1">First number (e.g. 602200000000000000000000 or 6.022e23)</label>
+        <input type="text" id="num1" placeholder="0.00045" inputmode="decimal" />
+      </div>
+      <div class="field">
+        <label for="num2">Second number (multiply / divide only)</label>
+        <input type="text" id="num2" placeholder="2.5e3" inputmode="decimal" />
+      </div>
+
+      <button class="btn" data-calc="calcScientificNotation">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Convert 0.00045, then multiply by 2.5 × 10³</strong></p>
+        <ul>
+          <li>0.00045 in scientific notation: <strong>4.5 × 10⁻⁴</strong></li>
+          <li>4.5 × 10⁻⁴ × 2.5 × 10³: <strong>1.125 × 10⁰</strong> (= 1.125)</li>
+          <li>4.5 × 10⁻⁴ ÷ 2.5 × 10³: <strong>1.8 × 10⁻⁷</strong></li>
+        </ul>
+        <p>Multiplying adds the exponents; dividing subtracts them.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Zero cannot be written in scientific notation because the coefficient would be 0, which is outside the 1 ≤ |m| &lt; 10 range. The tool reports this rather than returning a nonsense value.</li>
+          <li>Inputs are parsed as IEEE 754 double-precision floating point. Values beyond roughly 15–17 significant digits lose precision.</li>
+          <li>Division by zero is rejected with an error.</li>
+          <li>Very large results (above about 1e308) overflow to infinity and are flagged.</li>
+          <li>The displayed coefficient is rounded to six decimal places; the underlying value keeps full precision.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Scientific form: x = m × 10ⁿ, with 1 ≤ |m| &lt; 10</strong></p>
+        <p>For a positive value x, the exponent is n = floor(log₁₀|x|) and the coefficient is m = x ÷ 10ⁿ. Multiplication adds exponents: (a × 10ᵖ) × (b × 10ᵠ) = (a·b) × 10ᵖ⁺ᵠ. Division subtracts them. If the product a·b falls outside [1, 10), the coefficient and exponent are normalised.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Can I type "6.022e23" instead of using × 10ⁿ?</h3>
+        <p>Yes. The "e" notation is accepted directly, as is plain decimal notation. Both are parsed the same way.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the tool refuse to convert zero?</h3>
+        <p>Scientific notation requires the coefficient to be at least 1 in absolute value. Zero cannot satisfy that, so it is simply written as 0.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How precise is the result?</h3>
+        <p>Double-precision floating point gives about 15–17 significant decimal digits. Results are exact for the inputs you can type, but not for arbitrary-length decimals.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
+          <li><a href="ratio.html">Ratio Calculator</a></li>
+          <li><a href="average.html">Average Calculator</a></li>
+          <li><a href="probability.html">Probability Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard exponent notation convention; IEEE 754 floating-point limitations.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/scientific-notation.js"></script>
+</body>
+</html>
