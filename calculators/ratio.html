@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ratio Calculator — Simplify and Convert | CalcHub</title>
+  <meta name="description" content="Simplify a ratio to its lowest terms and convert between ratio, decimal, and percentage. Works with whole numbers or decimal ratio terms." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/ratio.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Ratio Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Ratio Calculator</h1>
+      <p class="intro">A ratio compares two quantities, such as 8 cups of flour to 3 cups of sugar. This calculator reduces a ratio to its simplest whole-number form, then shows the same relationship as a decimal and as a percentage. Use it for recipes, mixing instructions, model scales, screen aspect ratios, or classroom ratio problems. Both terms must be positive numbers; decimal terms are scaled up to integers before the greatest common divisor is applied.</p>
+
+      <div class="field">
+        <label for="ratioA">First term (A)</label>
+        <input type="number" id="ratioA" placeholder="8" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="ratioB">Second term (B)</label>
+        <input type="number" id="ratioB" placeholder="3" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcRatio">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Simplify the ratio 8 : 3</strong></p>
+        <ul>
+          <li>Simplified ratio: <strong>8 : 3</strong> (already in lowest terms)</li>
+          <li>Decimal (A ÷ B): <strong>2.6667</strong></li>
+          <li>Percentage (A as a share of B): <strong>266.67%</strong></li>
+        </ul>
+        <p>The greatest common divisor of 8 and 3 is 1, so no further reduction is possible.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Both terms must be strictly positive. A ratio with a zero term is undefined.</li>
+          <li>Decimal terms are scaled to integers (up to six decimal places) before simplification, so very precise decimals may round.</li>
+          <li>This reduces two-term ratios only. Three- or four-term ratios need to be reduced in pairs.</li>
+          <li>Negative terms are not accepted; ratios of signed quantities are outside this tool's scope.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Simplified ratio = (A ÷ g) : (B ÷ g), where g = gcd(A, B)</strong></p>
+        <p>Decimal = A ÷ B. Percentage = (A ÷ B) × 100. If either term is a decimal, both are multiplied by 10 until they are whole numbers (up to six steps) before the gcd is taken. The gcd is found with the Euclidean algorithm.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What does "simplest form" mean for a ratio?</h3>
+        <p>A ratio is in simplest form when the only whole number that divides both terms evenly is 1. For example, 12 : 18 reduces to 2 : 3 because the gcd is 6.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is the percentage greater than 100%?</h3>
+        <p>The percentage shows A as a share of B, not as a share of the total. If A is larger than B, the percentage exceeds 100%. For A as a share of the whole, divide A by (A + B) instead.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for an aspect ratio like 16 : 9?</h3>
+        <p>Yes. Enter 16 and 9 and the tool confirms the ratio is already in lowest terms and reports the decimal 1.7778. Use that decimal when a form or API asks for an aspect ratio as a single number.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="fraction.html">Fraction Calculator</a></li>
+          <li><a href="average.html">Average Calculator</a></li>
+          <li><a href="standard-deviation.html">Standard Deviation Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard Euclidean algorithm and ratio-reduction convention; NIST/SEMATECH e-Handbook of Statistical Methods (proportion definitions).</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/ratio.js"></script>
+</body>
+</html>
