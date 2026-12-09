@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fuel Cost Calculator | CalcHub</title>
+  <meta name="description" content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/fuel-cost.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Fuel Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Fuel Cost Calculator</h1>
+      <p class="intro">Fuel cost for a journey is distance multiplied by consumption multiplied by price, but the units rarely line up: miles against litres, kilometres against gallons. This calculator lets you pick the distance unit, the fuel-economy unit and the price unit independently, then reports the fuel used, the total cost and the cost per mile or kilometre. It is useful for budgeting a commute, comparing two vehicles, or checking a mileage claim.</p>
+
+      <div class="field">
+        <label for="distance">Trip distance</label>
+        <input type="number" id="distance" placeholder="300" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="distUnit">Distance unit</label>
+        <select id="distUnit">
+          <option value="mi" selected>Miles</option>
+          <option value="km">Kilometres</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="economy">Fuel economy</label>
+        <input type="number" id="economy" placeholder="30" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="ecoUnit">Fuel economy unit</label>
+        <select id="ecoUnit">
+          <option value="mpg-us" selected>Miles per gallon (US)</option>
+          <option value="mpg-uk">Miles per gallon (UK)</option>
+          <option value="l/100km">Litres per 100 km</option>
+          <option value="km/l">Kilometres per litre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="fuelPrice">Fuel price</label>
+        <input type="number" id="fuelPrice" placeholder="3.50" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="priceUnit">Fuel price is per</label>
+        <select id="priceUnit">
+          <option value="gal" selected>US gallon</option>
+          <option value="l">Litre</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcFuelCost">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 300-mile trip at 30 MPG (US) with fuel at $3.50 per US gallon:</strong></p>
+        <ul>
+          <li>Fuel used: <strong>10.00 US gallons (37.85 litres)</strong></li>
+          <li>Total fuel cost: <strong>$35.00</strong></li>
+          <li>Cost per mile: <strong>$0.1167</strong></li>
+          <li>Cost per kilometre: <strong>$0.0725</strong></li>
+        </ul>
+        <p>Fuel is only one part of running a car — tyres, servicing and depreciation are not included.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Fuel price is user-supplied; prices vary by station, region and date and are not looked up.</li>
+          <li>Economy is treated as a constant average. Traffic, idling, terrain, payload, air conditioning and driving style all change real consumption.</li>
+          <li>The US gallon is 3.785411784 litres; the imperial gallon is 4.54609 litres and is only used when you select UK MPG.</li>
+          <li>No other trip costs, taxes or reimbursements are modelled.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>km/L = economy converted to kilometres per litre</strong></p>
+        <p><strong>litres used = distance<sub>km</sub> ÷ km/L</strong></p>
+        <p><strong>cost = litres used × price<sub>per litre</sub></strong> (or gallons × price per gallon)</p>
+        <p><strong>cost per mile = cost ÷ distance<sub>mi</sub></strong>; cost per kilometre uses the kilometre distance.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Can I mix miles with litres per 100 km?</h3>
+        <p>Yes. The distance unit and the economy unit are independent, and the calculator converts internally before combining them.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my real-world cost higher?</h3>
+        <p>Official economy figures come from controlled test cycles. Real driving usually uses more fuel, especially in town or with a loaded car.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include tolls or parking?</h3>
+        <p>No. This page covers fuel only; the Road Trip Cost Calculator adds tolls, lodging and food.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which gallon should I pick for UK fuel prices?</h3>
+        <p>UK fuel is sold by the litre. Choose the litre price option rather than converting to gallons.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="fuel-economy.html">Fuel Economy Converter</a></li>
+          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
+          <li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a></li>
+          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard distance × rate convention; US DOE / EPA fuel-economy conversion factors.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/fuel-cost.js"></script>
+</body>
+</html>
