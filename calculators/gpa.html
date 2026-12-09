@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPA Calculator — Weighted 4.0 Scale | CalcHub</title>
+  <meta name="description" content="Enter credits and grade points per course to get a weighted 4.0-scale GPA. Up to five course rows, total credits, and total quality points." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/gpa.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>GPA Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>GPA Calculator</h1>
+      <p class="intro">Grade point average is a credit-weighted average of your course grade points on a 4.0 scale. Each course contributes its credit hours multiplied by its grade points, and the total is divided by total credits. This calculator accepts up to five course rows, ignores blank rows, and returns your weighted GPA along with total credits and total quality points. It is the same arithmetic most registrar systems use, so you can cross-check a transcript or estimate a term GPA before grades post.</p>
+
+      <div class="field">
+        <label for="credits1">Course 1 — credits</label>
+        <input type="number" id="credits1" placeholder="3" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="points1">Course 1 — grade points (A=4.0, B=3.0, …)</label>
+        <input type="number" id="points1" placeholder="4.0" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="credits2">Course 2 — credits</label>
+        <input type="number" id="credits2" placeholder="4" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="points2">Course 2 — grade points</label>
+        <input type="number" id="points2" placeholder="3.0" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="credits3">Course 3 — credits</label>
+        <input type="number" id="credits3" placeholder="3" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="points3">Course 3 — grade points</label>
+        <input type="number" id="points3" placeholder="3.7" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="credits4">Course 4 — credits (optional)</label>
+        <input type="number" id="credits4" placeholder="" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="points4">Course 4 — grade points (optional)</label>
+        <input type="number" id="points4" placeholder="" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="credits5">Course 5 — credits (optional)</label>
+        <input type="number" id="credits5" placeholder="" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="points5">Course 5 — grade points (optional)</label>
+        <input type="number" id="points5" placeholder="" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcGpa">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Three courses: 3 cr @ 4.0, 4 cr @ 3.0, 3 cr @ 3.7</strong></p>
+        <ul>
+          <li>Total credits: <strong>10</strong></li>
+          <li>Total quality points: <strong>35.1</strong> (12 + 12 + 11.1)</li>
+          <li>Weighted GPA: <strong>3.51</strong></li>
+        </ul>
+        <p>The 4-credit B pulls the average down more than the 3-credit A raises it.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>This is a 4.0 scale only. It does not model +/- scales (A− = 3.7, B+ = 3.3) unless you enter those values directly as grade points.</li>
+          <li>Weighted honors or AP bonus points (5.0 for an AP A, for example) are not added automatically — enter the boosted grade point yourself if your school uses them.</li>
+          <li>Pass/fail, transfer, and repeated-course policies are not modelled.</li>
+          <li>Each row needs both credits and grade points; a half-filled row raises an error rather than silently contributing zero.</li>
+          <li>Only five course rows are available per calculation. For a full transcript, run the tool term by term and combine using credits and quality points.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>GPA = Σ(creditsᵢ × gradePointsᵢ) ÷ Σ(creditsᵢ)</strong></p>
+        <p>Each course contributes credits × grade points to the numerator (quality points) and its credits to the denominator. The result is the credit-weighted mean of the grade points.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why is my GPA different from the school's?</h3>
+        <p>Most differences come from rounding policies, +/- grading, honors weighting, and how repeated courses are treated. The arithmetic here is the same, but the inputs differ.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I enter an A−?</h3>
+        <p>Enter 3.7 as the grade points if your school uses that scale. The tool takes any non-negative grade point value.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I calculate a cumulative GPA?</h3>
+        <p>Yes — total your quality points and credits across terms and divide. Running this calculator term by term and adding the totals gives the same answer.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="grade.html">Grade Calculator</a></li>
+          <li><a href="test-score.html">Test Score Calculator</a></li>
+          <li><a href="final-grade-needed.html">Final Grade Needed Calculator</a></li>
+          <li><a href="average.html">Average Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard weighted-average and 4.0 grade-point conventions used by US secondary and post-secondary institutions. Letter-grade bands vary by institution.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/gpa.js"></script>
+</body>
+</html>
