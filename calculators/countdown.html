@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Countdown Calculator — Days Until a Date | CalcHub</title>
+  <meta name="description" content="See how many days, hours, and minutes remain until a target date and time — or how much time has elapsed since. Uses your browser's local clock." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/countdown.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Countdown Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Countdown Calculator</h1>
+      <p class="intro">A countdown shows how far away a future moment is — or how long ago a past one was. Enter a target date and optionally a time, press Calculate, and the tool reports the gap in whole days, hours, and minutes based on your browser's current local clock. It is ideal for deadlines, launches, trips, and event planning, and it works in both directions: future targets return “remaining,” past targets return “elapsed since.”</p>
+
+      <div class="field">
+        <label for="target-date">Target date</label>
+        <input type="date" id="target-date" />
+      </div>
+      <div class="field">
+        <label for="target-time">Target time (optional, defaults to 00:00)</label>
+        <input type="time" id="target-time" />
+      </div>
+
+      <button class="btn" data-calc="calcCountdown">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>If the current local time is December 20, 2026 at 14:30 and the target is December 25, 2026 at 09:00:</strong></p>
+        <ul>
+          <li>Days remaining: <strong>4</strong></li>
+          <li>Extra hours: <strong>18</strong></li>
+          <li>Extra minutes: <strong>30</strong></li>
+        </ul>
+        <p>Result: 4 days, 18 hours, 30 minutes until the target.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Uses the browser's local clock at the moment you press Calculate. It does not tick in real time — press Calculate again to refresh.</li>
+          <li>Time zone is not adjusted; the target and “now” are interpreted in the same local zone.</li>
+          <li>Seconds are ignored. Results are whole days, hours, and minutes.</li>
+          <li>Past targets return “elapsed since” with the same day/hour/minute breakdown.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Difference = target datetime − now (local clock).</strong></p>
+        <p>The absolute difference in milliseconds is converted to whole minutes, then split into days (1,440 minutes), hours (60 minutes), and remaining minutes.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does the countdown update in real time?</h3>
+        <p>No. It computes once when you press Calculate. Press Calculate again to refresh the result from the current clock.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Which time zone does it use?</h3>
+        <p>Your browser's local time zone. No conversion is applied, so target and now are interpreted in the same zone.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I count down to a past date?</h3>
+        <p>Yes. If the target is in the past, the result is labeled “Elapsed since target” with the same day/hour/minute breakdown.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="business-days.html">Business Days Calculator</a></li>
+          <li><a href="date-difference.html">Date Difference Calculator</a></li>
+          <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+          <li><a href="pomodoro.html">Pomodoro Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard clock-time and duration arithmetic (60-minute hour, 24-hour day).</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/countdown.js"></script>
+</body>
+</html>
