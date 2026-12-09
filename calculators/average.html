@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Average Calculator — Mean, Median, Mode | CalcHub</title>
+  <meta name="description" content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/average.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Average Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Average Calculator</h1>
+      <p class="intro">"Average" usually means the mean, but in statistics the median and mode are also averages. This calculator returns all three from a single list of numbers. Paste or type values separated by commas, spaces, or line breaks — the tool splits on any run of separators. The mean is sensitive to outliers, the median is not, and the mode shows the most frequent value. Comparing all three is the fastest way to spot a skewed data set before you rely on a single summary number.</p>
+
+      <div class="field">
+        <label for="numbers">List of numbers</label>
+        <input type="text" id="numbers" placeholder="e.g. 4, 8, 15, 16, 23, 42" />
+      </div>
+
+      <button class="btn" data-calc="calcAverage">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Data set: 4, 8, 15, 16, 23, 42</strong></p>
+        <ul>
+          <li>Count: <strong>6</strong></li>
+          <li>Mean: <strong>18</strong> (sum 108 ÷ 6)</li>
+          <li>Median: <strong>15.5</strong> (mean of the two middle values, 15 and 16)</li>
+          <li>Mode: <strong>No mode</strong> (every value appears once)</li>
+        </ul>
+        <p>The mean sits well above the median, which signals a right-skewed set driven by 42.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Numbers may be separated by commas, spaces, tabs, or newlines. Mixed separators are fine.</li>
+          <li>Blank entries and trailing separators are ignored. Non-numeric tokens raise an error naming the offending token.</li>
+          <li>If more than one value ties for the highest frequency, all tied values are reported as modes.</li>
+          <li>If every value appears exactly once, the set has no mode — that is a valid result, not an error.</li>
+          <li>For an even count, the median is the arithmetic mean of the two middle values.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Mean = (Σx) ÷ n</strong></p>
+        <p><strong>Median</strong> = the middle value of the sorted list, or the mean of the two middle values when n is even.</p>
+        <p><strong>Mode</strong> = the value (or values) with the highest frequency. n is the count of values, Σx is their sum.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should I use the mean or the median?</h3>
+        <p>Use the mean for roughly symmetric data. Use the median when the data has outliers or is skewed — incomes, house prices, and wait times are classic examples where the median is more representative.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if my data set has no mode?</h3>
+        <p>That is normal when every value is unique. The tool reports "No mode (all values appear once)" and the mean and median are still valid.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I enter negative numbers?</h3>
+        <p>Yes. Negative values are parsed normally and included in the mean, median, and mode.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="ratio.html">Ratio Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+          <li><a href="standard-deviation.html">Standard Deviation Calculator</a></li>
+          <li><a href="probability.html">Probability Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> NIST/SEMATECH e-Handbook of Statistical Methods, Section 1.3 (measures of location).</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/average.js"></script>
+</body>
+</html>
