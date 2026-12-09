@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Circle Calculator — Radius, Area, Circumference | CalcHub</title>
+  <meta name="description" content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/circle.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Circle Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Circle Calculator</h1>
+      <p class="intro">A circle is fully defined by a single measurement — its radius or its diameter. This calculator takes whichever one you have and returns the other, plus the circumference and the area. Choose the input type from the drop-down, enter the value, and the tool applies the standard π formulas. It is useful for geometry homework, checking a drawing, sizing a round table, or converting a diameter spec into a circumference. π is used at full double-precision, so results are accurate to the precision you enter.</p>
+
+      <div class="field">
+        <label for="mode">I know the</label>
+        <select id="mode">
+          <option value="radius">Radius</option>
+          <option value="diameter">Diameter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="value">Value</label>
+        <input type="number" id="value" placeholder="5" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcCircle">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Radius = 5</strong></p>
+        <ul>
+          <li>Diameter: <strong>10</strong></li>
+          <li>Circumference: <strong>31.4159</strong></li>
+          <li>Area: <strong>78.5398</strong></li>
+        </ul>
+        <p>Circumference is 2πr and area is πr²; both scale with the radius you entered.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The input value must be strictly positive.</li>
+          <li>π is treated as the irrational constant (≈ 3.141592653589793); results are rounded for display.</li>
+          <li>Only a perfect circle is modelled. Ellipses, arcs, and sectors are out of scope.</li>
+          <li>Units are whatever you supply — the tool does not convert between centimetres, inches, metres, or feet.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>d = 2r &nbsp;·&nbsp; C = 2πr &nbsp;·&nbsp; A = πr²</strong></p>
+        <p>r is the radius, d is the diameter, C is the circumference, and A is the area. If you enter a diameter, the tool first halves it to get r, then applies the same formulas.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is circumference the same as perimeter?</h3>
+        <p>For a circle, yes — "circumference" is just the special name for the distance around the outside, which is the perimeter of any shape.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does doubling the radius quadruple the area?</h3>
+        <p>Area grows with the square of the radius. Doubling r multiplies r² by 4, so the area becomes four times larger while the circumference only doubles.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I work backwards from the area?</h3>
+        <p>Yes — enter the radius you would derive as √(A ÷ π). The tool does not solve for r from A directly, but that rearrangement is one step.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="area.html">Area Calculator</a></li>
+          <li><a href="volume.html">Volume Calculator</a></li>
+          <li><a href="triangle.html">Triangle Calculator</a></li>
+          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard Euclidean geometry formulas for circles (C = 2πr, A = πr²).</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/circle.js"></script>
+</body>
+</html>
