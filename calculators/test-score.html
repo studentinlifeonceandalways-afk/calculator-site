@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Score Calculator — Percentage and Letter Grade | CalcHub</title>
+  <meta name="description" content="Enter correct answers and total questions, plus an optional wrong-answer penalty, to get the raw score, percentage, and letter band." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/test-score.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Test Score Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Test Score Calculator</h1>
+      <p class="intro">Multiple-choice tests often penalise wrong answers to discourage guessing. This calculator turns correct answers, total questions, and an optional penalty per wrong answer into a raw score, a percentage, and a letter band. With a penalty of zero it is a plain percentage score; with a penalty of 0.25 it models the classic "quarter-point off per wrong answer" rule used on many standardised exams. It also reports how many questions you got wrong, which is useful when reviewing a returned test.</p>
+
+      <div class="field">
+        <label for="correct">Correct answers</label>
+        <input type="number" id="correct" placeholder="42" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="total">Total questions</label>
+        <input type="number" id="total" placeholder="50" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="penalty">Penalty per wrong answer (optional, default 0)</label>
+        <input type="number" id="penalty" placeholder="0.25" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcTestScore">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>42 correct out of 50, penalty 0.25 per wrong answer</strong></p>
+        <ul>
+          <li>Wrong: <strong>8</strong></li>
+          <li>Raw score: <strong>40</strong> (42 − 8 × 0.25 = 42 − 2)</li>
+          <li>Percentage: <strong>80%</strong></li>
+          <li>Letter grade (typical US band): <strong>B</strong></li>
+        </ul>
+        <p>With no penalty the same test would score 84%, a B either way but eight points of raw score higher.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Wrong answers = total questions − correct answers. Unanswered questions are counted as wrong unless your test rules say otherwise.</li>
+          <li>The penalty is subtracted in raw points, not percentage points. A 0.25 penalty means a quarter of one question's worth.</li>
+          <li>Percentage is calculated against the total question count, not against the penalised maximum.</li>
+          <li>Letter bands use the common US 90/80/70/60 scale; institutions vary.</li>
+          <li>The raw score can be negative if the penalty is large enough — that is reported as-is.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Wrong = total − correct</strong></p>
+        <p><strong>Raw score = correct − (wrong × penalty)</strong></p>
+        <p><strong>Percentage = (raw score ÷ total) × 100</strong></p>
+        <p>The letter grade is looked up from the percentage using the usual band thresholds.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should unanswered questions count as wrong?</h3>
+        <p>On tests with a penalty, usually yes — an unanswered question scores zero, which is better than a wrong answer only if the penalty applies. This tool treats them as wrong by default.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does a 0.25 penalty actually cost?</h3>
+        <p>It subtracts a quarter of a point per wrong answer from your raw score. On a 50-question test with 8 wrong, the cost is 2 raw points, or 4 percentage points.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for a test with partial credit?</h3>
+        <p>Yes, if you convert partial credit into fractional correct answers. For example, half credit on two questions counts as one extra correct answer.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="grade.html">Grade Calculator</a></li>
+          <li><a href="gpa.html">GPA Calculator</a></li>
+          <li><a href="final-grade-needed.html">Final Grade Needed Calculator</a></li>
+          <li><a href="average.html">Average Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard percentage-scoring and wrong-answer-penalty conventions. Letter-grade bands vary by institution.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/test-score.js"></script>
+</body>
+</html>
