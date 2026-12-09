@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Scaling Calculator | CalcHub</title>
+  <meta name="description" content="Scale a recipe ingredient list from its original servings to any target servings. Each line keeps its own unit, so mixed-unit recipes scale correctly." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/recipe-scaling.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Recipe Scaling Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Recipe Scaling Calculator</h1>
+      <p class="intro">Most recipes are written for one yield and need adjusting for another. This calculator scales a mixed-unit ingredient list: paste each ingredient on its own line as a quantity followed by a unit, enter the original and desired servings, and every line is multiplied by the same factor while keeping its own unit. It suits recipes that mix cups, tablespoons, grams and whole items, which single-unit scalers cannot handle cleanly.</p>
+
+      <div class="field">
+        <label for="originalServings">Original servings</label>
+        <input type="number" id="originalServings" placeholder="4" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="desiredServings">Desired servings</label>
+        <input type="number" id="desiredServings" placeholder="6" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="ingredients">Ingredients — one per line, quantity first, then unit (max 10 lines)</label>
+        <textarea id="ingredients" rows="8" placeholder="2 cup flour&#10;1.5 tbsp sugar&#10;250 g butter&#10;3 egg"></textarea>
+      </div>
+
+      <button class="btn" data-calc="calcRecipeScaling">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scaling a recipe from 4 servings to 6 (factor 1.5):</strong></p>
+        <ul>
+          <li>2 cup flour → <strong>3 cup flour</strong></li>
+          <li>1.5 tbsp sugar → <strong>2.25 tbsp sugar</strong></li>
+          <li>250 g butter → <strong>375 g butter</strong></li>
+          <li>3 egg → <strong>4.5 egg</strong></li>
+        </ul>
+        <p>Half an egg is awkward in practice — beat one and use half by weight.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Quantities are scaled linearly by the ratio desired ÷ original servings.</li>
+          <li>Unit labels are preserved exactly as typed; no unit conversion is performed between lines.</li>
+          <li>Cooking time, pan size, leavening, salt and seasoning are not adjusted — these rarely scale linearly.</li>
+          <li>Up to 10 ingredient lines are accepted; blank lines are ignored.</li>
+          <li>Each line must begin with a number. Lines without a numeric quantity are rejected with an error naming the line.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>factor = desired servings ÷ original servings</strong></p>
+        <p><strong>scaled quantity = original quantity × factor</strong></p>
+        <p>Each line is split on whitespace: the first token is parsed as the quantity, the remaining tokens form the unit label, which is echoed back unchanged alongside the scaled number.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How is this different from a serving-size scaler?</h3>
+        <p>A serving-size scaler assumes one unit system. This page accepts a different unit on every line, so a recipe mixing cups, grams and whole items scales without converting anything.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I scale a recipe down?</h3>
+        <p>Yes. Enter a desired serving count lower than the original and the factor will be below 1.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why did my line get rejected?</h3>
+        <p>The first word on every line must be a number, such as 2, 1.5 or 0.25. Words like "half" or "a pinch" are not parsed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I scale spices the same way?</h3>
+        <p>Usually not. Salt, chilli and strong spices often need less than a straight multiplication, so taste as you go.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="cooking-measurement.html">Cooking Measurement Converter</a></li>
+          <li><a href="weight.html">Weight Converter</a></li>
+          <li><a href="unit-converter.html">Unit Converter</a></li>
+          <li><a href="length.html">Length Converter</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard proportional scaling convention; unit-preservation convention.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/recipe-scaling.js"></script>
+</body>
+</html>
