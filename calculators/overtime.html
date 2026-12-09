@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Overtime Calculator — Regular vs Overtime Hours | CalcHub</title>
+  <meta name="description" content="Split weekly hours into regular and overtime using a custom threshold and multiplier. Reports regular hours, overtime hours, total hours, and weighted hours." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/overtime.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Overtime Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Overtime Calculator</h1>
+      <p class="intro">This calculator splits a weekly hours total into regular hours and overtime hours using a threshold and a multiplier that you control. The defaults follow the US FLSA convention — 40 hours per week at 1.5× — but both values are editable, so the tool also works for other thresholds and premium rates. The output is hours-based: regular hours, overtime hours, total hours, and overtime-weighted hours (regular + overtime × multiplier). For a rate-based overtime pay calculation, see Finance's Overtime Pay Calculator.</p>
+
+      <div class="field">
+        <label for="weekly-hours">Total weekly hours</label>
+        <input type="number" id="weekly-hours" placeholder="46" min="0" step="0.25" />
+      </div>
+      <div class="field">
+        <label for="threshold">Overtime threshold (hours per week)</label>
+        <input type="number" id="threshold" placeholder="40" min="0.01" step="0.5" />
+      </div>
+      <div class="field">
+        <label for="multiplier">Overtime multiplier</label>
+        <input type="number" id="multiplier" placeholder="1.5" min="1" step="0.1" />
+      </div>
+
+      <button class="btn" data-calc="calcOvertime">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>46 weekly hours, 40-hour threshold, 1.5× multiplier:</strong></p>
+        <ul>
+          <li>Regular hours: <strong>40</strong></li>
+          <li>Overtime hours: <strong>6</strong></li>
+          <li>Total hours: <strong>46</strong></li>
+          <li>Overtime-weighted hours: <strong>49</strong> (40 + 6 × 1.5)</li>
+        </ul>
+        <p>Weighted hours are useful for quick pay-equivalent comparisons, but they are not a dollar amount.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The 40 h/week default follows the US FLSA convention. Overtime thresholds vary by jurisdiction and by employment contract — enter your own value when needed.</li>
+          <li>The 1.5× multiplier is a default only; enter 2.0 for double time or 1.25 for time-and-a-quarter.</li>
+          <li>Weekly total only. Does not model daily overtime, seventh-day premiums, or state-specific rules.</li>
+          <li>No currency is calculated on this page. Weighted hours are an hours-equivalent, not a dollar amount.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Regular = min(total, threshold); Overtime = max(0, total − threshold); Weighted = regular + overtime × multiplier.</strong></p>
+        <p>Total is your weekly hours. Threshold is the weekly hour count at which overtime begins. Multiplier is the overtime premium factor (1.5 for time-and-a-half).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the default overtime threshold?</h3>
+        <p>40 hours per week, following the US FLSA convention. Change the field if your jurisdiction or contract uses a different threshold.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What does the multiplier do?</h3>
+        <p>It computes overtime-weighted hours = regular + overtime × multiplier. For example, 6 overtime hours at 1.5× count as 9 weighted hours.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it model daily overtime?</h3>
+        <p>No. This page models weekly overtime only. Some jurisdictions and contracts also apply daily overtime rules; those are not modeled.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is this the same as Finance's Overtime Pay Calculator?</h3>
+        <p>No. This page splits weekly hours into regular vs overtime. Finance's Overtime Pay Calculator computes dollar pay from an hourly rate, overtime hours, and a multiplier. Both are separate tools with different scopes.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="hours.html">Hours Calculator</a></li>
+          <li><a href="timesheet.html">Timesheet Calculator</a></li>
+          <li><a href="business-days.html">Business Days Calculator</a></li>
+          <li><a href="meeting-cost.html">Meeting Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> US FLSA 40-hour weekly overtime convention; thresholds vary by jurisdiction and contract.</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/overtime.js"></script>
+</body>
+</html>
