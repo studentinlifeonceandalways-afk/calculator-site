@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub</title>
+  <meta name="description" content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/quadratic.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Quadratic Equation Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Quadratic Equation Calculator</h1>
+      <p class="intro">A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. This calculator finds both roots using the quadratic formula, reports the discriminant that tells you whether the roots are real or complex, and gives the vertex of the parabola. It handles all three discriminant cases — two distinct real roots, one repeated real root, and a conjugate pair of complex roots — and flags a = 0 as invalid, because that equation is linear rather than quadratic.</p>
+
+      <div class="field">
+        <label for="qa">Coefficient a</label>
+        <input type="number" id="qa" placeholder="1" step="any" />
+      </div>
+      <div class="field">
+        <label for="qb">Coefficient b</label>
+        <input type="number" id="qb" placeholder="-3" step="any" />
+      </div>
+      <div class="field">
+        <label for="qc">Constant c</label>
+        <input type="number" id="qc" placeholder="2" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcQuadratic">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Solve x² − 3x + 2 = 0 (a = 1, b = −3, c = 2)</strong></p>
+        <ul>
+          <li>Discriminant: <strong>1</strong> (positive → two distinct real roots)</li>
+          <li>Roots: <strong>x₁ = 2, x₂ = 1</strong></li>
+          <li>Vertex: <strong>(1.5, −0.25)</strong></li>
+        </ul>
+        <p>Because the discriminant is positive, the parabola crosses the x-axis twice.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>If a = 0 the equation is linear, not quadratic; the tool rejects it with an error.</li>
+          <li>Complex roots are shown in the form p + qi and p − qi. The imaginary unit i is not a numeric result you can feed back into the inputs.</li>
+          <li>Roots are computed in floating point; very large coefficients may show small rounding error.</li>
+          <li>The vertex is reported as (x, y) in the same units as your coefficients.</li>
+          <li>This solves a single quadratic equation; it does not factor expressions or handle inequalities.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>x = (−b ± √(b² − 4ac)) ÷ 2a</strong></p>
+        <p><strong>Discriminant Δ = b² − 4ac.</strong> If Δ &gt; 0 there are two distinct real roots; if Δ = 0 there is one repeated real root; if Δ &lt; 0 the roots are complex conjugates. The vertex of y = ax² + bx + c is at x = −b ÷ 2a, and y is found by substituting that x back into the equation.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What does the discriminant tell me?</h3>
+        <p>It tells you how many real solutions exist. Positive: two; zero: one; negative: none (the two roots are complex). This is why it is sometimes called the "root nature" indicator.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is a = 0 rejected?</h3>
+        <p>Dividing by 2a in the quadratic formula breaks down when a = 0. In that case the equation reduces to bx + c = 0, which has a single solution −c ÷ b — use a linear solver instead.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the vertex used for?</h3>
+        <p>The vertex is the highest or lowest point on the parabola. It is the minimum when a &gt; 0 and the maximum when a &lt; 0, which makes it useful for optimisation problems.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="scientific-notation.html">Scientific Notation Calculator</a></li>
+          <li><a href="triangle.html">Triangle Calculator</a></li>
+          <li><a href="area.html">Area Calculator</a></li>
+          <li><a href="volume.html">Volume Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard quadratic formula and discriminant convention (elementary algebra).</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/quadratic.js"></script>
+</body>
+</html>
