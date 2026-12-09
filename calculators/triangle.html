@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triangle Calculator — Sides, Area, Angles | CalcHub</title>
+  <meta name="description" content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/triangle.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Triangle Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Triangle Calculator</h1>
+      <p class="intro">Given all three side lengths of a triangle (the SSS case), every other property is determined. This calculator returns the area using Heron's formula, the perimeter, and all three interior angles using the law of cosines. It first checks the triangle inequality — the sum of any two sides must exceed the third — and rejects side combinations that cannot close into a triangle. Angles are reported in degrees and sum to 180°, which is a useful cross-check on the result.</p>
+
+      <div class="field">
+        <label for="sideA">Side a</label>
+        <input type="number" id="sideA" placeholder="3" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="sideB">Side b</label>
+        <input type="number" id="sideB" placeholder="4" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="sideC">Side c</label>
+        <input type="number" id="sideC" placeholder="5" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcTriangle">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Sides a = 3, b = 4, c = 5</strong></p>
+        <ul>
+          <li>Area: <strong>6</strong></li>
+          <li>Perimeter: <strong>12</strong></li>
+          <li>Angle A (opposite a): <strong>36.87°</strong></li>
+          <li>Angle B (opposite b): <strong>53.13°</strong></li>
+          <li>Angle C (opposite c): <strong>90°</strong></li>
+        </ul>
+        <p>This is the classic 3-4-5 right triangle; angle C is exactly 90°.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>All three sides must be strictly positive.</li>
+          <li>The triangle inequality must hold: a + b &gt; c, a + c &gt; b, and b + c &gt; a. Combinations that fail are rejected.</li>
+          <li>Angles are computed from the law of cosines and reported in degrees; they sum to 180° up to rounding.</li>
+          <li>Only the SSS case is supported. Two sides and an angle (SAS) or two angles and a side (ASA) need a different solver.</li>
+          <li>Degenerate triangles (zero area, collinear points) fail the strict inequality check.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Area = √( s(s−a)(s−b)(s−c) )</strong> where s = (a + b + c) ÷ 2 (Heron's formula).</p>
+        <p><strong>Angle A = arccos( (b² + c² − a²) ÷ 2bc )</strong> (law of cosines), with the other angles found by cyclic substitution. The result is converted from radians to degrees by multiplying by 180 ÷ π. Perimeter = a + b + c.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why was my side combination rejected?</h3>
+        <p>It failed the triangle inequality — for example, 1, 2, and 5 cannot form a triangle because 1 + 2 is less than 5. The two short sides must be able to reach across the longest one.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I know which angle is which?</h3>
+        <p>By convention, angle A is opposite side a, angle B opposite side b, and angle C opposite side c. The largest angle is always opposite the longest side.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for a right triangle?</h3>
+        <p>Yes. If a² + b² = c², the tool will report one angle as 90° and the other two as complementary.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="circle.html">Circle Calculator</a></li>
+          <li><a href="area.html">Area Calculator</a></li>
+          <li><a href="volume.html">Volume Calculator</a></li>
+          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Heron's formula and the law of cosines (standard Euclidean geometry).</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/triangle.js"></script>
+</body>
+</html>
