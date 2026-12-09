@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Budget Calculator | CalcHub</title>
+  <meta name="description" content="Build a trip budget from days, travelers, daily lodging, food and activity costs, plus one-time flights, visas and insurance. See per-person totals." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/travel-budget.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Travel Budget Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Travel Budget Calculator</h1>
+      <p class="intro">A trip budget splits cleanly into recurring daily costs and one-time costs. Lodging, food and activities scale with both days and travellers; flights, visas and insurance are paid once. This calculator multiplies the daily figures by days and travellers, adds the one-time items, and reports the total alongside a per-person and per-day breakdown so you can see where the money actually goes before you book.</p>
+
+      <div class="field">
+        <label for="tbDays">Trip length (days)</label>
+        <input type="number" id="tbDays" placeholder="7" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbTravelers">Number of travelers</label>
+        <input type="number" id="tbTravelers" placeholder="2" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbLodging">Lodging per person per day</label>
+        <input type="number" id="tbLodging" placeholder="90" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbFood">Food per person per day</label>
+        <input type="number" id="tbFood" placeholder="45" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbActivities">Activities per person per day</label>
+        <input type="number" id="tbActivities" placeholder="25" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbFlights">Flights — one-time total (optional)</label>
+        <input type="number" id="tbFlights" placeholder="900" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbVisas">Visas — one-time total (optional)</label>
+        <input type="number" id="tbVisas" placeholder="50" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbInsurance">Travel insurance — one-time total (optional)</label>
+        <input type="number" id="tbInsurance" placeholder="120" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="tbOther">Other one-time costs (optional)</label>
+        <input type="number" id="tbOther" placeholder="0" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcTravelBudget">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>7 days, 2 travelers, $90 lodging + $45 food + $25 activities per person per day, plus $900 flights, $50 visas and $120 insurance:</strong></p>
+        <ul>
+          <li>Daily costs per person per day: <strong>$160.00</strong></li>
+          <li>All daily costs: <strong>$2,240.00</strong></li>
+          <li>One-time costs: <strong>$1,070.00</strong></li>
+          <li>Total trip budget: <strong>$3,310.00</strong></li>
+          <li>Per person: <strong>$1,655.00</strong>; per day: <strong>$472.86</strong></li>
+        </ul>
+        <p>Daily spending is about two-thirds of this budget; flights are the single largest line.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Daily costs are assumed constant for every day and every traveller; some days will cost more, some less.</li>
+          <li>Currency exchange, local taxes, tips, resort fees and price changes between planning and travel are not modelled.</li>
+          <li>One-time costs are entered as totals for the whole party, not per person.</li>
+          <li>Optional fields left blank are treated as zero.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>daily total = days × travelers × (lodging + food + activities)</strong></p>
+        <p><strong>one-time total = flights + visas + insurance + other</strong></p>
+        <p><strong>trip budget = daily total + one-time total</strong></p>
+        <p>Per person divides the trip budget by travellers; per day divides it by days.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should flights be per person or total?</h3>
+        <p>Enter the total you will actually pay for everyone. If each ticket is $450 for two people, enter 900.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I handle a shared hotel room?</h3>
+        <p>Divide the nightly room rate by the number of people sharing it, then enter that as the per-person lodging figure.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include a contingency buffer?</h3>
+        <p>No. Many travellers add 10–15% on top; you can enter that in the other one-time costs field.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I budget in another currency?</h3>
+        <p>Yes. Enter every figure in the same currency and the totals will be in that currency, displayed with a $ symbol.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
+          <li><a href="fuel-cost.html">Fuel Cost Calculator</a></li>
+          <li><a href="luggage-size.html">Luggage Size Calculator</a></li>
+          <li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard trip-cost convention (recurring daily costs plus one-time costs).</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/travel-budget.js"></script>
+</body>
+</html>
