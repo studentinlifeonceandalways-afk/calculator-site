@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro Calculator — Focus Time Planner | CalcHub</title>
+  <meta name="description" content="Plan focus sessions with custom work minutes, break minutes, and cycle count. Reports total focus time, total break time, and total elapsed time." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/pomodoro.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Pomodoro Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Pomodoro Calculator</h1>
+      <p class="intro">The Pomodoro Technique breaks work into focused intervals separated by short breaks. This calculator lets you plan a session by entering work minutes, break minutes, and the number of cycles, then reports total focus time, total break time, and total elapsed time. The classic convention is 25 minutes of work followed by a 5-minute break, but every field is editable. The tool is a planner, not a timer: it does not tick, count down, or store your sessions.</p>
+
+      <div class="field">
+        <label for="work-minutes">Work minutes per cycle</label>
+        <input type="number" id="work-minutes" placeholder="25" min="1" step="1" />
+      </div>
+      <div class="field">
+        <label for="break-minutes">Break minutes between cycles</label>
+        <input type="number" id="break-minutes" placeholder="5" min="0" step="1" />
+      </div>
+      <div class="field">
+        <label for="cycles">Number of cycles</label>
+        <input type="number" id="cycles" placeholder="4" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcPomodoro">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>25 work minutes, 5 break minutes, 4 cycles:</strong></p>
+        <ul>
+          <li>Total focus time: <strong>100 min</strong></li>
+          <li>Total break time: <strong>15 min</strong> (3 breaks between 4 cycles)</li>
+          <li>Total elapsed time: <strong>115 min</strong> (1.92 h)</li>
+        </ul>
+        <p>A 4-cycle session has 3 breaks because breaks separate the work intervals; there is no break after the final work interval.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The 25/5 convention comes from Cirillo's Pomodoro Technique; both values are fully customizable.</li>
+          <li>Breaks are counted between cycles only: N cycles have N−1 breaks. The calculator does not add a break after the last work interval.</li>
+          <li>No live timer and no session tracking. The tool computes totals from the values you enter when you press Calculate.</li>
+          <li>Does not model longer “long breaks,” task switching, or interruptions.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Focus = work × cycles; Break = break × max(0, cycles − 1); Elapsed = Focus + Break.</strong></p>
+        <p>Work and break are minutes per interval. Cycles is a whole number. Elapsed is converted to hours by dividing by 60.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why are there only N−1 breaks?</h3>
+        <p>In the standard Pomodoro sequence, a break follows every work interval except the last one. A 4-cycle session is work, break, work, break, work, break, work — four work intervals and three breaks.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I customize the timings?</h3>
+        <p>Yes. Work minutes, break minutes, and cycle count are all editable. Common alternatives include 50/10 and 90/15.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it run a timer?</h3>
+        <p>No. This is a planning calculator. It computes totals once when you press Calculate and does not tick, count down, or persist anything.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="meeting-cost.html">Meeting Cost Calculator</a></li>
+          <li><a href="hours.html">Hours Calculator</a></li>
+          <li><a href="timesheet.html">Timesheet Calculator</a></li>
+          <li><a href="countdown.html">Countdown Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Cirillo's Pomodoro Technique (25/5 convention; timings fully customizable).</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/pomodoro.js"></script>
+</body>
+</html>
