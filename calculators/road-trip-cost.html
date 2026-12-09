@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Road Trip Cost Calculator | CalcHub</title>
+  <meta name="description" content="Total road trip cost from distance, fuel economy and fuel price, plus tolls, lodging and food. See fuel vs non-fuel split and cost per mile." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/road-trip-cost.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Road Trip Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Road Trip Cost Calculator</h1>
+      <p class="intro">Fuel is rarely the biggest line on a road trip budget, but it is the one that changes with every detour. This calculator works out the fuel component from distance, fuel economy and fuel price, then adds tolls, lodging and food to give a full trip total with a cost-per-mile and cost-per-kilometre figure. Use it to compare routes, decide whether a longer but cheaper road is worth it, or set a realistic budget before you leave.</p>
+
+      <div class="field">
+        <label for="rtDistance">Total distance</label>
+        <input type="number" id="rtDistance" placeholder="900" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="rtDistUnit">Distance unit</label>
+        <select id="rtDistUnit">
+          <option value="mi" selected>Miles</option>
+          <option value="km">Kilometres</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rtEconomy">Fuel economy</label>
+        <input type="number" id="rtEconomy" placeholder="30" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="rtEcoUnit">Fuel economy unit</label>
+        <select id="rtEcoUnit">
+          <option value="mpg-us" selected>Miles per gallon (US)</option>
+          <option value="mpg-uk">Miles per gallon (UK)</option>
+          <option value="l/100km">Litres per 100 km</option>
+          <option value="km/l">Kilometres per litre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rtFuelPrice">Fuel price</label>
+        <input type="number" id="rtFuelPrice" placeholder="3.50" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="rtPriceUnit">Fuel price is per</label>
+        <select id="rtPriceUnit">
+          <option value="gal" selected>US gallon</option>
+          <option value="l">Litre</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rtTolls">Tolls (optional)</label>
+        <input type="number" id="rtTolls" placeholder="40" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="rtLodging">Lodging (optional)</label>
+        <input type="number" id="rtLodging" placeholder="420" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="rtFood">Food and incidentals (optional)</label>
+        <input type="number" id="rtFood" placeholder="180" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcRoadTripCost">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>900 miles at 30 MPG (US), fuel at $3.50/gal, plus $40 tolls, $420 lodging and $180 food:</strong></p>
+        <ul>
+          <li>Fuel used: <strong>30.00 US gallons</strong></li>
+          <li>Fuel cost: <strong>$105.00</strong></li>
+          <li>Non-fuel costs: <strong>$640.00</strong></li>
+          <li>Total trip cost: <strong>$745.00</strong></li>
+          <li>Cost per mile: <strong>$0.8278</strong></li>
+        </ul>
+        <p>Fuel is only about 14% of this trip — lodging dominates the budget.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Fuel price, tolls, lodging and food are user-supplied; nothing is looked up or estimated from a database.</li>
+          <li>Fuel economy is treated as a constant average; traffic, idling, terrain, payload and air conditioning all change real consumption.</li>
+          <li>Optional fields left blank are treated as zero.</li>
+          <li>Toll changes, parking, vehicle wear, depreciation and roadside emergencies are not modelled.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>litres used = distance<sub>km</sub> ÷ km/L</strong></p>
+        <p><strong>fuel cost = litres used × price per litre</strong> (or gallons × price per gallon)</p>
+        <p><strong>total = fuel cost + tolls + lodging + food</strong></p>
+        <p><strong>cost per mile = total ÷ distance<sub>mi</sub></strong>, with the kilometre equivalent computed the same way.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Should I include the return leg?</h3>
+        <p>Yes. Enter the round-trip distance, or run the calculator twice if the outbound and return routes differ.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is my fuel estimate low?</h3>
+        <p>Highway economy figures assume steady cruising. Hills, roof boxes, headwinds and heavy loads all increase consumption.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for a business mileage claim?</h3>
+        <p>It gives a fuel-only figure. Reimbursement rates usually cover wear and depreciation as well, so check your organisation's policy.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I am driving an EV?</h3>
+        <p>Use the EV Charging Cost Calculator for the energy component, then add your other costs separately.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="fuel-cost.html">Fuel Cost Calculator</a></li>
+          <li><a href="fuel-economy.html">Fuel Economy Converter</a></li>
+          <li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a></li>
+          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard distance × rate convention; US DOE / EPA fuel-economy conversion factors.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/road-trip-cost.js"></script>
+</body>
+</html>
