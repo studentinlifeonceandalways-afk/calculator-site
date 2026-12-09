@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EV Charging Cost Calculator | CalcHub</title>
+  <meta name="description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/ev-charging-cost.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>EV Charging Cost Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>EV Charging Cost Calculator</h1>
+      <p class="intro">The cost of an electric vehicle charging session depends on how much energy the battery actually gains and how efficiently the charger delivers it. This calculator takes the battery capacity, the starting and target state of charge, your electricity rate and an optional charging efficiency, then reports the energy added, the energy drawn from the supply and the session cost. It works for home charging and for public chargers where you know the per-kWh price.</p>
+
+      <div class="field">
+        <label for="batteryKwh">Battery capacity (kWh)</label>
+        <input type="number" id="batteryKwh" placeholder="75" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="startSoc">Starting state of charge (%)</label>
+        <input type="number" id="startSoc" placeholder="20" min="0" max="100" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="targetSoc">Target state of charge (%)</label>
+        <input type="number" id="targetSoc" placeholder="80" min="0" max="100" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="ratePerKwh">Electricity rate ($/kWh)</label>
+        <input type="number" id="ratePerKwh" placeholder="0.16" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="efficiency">Charging efficiency (%) — optional, defaults to 100</label>
+        <input type="number" id="efficiency" placeholder="90" min="1" max="100" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcEvChargingCost">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 75 kWh battery charged from 20% to 80% at $0.16/kWh with 90% efficiency:</strong></p>
+        <ul>
+          <li>Energy added to the battery: <strong>45.00 kWh</strong></li>
+          <li>Energy drawn from the supply: <strong>50.00 kWh</strong></li>
+          <li>Charging cost: <strong>$8.00</strong></li>
+          <li>Effective cost per kWh added: <strong>$0.1778</strong></li>
+        </ul>
+        <p>Efficiency losses are the difference between what the battery stores and what the meter bills.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Energy added = battery capacity × (target − start) ÷ 100, which assumes the usable capacity equals the stated capacity.</li>
+          <li>Charging efficiency is a user input. Real efficiency varies with charger type, temperature and battery state, and is often 85–95% for AC charging.</li>
+          <li>Time-of-use tariffs, demand charges, session fees, idle fees and public-charger connection fees are not modelled.</li>
+          <li>Battery degradation and charging taper above roughly 80% are not modelled.</li>
+          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>energy added (kWh) = capacity × (target% − start%) ÷ 100</strong></p>
+        <p><strong>grid energy (kWh) = energy added ÷ (efficiency ÷ 100)</strong></p>
+        <p><strong>cost = grid energy × rate per kWh</strong></p>
+        <p>Cost per kWh added divides the total cost by the energy added, which is the price you effectively pay per stored kilowatt-hour.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why is the cost based on grid energy rather than energy added?</h3>
+        <p>You pay the meter for what the charger draws, and some of that is lost as heat before it reaches the battery.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What efficiency should I use?</h3>
+        <p>90% is a reasonable starting point for home AC charging. If you leave the field blank the calculator assumes no losses.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this include public charger session fees?</h3>
+        <p>No. Only the per-kWh price you enter is applied. Add any fixed fees separately.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use it for a plug-in hybrid?</h3>
+        <p>Yes, as long as you enter the usable battery capacity in kWh rather than the total pack rating.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="fuel-cost.html">Fuel Cost Calculator</a></li>
+          <li><a href="fuel-economy.html">Fuel Economy Converter</a></li>
+          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
+          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> US Department of Energy Alternative Fuels Data Center charging-efficiency convention; user-supplied electricity rate.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/ev-charging-cost.js"></script>
+</body>
+</html>
