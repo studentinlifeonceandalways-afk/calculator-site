@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weight Converter — Metric &amp; Imperial | CalcHub</title>
+  <meta name="description" content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/weight.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Weight Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Weight Converter</h1>
+      <p class="intro">Weight and mass are quoted in different units depending on where you are and what you are measuring: milligrams on a supplement label, kilograms on a shipping form, pounds on a gym plate, stones on a bathroom scale in the UK. This converter moves a single value between milligrams, grams, kilograms, tonnes, ounces, pounds and stones using the exact international avoirdupois definitions, so you can compare figures from different sources without reaching for a calculator.</p>
+
+      <div class="field">
+        <label for="weightValue">Value to convert</label>
+        <input type="number" id="weightValue" placeholder="70" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="fromUnit">From unit</label>
+        <select id="fromUnit">
+          <option value="mg">Milligram (mg)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg" selected>Kilogram (kg)</option>
+          <option value="t">Metric tonne (t)</option>
+          <option value="oz">Ounce (oz)</option>
+          <option value="lb">Pound (lb)</option>
+          <option value="st">Stone (st)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="toUnit">To unit</label>
+        <select id="toUnit">
+          <option value="mg">Milligram (mg)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg">Kilogram (kg)</option>
+          <option value="t">Metric tonne (t)</option>
+          <option value="oz">Ounce (oz)</option>
+          <option value="lb" selected>Pound (lb)</option>
+          <option value="st">Stone (st)</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcWeight">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Converting 70 kilograms to pounds and stones:</strong></p>
+        <ul>
+          <li>Kilograms to pounds factor: <strong>1 kg = 2.2046226 lb</strong></li>
+          <li>Result: <strong>70 kg = 154.323584 lb</strong></li>
+          <li>Same value in stones: <strong>11.023113 st</strong></li>
+        </ul>
+        <p>Seventy kilograms is about 11 stone, the figure a UK bathroom scale would show.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Conversions use exact avoirdupois definitions: 1 oz = 28.349523125 g, 1 lb = 453.59237 g, 1 st = 14 lb = 6.35029318 kg.</li>
+          <li>The tonne used here is the metric tonne (1000 kg), not the US short ton or the UK long ton.</li>
+          <li>Results are shown to six decimal places; no rounding is applied to the underlying arithmetic.</li>
+          <li>Very large or very small values may lose precision because JavaScript uses IEEE 754 double-precision floats.</li>
+          <li>Mass and weight are treated as interchangeable, which is correct for everyday use but not for physics contexts where gravity differs.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
+        <p>Every unit is converted to kilograms first, then divided by the target unit's kilogram factor. Factors: mg 0.000001, g 0.001, kg 1, t 1000, oz 0.028349523125, lb 0.45359237, st 6.35029318.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How many pounds are in a kilogram?</h3>
+        <p>One kilogram equals 2.20462262 pounds, because one pound is defined as exactly 0.45359237 kilograms.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is a stone always 14 pounds?</h3>
+        <p>Yes. The stone is defined as exactly 14 avoirdupois pounds, or 6.35029318 kilograms.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this handle troy ounces?</h3>
+        <p>No. The ounce here is the avoirdupois ounce used for everyday goods. Troy ounces used for precious metals are a different unit and are not included.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does my shipping label disagree?</h3>
+        <p>Carriers often round up to the next whole pound or kilogram, which this converter does not do.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="unit-converter.html">Unit Converter</a></li>
+          <li><a href="length.html">Length Converter</a></li>
+          <li><a href="cooking-measurement.html">Cooking Measurement Converter</a></li>
+          <li><a href="luggage-size.html">Luggage Size Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> NIST Handbook 44; BIPM SI Brochure (9th edition) unit definitions.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/weight.js"></script>
+</body>
+</html>
