@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking Measurement Converter | CalcHub</title>
+  <meta name="description" content="Convert cups, tablespoons, teaspoons, fluid ounces, millilitres and litres, or ounces, pounds, grams and kilograms. Density for volume to weight." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/cooking-measurement.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Cooking Measurement Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Cooking Measurement Converter</h1>
+      <p class="intro">Recipe measurements mix volume and weight constantly: cups and tablespoons in US recipes, millilitres and grams in European ones. This converter handles volume-to-volume and weight-to-weight conversions directly, and handles volume-to-weight or weight-to-volume when you supply a density in grams per millilitre. It is the practical way to follow a recipe written in units your kitchen scales or measuring jugs do not use.</p>
+
+      <div class="field">
+        <label for="cookValue">Value to convert</label>
+        <input type="number" id="cookValue" placeholder="2" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="fromUnit">From unit</label>
+        <select id="fromUnit">
+          <option value="tsp">Teaspoon (tsp)</option>
+          <option value="tbsp">Tablespoon (tbsp)</option>
+          <option value="fl-oz">Fluid ounce (fl oz)</option>
+          <option value="cup" selected>Cup</option>
+          <option value="ml">Millilitre (ml)</option>
+          <option value="l">Litre (l)</option>
+          <option value="oz">Ounce, weight (oz)</option>
+          <option value="lb">Pound (lb)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg">Kilogram (kg)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="toUnit">To unit</label>
+        <select id="toUnit">
+          <option value="tsp">Teaspoon (tsp)</option>
+          <option value="tbsp">Tablespoon (tbsp)</option>
+          <option value="fl-oz">Fluid ounce (fl oz)</option>
+          <option value="cup">Cup</option>
+          <option value="ml" selected>Millilitre (ml)</option>
+          <option value="l">Litre (l)</option>
+          <option value="oz">Ounce, weight (oz)</option>
+          <option value="lb">Pound (lb)</option>
+          <option value="g">Gram (g)</option>
+          <option value="kg">Kilogram (kg)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="density">Density in g/ml (only needed for volume ↔ weight)</label>
+        <input type="number" id="density" placeholder="0.53 for plain flour" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcCookingMeasurement">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Converting 2 cups of plain flour to grams, using 0.53 g/ml:</strong></p>
+        <ul>
+          <li>Volume: 2 cups = <strong>480 ml</strong></li>
+          <li>Weight: 480 ml × 0.53 g/ml = <strong>254.4 g</strong></li>
+          <li>Same weight in ounces: <strong>8.974 oz</strong></li>
+        </ul>
+        <p>Volume-to-weight results shift with how the flour is scooped, so treat them as a starting point.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Volume units use the FDA/USDA rounded metric equivalents: 1 cup = 240 ml, 1 tbsp = 15 ml, 1 tsp = 5 ml, 1 fl oz = 30 ml.</li>
+          <li>Weight units use exact avoirdupois values: 1 oz = 28.349523125 g, 1 lb = 453.59237 g.</li>
+          <li>Volume ↔ weight conversions require a density in g/ml and are approximate; flour, sugar, rice and cocoa all pack differently.</li>
+          <li>A density entered for a volume-to-volume or weight-to-weight conversion is ignored.</li>
+          <li>Australian tablespoons (20 ml) and other regional spoon sizes are not modelled.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Same-family: result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
+        <p><strong>Volume to weight: grams = (value × ml<sub>from</sub>) × density; result = grams ÷ g<sub>to</sub></strong></p>
+        <p><strong>Weight to volume: ml = (value × g<sub>from</sub>) ÷ density; result = ml ÷ ml<sub>to</sub></strong></p>
+        <p>Density is in grams per millilitre, which is numerically the same as kilograms per litre.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How many millilitres are in a cup?</h3>
+        <p>This page uses the FDA/USDA standard of 240 ml per cup. The US customary cup is 236.588 ml and the metric cup is 250 ml, so small differences are normal.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What density should I use for flour?</h3>
+        <p>Plain flour is roughly 0.53 g/ml and bread flour roughly 0.55 g/ml, but scooping can change this by 10% or more. Weighing is always more reliable.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why do I need a density at all?</h3>
+        <p>Volume measures space and weight measures mass. Converting between them requires knowing how much a given volume of that specific ingredient weighs.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I convert ounces of liquid to millilitres?</h3>
+        <p>Yes, choose fluid ounce as the source unit. A fluid ounce is a volume unit; the ounce of weight is a separate option in the same list.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="recipe-scaling.html">Recipe Scaling Calculator</a></li>
+          <li><a href="unit-converter.html">Unit Converter</a></li>
+          <li><a href="weight.html">Weight Converter</a></li>
+          <li><a href="length.html">Length Converter</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> USDA FoodData Central; FDA/USDA standard metric equivalents (1 cup = 240 ml); user-supplied density for volume ↔ weight.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/cooking-measurement.js"></script>
+</body>
+</html>
