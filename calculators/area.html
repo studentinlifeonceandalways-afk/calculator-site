@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area Calculator — Rectangle, Triangle, Circle | CalcHub</title>
+  <meta name="description" content="Pick a shape and enter its dimensions to get the area of a rectangle, triangle, circle, or trapezoid. Uses the standard geometry formulas." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/area.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Area Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Area Calculator</h1>
+      <p class="intro">Area is the amount of two-dimensional space a shape covers. This calculator handles four common shapes — rectangle, triangle, circle, and trapezoid — from a single page. Pick the shape from the drop-down and fill in the fields that appear for it; the other fields are ignored. Only the standard closed-form formulas are used, so results match what you would get by hand. Area is reported in square units of whatever you typed, and every input must be a positive number.</p>
+
+      <div class="field">
+        <label for="shape">Shape</label>
+        <select id="shape">
+          <option value="rectangle">Rectangle</option>
+          <option value="triangle">Triangle</option>
+          <option value="circle">Circle</option>
+          <option value="trapezoid">Trapezoid</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="rectLength">Rectangle — length</label>
+        <input type="number" id="rectLength" placeholder="6" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="rectWidth">Rectangle — width</label>
+        <input type="number" id="rectWidth" placeholder="4" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="triBase">Triangle — base</label>
+        <input type="number" id="triBase" placeholder="8" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="triHeight">Triangle — height</label>
+        <input type="number" id="triHeight" placeholder="5" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="circleRadius">Circle — radius</label>
+        <input type="number" id="circleRadius" placeholder="3" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="trapA">Trapezoid — parallel side a</label>
+        <input type="number" id="trapA" placeholder="7" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="trapB">Trapezoid — parallel side b</label>
+        <input type="number" id="trapB" placeholder="3" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="trapHeight">Trapezoid — height</label>
+        <input type="number" id="trapHeight" placeholder="4" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcArea">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Rectangle with length 6 and width 4</strong></p>
+        <ul>
+          <li>Area: <strong>24</strong> square units</li>
+          <li>Formula used: <strong>length × width</strong></li>
+        </ul>
+        <p>Switching the shape to Triangle with base 8 and height 5 gives 20; Circle with radius 3 gives about 28.2743.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Flat, closed, regular shapes only — no compound, irregular, or composite figures.</li>
+          <li>All entered dimensions must be positive and in the same unit.</li>
+          <li>The triangle height is the perpendicular height, not a slanted side.</li>
+          <li>The trapezoid must have two parallel sides; the height is the perpendicular distance between them.</li>
+          <li>Only the fields for the selected shape are read; the others are ignored.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Rectangle:</strong> A = length × width</p>
+        <p><strong>Triangle:</strong> A = ½ × base × height</p>
+        <p><strong>Circle:</strong> A = π × radius²</p>
+        <p><strong>Trapezoid:</strong> A = ½ × (a + b) × height, where a and b are the parallel sides.</p>
+        <p>All results are in square units of the input.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Do the fields for other shapes matter?</h3>
+        <p>No. Only the fields for the shape you selected are read. You can leave the rest blank without triggering an error.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is the triangle area half of base × height?</h3>
+        <p>A triangle is exactly half of the parallelogram with the same base and height, so its area is half the parallelogram's area.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use different units for different inputs?</h3>
+        <p>No — convert everything to one unit first. Mixing centimetres and inches will give a meaningless result.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="volume.html">Volume Calculator</a></li>
+          <li><a href="circle.html">Circle Calculator</a></li>
+          <li><a href="triangle.html">Triangle Calculator</a></li>
+          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard Euclidean area formulas for the rectangle, triangle, circle, and trapezoid.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/area.js"></script>
+</body>
+</html>
