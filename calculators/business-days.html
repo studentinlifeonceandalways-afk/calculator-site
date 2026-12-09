@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Days Calculator — Count Working Days | CalcHub</title>
+  <meta name="description" content="Count business days between two dates, excluding weekends and your holiday list. Also reports business days from today to any future or past target date." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/business-days.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Business Days Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Business Days Calculator</h1>
+      <p class="intro">Business days are the working days between two dates — typically Monday through Friday, excluding public holidays. This calculator counts business days for a date range, or counts business days from today forward to a target date. You supply your own holiday list in YYYY-MM-DD format, so the result reflects the specific holidays that matter to your team, project, or region rather than a hardcoded country calendar.</p>
+
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode">
+          <option value="between">Between two dates</option>
+          <option value="from-today">From today to a target date</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="start-date">Start date (between mode)</label>
+        <input type="date" id="start-date" />
+      </div>
+      <div class="field">
+        <label for="end-date">End date (between mode)</label>
+        <input type="date" id="end-date" />
+      </div>
+      <div class="field">
+        <label for="target-date">Target date (from-today mode)</label>
+        <input type="date" id="target-date" />
+      </div>
+      <div class="field">
+        <label for="holidays">Holidays to exclude (YYYY-MM-DD, comma or space separated)</label>
+        <input type="text" id="holidays" placeholder="2026-01-01, 2026-07-04" />
+      </div>
+
+      <button class="btn" data-calc="calcBusinessDays">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Business days between Monday 2026-03-02 and Friday 2026-03-13, with a holiday on Friday 2026-03-06:</strong></p>
+        <ul>
+          <li>Weekdays in range: <strong>10</strong></li>
+          <li>Holiday removed: <strong>1</strong></li>
+          <li>Business days: <strong>9</strong></li>
+        </ul>
+        <p>Both endpoints are counted when they fall on a weekday and are not listed as holidays.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Business days are Monday–Friday. Saturday and Sunday are excluded.</li>
+          <li>In “between” mode both the start and end dates are counted if they are weekdays and not in the holiday list.</li>
+          <li>In “from today” mode today is excluded: future targets count business days in (today, target]; past targets count [target, today).</li>
+          <li>Holidays are user-supplied in YYYY-MM-DD format. Duplicate or weekend holidays are ignored.</li>
+          <li>Does not model regional work weeks, observed-day rules, or country-specific holiday calendars.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Business days = count of dates d in the range where weekday(d) ∈ {Mon…Fri} and d ∉ holiday set.</strong></p>
+        <p>The range and holiday set are the inputs. Each date is tested once; the count is the number of business days that remain.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does the calculator include or exclude the start and end dates?</h3>
+        <p>In “between two dates” mode, both the start and end dates are counted if they fall on a weekday and are not listed as holidays. In “from today” mode, today is excluded; the target date is included when it is in the future and excluded when it is in the past.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I enter holidays?</h3>
+        <p>Enter dates in YYYY-MM-DD format, separated by commas or spaces. For example: 2026-01-01, 2026-07-04, 2026-12-25. Invalid formats or impossible dates raise an error.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What about weekends in other regions?</h3>
+        <p>This calculator assumes a Monday–Friday work week. Regions with Friday–Saturday or Sunday–Thursday work weeks are not modeled; adjust manually.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it account for observed holidays?</h3>
+        <p>No. If a holiday falls on a weekend and your employer observes it on a nearby weekday, add the observed date to the holiday list yourself.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="countdown.html">Countdown Calculator</a></li>
+          <li><a href="hours.html">Hours Calculator</a></li>
+          <li><a href="overtime.html">Overtime Calculator</a></li>
+          <li><a href="time-zone-converter.html">Time Zone Converter</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard Mon–Fri business-day convention; user-supplied holiday list.</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/business-days.js"></script>
+</body>
+</html>
