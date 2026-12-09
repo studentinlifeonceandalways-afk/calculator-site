@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Time Zone Converter — Manual UTC Offsets | CalcHub</title>
+  <meta name="description" content="Convert a clock time from one UTC offset to another using manual offset entry. No live time zone API — handles whole, half, and quarter-hour offsets." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/time-zone-converter.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Time Zone Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Time Zone Converter</h1>
+      <p class="intro">This converter translates a clock time from one UTC offset to another using offsets you provide. There is no live time-zone lookup and no IANA database embedded — you enter both offsets, which means the tool works offline and never calls a third-party service. Accepted offset formats include <code>+05:30</code>, <code>-08:00</code>, <code>-7</code>, <code>0</code>, and <code>UTC+5:30</code>. Quarter-hour and half-hour offsets such as +05:45 and +09:30 are supported, and an optional date field lets the result cross day boundaries cleanly.</p>
+
+      <div class="field">
+        <label for="source-offset">Source UTC offset (e.g. +05:30, -08:00, 0)</label>
+        <input type="text" id="source-offset" placeholder="+05:30" />
+      </div>
+      <div class="field">
+        <label for="target-offset">Target UTC offset (e.g. -08:00, +09:00)</label>
+        <input type="text" id="target-offset" placeholder="-08:00" />
+      </div>
+      <div class="field">
+        <label for="time">Time in source zone (HH:MM)</label>
+        <input type="time" id="time" />
+      </div>
+      <div class="field">
+        <label for="date">Date in source zone (optional)</label>
+        <input type="date" id="date" />
+      </div>
+
+      <button class="btn" data-calc="calcTimeZoneConverter">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>09:00 at +05:30 converted to -08:00 on 2026-06-15:</strong></p>
+        <ul>
+          <li>09:00 − 05:30 = <strong>03:30 UTC</strong></li>
+          <li>03:30 UTC − 08:00 = <strong>19:30 previous day</strong></li>
+          <li>Result: <strong>2026-06-14 19:30</strong></li>
+        </ul>
+        <p>When the target offset is smaller (further west), the clock reads earlier and may roll back to the previous date.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Offsets are user-supplied. Daylight saving time is not modelled. For current offset values, consult the IANA time zone database or a trusted reference before relying on the result.</li>
+          <li>No live API and no IANA dataset. The converter uses plain arithmetic on the two offsets you enter.</li>
+          <li>An optional date is used only to express the result’s day shift; the converter does not resolve a date that crosses a DST transition.</li>
+          <li>Offsets may be entered as ±HH:MM, ±HH, or 0, with an optional “UTC” prefix. Minutes must be 0–59.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>UTC minutes = source local minutes − source offset minutes; target local minutes = UTC minutes + target offset minutes.</strong></p>
+        <p>If the target local minutes fall outside 0–1,439, 1,440 is added or subtracted repeatedly and a day shift is recorded. The result is expressed as HH:MM plus the day shift (same day, previous day, or next day).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Does it handle daylight saving time?</h3>
+        <p>No. Offsets are entered manually. During DST transitions you must look up the correct offset yourself — the converter will not adjust automatically.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What offset formats are accepted?</h3>
+        <p>+HH:MM, -HH:MM, +HH, -HH, 0, and the same values with an optional “UTC” prefix. Minutes must be 0–59. Examples: +05:30, -08:00, -7, 0, UTC+5:30.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I convert a date too?</h3>
+        <p>Yes. If you enter a date, the result shows the shifted date and time (for example “2026-06-14 19:30”). If you leave the date blank, only the time and day shift are reported.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="countdown.html">Countdown Calculator</a></li>
+          <li><a href="business-days.html">Business Days Calculator</a></li>
+          <li><a href="hours.html">Hours Calculator</a></li>
+          <li><a href="date-difference.html">Date Difference Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> IANA time zone database (reference only, not embedded); manual UTC-offset entry.</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/time-zone-converter.js"></script>
+</body>
+</html>
