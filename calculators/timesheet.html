@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timesheet Calculator — Weekly Hours | CalcHub</title>
+  <meta name="description" content="Add up to five daily shifts into a weekly timesheet total. Enter start, end, and break for each day; get decimal hours and an HH:MM equivalent." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/timesheet.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html" class="active">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../date.html">Date, Time &amp; Productivity</a> <span>›</span>
+      <span>Timesheet Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Timesheet Calculator</h1>
+      <p class="intro">The Timesheet Calculator adds up to five daily shifts into a single weekly total. For each day, enter a start time, an end time, and any unpaid break in minutes. Blank days are skipped, so a four-day week works just as well as a five-day week. Overnight rows are handled per day. The output is hours only — decimal hours and an HH:MM equivalent — with no pay calculation, no employee names, and no stored data.</p>
+
+      <div class="field">
+        <label for="day1-start">Monday — start</label>
+        <input type="time" id="day1-start" />
+      </div>
+      <div class="field">
+        <label for="day1-end">Monday — end</label>
+        <input type="time" id="day1-end" />
+      </div>
+      <div class="field">
+        <label for="day1-break">Monday — unpaid break (minutes)</label>
+        <input type="number" id="day1-break" placeholder="0" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="day2-start">Tuesday — start</label>
+        <input type="time" id="day2-start" />
+      </div>
+      <div class="field">
+        <label for="day2-end">Tuesday — end</label>
+        <input type="time" id="day2-end" />
+      </div>
+      <div class="field">
+        <label for="day2-break">Tuesday — unpaid break (minutes)</label>
+        <input type="number" id="day2-break" placeholder="0" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="day3-start">Wednesday — start</label>
+        <input type="time" id="day3-start" />
+      </div>
+      <div class="field">
+        <label for="day3-end">Wednesday — end</label>
+        <input type="time" id="day3-end" />
+      </div>
+      <div class="field">
+        <label for="day3-break">Wednesday — unpaid break (minutes)</label>
+        <input type="number" id="day3-break" placeholder="0" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="day4-start">Thursday — start</label>
+        <input type="time" id="day4-start" />
+      </div>
+      <div class="field">
+        <label for="day4-end">Thursday — end</label>
+        <input type="time" id="day4-end" />
+      </div>
+      <div class="field">
+        <label for="day4-break">Thursday — unpaid break (minutes)</label>
+        <input type="number" id="day4-break" placeholder="0" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="day5-start">Friday — start</label>
+        <input type="time" id="day5-start" />
+      </div>
+      <div class="field">
+        <label for="day5-end">Friday — end</label>
+        <input type="time" id="day5-end" />
+      </div>
+      <div class="field">
+        <label for="day5-break">Friday — unpaid break (minutes)</label>
+        <input type="number" id="day5-break" placeholder="0" min="0" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcTimesheet">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Mon 09:00–17:00 (30), Tue 09:00–17:00 (30), Wed 09:00–17:00 (60), Thu 09:00–17:00 (30), Fri 09:00–13:00 (0):</strong></p>
+        <ul>
+          <li>Daily hours: <strong>7.5 + 7.5 + 7.0 + 7.5 + 4.0</strong></li>
+          <li>Decimal total: <strong>33.5</strong></li>
+          <li>HH:MM total: <strong>33 h 30 min</strong></li>
+        </ul>
+        <p>Blank days would be skipped automatically.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Empty rows are skipped. If one of a row's start/end is filled and the other is empty, an error is raised.</li>
+          <li>Overnight rows are detected per day: if end &lt; start, 24 hours are added to that row.</li>
+          <li>Break minutes are user-entered; nothing is deducted automatically.</li>
+          <li>Output is hours only. No pay, no overtime split, and no employee identifiers are collected.</li>
+          <li>Does not model union rules, multiple pay rates per day, or regional overtime thresholds.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Weekly minutes = Σ (net minutes per filled row), where net = end − start (+1,440 if overnight) − break.</strong></p>
+        <p>Each filled row is converted to minutes after midnight, adjusted for overnight, reduced by its break, then summed. Decimal hours = weekly minutes ÷ 60; HH:MM = floor(weekly minutes ÷ 60) hours plus the remainder minutes.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Can I leave days blank?</h3>
+        <p>Yes. Rows with no start and no end are skipped. If only one of start or end is filled on a row, the calculator raises an error so you can correct it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if a day crosses midnight?</h3>
+        <p>Overnight is detected per row: if that row's end time is earlier than its start time, 24 hours are added to that row only.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does it calculate pay?</h3>
+        <p>No. It reports hours only. For rate-based pay use Finance's overtime-pay calculator; for splitting a weekly total into regular and overtime use this category's Overtime Calculator.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="hours.html">Hours Calculator</a></li>
+          <li><a href="overtime.html">Overtime Calculator</a></li>
+          <li><a href="business-days.html">Business Days Calculator</a></li>
+          <li><a href="pomodoro.html">Pomodoro Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard clock-time and duration arithmetic (60-minute hour, 24-hour day).</p>
+        <p>This calculator is for informational and educational purposes only. It is not scheduling, legal, payroll, or employment advice. Verify hours, overtime thresholds, and holiday rules against your employer's policies and applicable labor law.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/timesheet.js"></script>
+</body>
+</html>
