@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade Calculator — Percentage and Letter Grade | CalcHub</title>
+  <meta name="description" content="Turn points earned and points possible into a percentage grade and a letter grade band. Fast, free, and works for any assignment or exam." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/grade.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Grade Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Grade Calculator</h1>
+      <p class="intro">A grade on one assignment or exam is usually just the ratio of points earned to points possible, expressed as a percentage. This calculator does that division and then maps the percentage to a letter band using a typical US 90/80/70/60 scale. Enter any two values — a quiz scored 18 out of 20, a midterm scored 74 out of 100, a lab scored 43 out of 50 — and you get the percentage and the letter instantly. Use it to check a single score before it goes into a gradebook.</p>
+
+      <div class="field">
+        <label for="earned">Points earned</label>
+        <input type="number" id="earned" placeholder="18" min="0" step="any" />
+      </div>
+      <div class="field">
+        <label for="possible">Points possible</label>
+        <input type="number" id="possible" placeholder="20" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcGrade">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>18 out of 20 points</strong></p>
+        <ul>
+          <li>Percentage: <strong>90%</strong></li>
+          <li>Letter grade (typical US band): <strong>A</strong></li>
+        </ul>
+        <p>Two points missed out of 20 costs exactly 10 percentage points.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Letter bands use the common US scale: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60. Institutions vary — check your syllabus.</li>
+          <li>Rounding policies are not modelled. A 89.5% may round to an A at one school and stay a B at another.</li>
+          <li>Points earned cannot be negative or exceed points possible.</li>
+          <li>This handles a single scored item, not a weighted course average — use the GPA or final-grade calculators for those.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Percentage = (points earned ÷ points possible) × 100</strong></p>
+        <p>The letter grade is then looked up from the percentage using the band thresholds above. Both inputs are unitless; the output is a percentage.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is 89.5% an A or a B?</h3>
+        <p>On a strict 90/80/70/60 scale it is a B, because 89.5 is below 90. Many instructors round, but that is a policy choice, not arithmetic — this tool does not round for you.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for extra credit?</h3>
+        <p>Yes, as long as earned points do not exceed possible points. If extra credit pushes earned above possible, the result would exceed 100%, which this tool flags as invalid.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if points possible is zero?</h3>
+        <p>That is an undefined grade — division by zero. The tool rejects it with an error rather than returning infinity.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="gpa.html">GPA Calculator</a></li>
+          <li><a href="test-score.html">Test Score Calculator</a></li>
+          <li><a href="final-grade-needed.html">Final Grade Needed Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard percentage-grading convention. Letter-grade bands vary by institution; the 90/80/70/60 scale used here is the most common US convention.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/grade.js"></script>
+</body>
+</html>
