@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Grade Needed Calculator — Exam Target | CalcHub</title>
+  <meta name="description" content="Work out the score you need on your final exam to hit a target course grade. Flags targets that are unreachable even with a perfect final." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/final-grade-needed.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html" class="active">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../math.html">Math</a> <span>›</span>
+      <span>Final Grade Needed Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Final Grade Needed Calculator</h1>
+      <p class="intro">When most of your course grade is already locked in, the only open question is how well you need to do on the final exam. This calculator solves that backwards: enter your current grade, the final's weight as a percentage of the course, and the course grade you are aiming for, and it returns the score the final must produce. It also reports the highest course grade still reachable, so you can see immediately when a target has slipped out of range even with a perfect final.</p>
+
+      <div class="field">
+        <label for="current">Current grade (%)</label>
+        <input type="number" id="current" placeholder="82" min="0" max="100" step="any" />
+      </div>
+      <div class="field">
+        <label for="weight">Final exam weight (% of course)</label>
+        <input type="number" id="weight" placeholder="30" min="0" max="100" step="any" />
+      </div>
+      <div class="field">
+        <label for="target">Target course grade (%)</label>
+        <input type="number" id="target" placeholder="90" min="0" max="100" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcFinalGradeNeeded">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Current 82%, final worth 30%, target 90%</strong></p>
+        <ul>
+          <li>Needed on the final: <strong>108.67%</strong> — unreachable</li>
+          <li>Maximum possible course grade: <strong>87.4%</strong></li>
+        </ul>
+        <p>Even a perfect final only reaches 87.4%, so the realistic target is a high B.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Your current grade must reflect everything except the final, weighted the same way the course weights it.</li>
+          <li>The final weight must be greater than 0% and no more than 100%.</li>
+          <li>If the needed score exceeds 100%, the target is flagged as unreachable rather than silently capped.</li>
+          <li>If the needed score is at or below 0%, you have already secured the target and the tool says so.</li>
+          <li>Rounding, extra credit, and grade-replacement policies are not modelled — check your syllabus.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Needed = (target − current × (1 − w)) ÷ w</strong></p>
+        <p>where w is the final weight as a decimal (30% → 0.30). The maximum possible course grade is <strong>current × (1 − w) + 100 × w</strong>, which is what you would earn with a perfect final. If Needed &gt; 100 the target cannot be reached.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>My needed score is over 100% — what now?</h3>
+        <p>The target is out of reach. Use the maximum-possible figure to see the best grade still available, and ask your instructor whether any extra credit exists.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does a small final weight barely move my grade?</h3>
+        <p>Because the final only contributes w of the course grade. A 10%-weighted final cannot shift a course grade by more than 10 points in either direction.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I plan for a range of targets?</h3>
+        <p>Yes — run the calculator once per target. The needed score is linear in the target, so you can also interpolate between two runs.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="gpa.html">GPA Calculator</a></li>
+          <li><a href="grade.html">Grade Calculator</a></li>
+          <li><a href="test-score.html">Test Score Calculator</a></li>
+          <li><a href="percentage.html">Percentage Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Standard weighted-average grading convention. Letter-grade bands and rounding policies vary by institution.</p>
+        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/final-grade-needed.js"></script>
+</body>
+</html>
