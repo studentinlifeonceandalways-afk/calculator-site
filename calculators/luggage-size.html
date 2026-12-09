@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luggage Size Calculator | CalcHub</title>
+  <meta name="description" content="Check whether a bag fits a carry-on linear size limit. Enter length, width and height in cm or inches and compare against your airline's limit." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/luggage-size.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html" class="active">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../converter.html">Converter</a> <span>›</span>
+      <span>Luggage Size Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Luggage Size Calculator</h1>
+      <p class="intro">Most airlines express carry-on limits as a linear size — length plus width plus height — rather than as three separate figures. This calculator adds your bag's three dimensions, converts them to both centimetres and inches, and compares the total against the limit you enter. Because limits change and differ by airline, fare class and aircraft, the limit is an input rather than a hardcoded table: you always check against the current rule you are actually flying under.</p>
+
+      <div class="field">
+        <label for="bagLength">Length</label>
+        <input type="number" id="bagLength" placeholder="55" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="bagWidth">Width</label>
+        <input type="number" id="bagWidth" placeholder="40" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="bagHeight">Height</label>
+        <input type="number" id="bagHeight" placeholder="20" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="dimUnit">Dimension unit</label>
+        <select id="dimUnit">
+          <option value="cm" selected>Centimetres</option>
+          <option value="in">Inches</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="linearLimit">Airline linear limit (L + W + H)</label>
+        <input type="number" id="linearLimit" placeholder="115" min="0" step="any" />
+      </div>
+
+      <div class="field">
+        <label for="limitUnit">Limit unit</label>
+        <select id="limitUnit">
+          <option value="cm" selected>Centimetres</option>
+          <option value="in">Inches</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bagWeight">Bag weight in kg (optional, informational only)</label>
+        <input type="number" id="bagWeight" placeholder="8" min="0" step="any" />
+      </div>
+
+      <button class="btn" data-calc="calcLuggageSize">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>A 55 × 40 × 20 cm bag checked against a 115 cm linear limit:</strong></p>
+        <ul>
+          <li>Linear size: <strong>115 cm</strong></li>
+          <li>Same in inches: <strong>45.276 in</strong></li>
+          <li>Limit in inches: <strong>45.276 in</strong></li>
+          <li>Result: <strong>Pass — exactly at the limit</strong></li>
+        </ul>
+        <p>Being exactly at the limit is risky: wheels and handles are usually included in the measurement.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>The limit is user-supplied. No airline data is embedded or looked up, and limits change frequently.</li>
+          <li>A single linear limit is used; separate per-dimension maximums and weight limits are not checked.</li>
+          <li>Wheels, handles, side pockets and soft-sided bulging are included in published measurements but may be measured differently at the gate.</li>
+          <li>Cabin bin dimensions, personal-item rules and fare-class differences are not modelled.</li>
+          <li>Weight is echoed back for information only and does not affect the pass or fail result.</li>
+          <li>Conversion uses 1 in = 2.54 cm exactly.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>linear size = length + width + height</strong></p>
+        <p>All three dimensions are converted to centimetres, summed, then compared with the limit converted to centimetres.</p>
+        <p><strong>pass if linear size ≤ limit</strong>, otherwise the difference is reported as the amount over.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a linear size?</h3>
+        <p>It is the sum of a bag's length, width and height. A 55 × 40 × 20 cm bag has a linear size of 115 cm.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where do I find my airline's limit?</h3>
+        <p>Check the airline's own baggage page for your fare class and route. Limits are not standardised and change without much notice.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does a soft bag that squashes count?</h3>
+        <p>Usually yes. Gate sizers measure the bag as presented, so a full soft bag can fail even if its empty dimensions pass.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why is weight not part of the result?</h3>
+        <p>Weight limits are separate rules set per airline and fare, and a single number here would be misleading.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
+          <li><a href="length.html">Length Converter</a></li>
+          <li><a href="weight.html">Weight Converter</a></li>
+          <li><a href="unit-converter.html">Unit Converter</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Airline carry-on linear-limit convention (user-supplied, no live airline data); NIST length definitions.</p>
+        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/luggage-size.js"></script>
+</body>
+</html>
