@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Macros Calculator — Nutrition per Ingredient | CalcHub</title>
+  <meta name="description" content="Enter ingredient quantities and per-100g macros to get total and per-serving calories, protein, carbs, and fat for any recipe. Up to 15 ingredients." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/macros-for-recipes.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html" class="active">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../food.html">Food</a> <span>›</span>
+      <span>Macros for Recipes</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Macros for Recipes</h1>
+      <p class="intro">Recipe-level macro math: enter each ingredient's weight and its per-100g calories, protein, carbs, and fat, plus how many servings the finished recipe yields. The calculator returns total macros for the whole recipe and per-serving macros. This is recipe math, not personal macro targets — for personal targets, use the Health category's Macro Calculator instead.</p>
+
+      <div class="field">
+        <label for="ingredients">Ingredients — one per line: quantity (g), kcal/100g, protein/100g, carbs/100g, fat/100g</label>
+        <textarea id="ingredients" rows="8" placeholder="200, 165, 31, 0, 3.6&#10;15, 884, 0, 0, 100&#10;100, 365, 7, 80, 0.7"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="servings">Number of servings the finished recipe yields</label>
+        <input type="number" id="servings" placeholder="4" min="1" step="1" />
+      </div>
+
+      <button class="btn" data-calc="calcMacrosForRecipes">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario:</strong> Chicken breast 200 g (165 kcal/100g, 31 g protein, 0 g carbs, 3.6 g fat), olive oil 15 g (884 kcal/100g, 0 g protein, 0 g carbs, 100 g fat), dry rice 100 g (365 kcal/100g, 7 g protein, 80 g carbs, 0.7 g fat). Yields 2 servings.</p>
+        <ul>
+          <li>Total calories: <strong>1,046 kcal</strong></li>
+          <li>Total protein / carbs / fat: <strong>69 g / 80 g / 23 g</strong></li>
+          <li>Per serving calories: <strong>523 kcal</strong></li>
+          <li>Per serving protein / carbs / fat: <strong>34.5 g / 40 g / 11.5 g</strong></li>
+        </ul>
+        <p>Each ingredient is scaled from per-100g values to the actual weight used.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Relies on user-supplied per-100g values. USDA FoodData Central values are averages and vary by cultivar, cut, and preparation.</li>
+          <li>Does not model cooking losses (drip, evaporation) or water gain/loss during cooking. Use cooked-weight values if you want the macros of the cooked portion.</li>
+          <li>Up to 15 ingredient lines; blank lines are skipped. Each non-blank line must contain exactly 5 numeric values.</li>
+          <li>Placeholder values shown above are for illustration only.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p>For each ingredient:</p>
+        <p><strong>Calories contributed = quantity (g) ÷ 100 × kcal/100g</strong></p>
+        <p><strong>Protein / carbs / fat contributed = quantity (g) ÷ 100 × g/100g value</strong></p>
+        <p>Totals are summed across ingredients, then divided by the number of servings.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Where do I get per-100g values?</h3>
+        <p>USDA FoodData Central is the standard reference. Package labels usually list per-serving values — divide by the serving size in grams and multiply by 100 to get per-100g.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I use raw or cooked weights?</h3>
+        <p>Be consistent. If your per-100g values are for raw ingredients, enter raw quantities. If cooked, enter cooked quantities. Do not mix raw and cooked values on the same line.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many ingredients can I enter?</h3>
+        <p>Up to 15 lines. Each line must have exactly five comma-separated values: quantity in grams, calories per 100 g, protein per 100 g, carbs per 100 g, fat per 100 g.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this calculate my personal macro targets?</h3>
+        <p>No — this is recipe math. For personal targets (based on age, weight, activity, goals), use the Health category's Macro Calculator.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="serving-size.html">Serving Size Calculator</a></li>
+          <li><a href="recipe-scaler.html">Recipe Scaler</a></li>
+          <li><a href="bread-hydration.html">Bread Hydration Calculator</a></li>
+          <li><a href="pizza-dough.html">Pizza Dough Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> USDA FoodData Central ingredient macronutrient data; user-supplied per-100g values.</p>
+        <p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/macros-for-recipes.js"></script>
+</body>
+</html>
