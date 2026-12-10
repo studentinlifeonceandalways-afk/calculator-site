@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serving Size Calculator — Read Nutrition Labels | CalcHub</title>
+  <meta name="description" content="Calculate calories, protein, carbs, and fat you actually consume from a package. Enter servings per container, serving size, and how much you ate." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/serving-size.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html" class="active">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../food.html">Food</a> <span>›</span>
+      <span>Serving Size Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Serving Size Calculator</h1>
+      <p class="intro">The Nutrition Facts panel lists calories and macros per serving — but the portion you actually eat is rarely exactly one serving. This calculator reads the package values you enter and reports the calories, protein, carbs, and fat you consumed based on how much you ate, whether you measured in servings, grams, or a fraction of the whole package. Useful for portion tracking, meal logging, and comparing what a label claims versus what a full bag delivers.</p>
+
+      <div class="field">
+        <label for="servingsPerContainer">Servings per container</label>
+        <input type="number" id="servingsPerContainer" placeholder="4" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="servingSize">Serving size (grams per serving)</label>
+        <input type="number" id="servingSize" placeholder="28" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="caloriesPerServing">Calories per serving (kcal)</label>
+        <input type="number" id="caloriesPerServing" placeholder="150" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="proteinPerServing">Protein per serving (g)</label>
+        <input type="number" id="proteinPerServing" placeholder="3" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="carbsPerServing">Carbohydrates per serving (g)</label>
+        <input type="number" id="carbsPerServing" placeholder="20" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="fatPerServing">Fat per serving (g)</label>
+        <input type="number" id="fatPerServing" placeholder="5" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="amountEaten">Amount eaten</label>
+        <input type="number" id="amountEaten" placeholder="1.5" min="0" step="0.01" />
+      </div>
+
+      <div class="field">
+        <label for="amountUnit">Amount unit</label>
+        <select id="amountUnit">
+          <option value="servings">servings</option>
+          <option value="grams">grams</option>
+          <option value="fraction">fraction of package (0–1)</option>
+        </select>
+      </div>
+
+      <button class="btn" data-calc="calcServingSize">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario:</strong> A bag of chips lists 4 servings per container, 28 g per serving, 150 kcal, 2 g protein, 15 g carbs, and 9 g fat per serving. You eat 42 g.</p>
+        <ul>
+          <li>Servings eaten: <strong>1.50</strong></li>
+          <li>Calories: <strong>225 kcal</strong></li>
+          <li>Protein: <strong>3.0 g</strong></li>
+          <li>Carbs: <strong>22.5 g</strong></li>
+          <li>Fat: <strong>13.5 g</strong></li>
+        </ul>
+        <p>Eating 1.5× the label serving means 1.5× the calories and macros.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Nutrition label values are rounded under FDA (US) or EU rules, so actual macros may differ slightly from the panel.</li>
+          <li>This calculator does not model cooking losses, water gain or loss, or added ingredients (oil, sauce, toppings).</li>
+          <li>Serving size in grams is used only for the grams mode; if the label uses a non-gram serving measure, enter grams from the panel or use servings mode.</li>
+          <li>Fraction-of-package mode assumes the whole package contains the stated number of servings; multipacks and irregular containers may not match.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Servings eaten = amount ÷ serving size (g mode) or amount × servings per container (fraction mode) or amount (servings mode)</strong></p>
+        <p>Then multiply each per-serving value by the servings eaten:</p>
+        <p><strong>Consumed value = per-serving value × servings eaten</strong></p>
+        <p>Calories are reported in kcal; protein, carbs, and fat in grams.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Why does the label say one serving but the package looks like one portion?</h3>
+        <p>Manufacturers set serving sizes based on reference amounts, not realistic eating patterns. A 200 g bag with 4 "servings" is common. If you eat the whole bag, multiply the panel values by the servings per container.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I use this for drinks measured in millilitres?</h3>
+        <p>Yes — treat 1 ml as 1 g for water-based drinks. For syrups or oils, check the density; the label often gives both ml and g.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What if I only know the fraction of the package I ate?</h3>
+        <p>Select "fraction of package" and enter a number between 0 and 1 (for example, 0.4 for 40%). The calculator multiplies by servings per container to get servings eaten.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does this account for cooking?</h3>
+        <p>No. Cooked values differ from raw — for example, pasta absorbs water and meat loses fat. Use the cooked-weight nutrition data if available.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="recipe-scaler.html">Recipe Scaler</a></li>
+          <li><a href="macros-for-recipes.html">Macros for Recipes</a></li>
+          <li><a href="pizza-dough.html">Pizza Dough Calculator</a></li>
+          <li><a href="bread-hydration.html">Bread Hydration Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> FDA Nutrition Facts label convention; USDA FoodData Central.</p>
+        <p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/serving-size.js"></script>
+</body>
+</html>
