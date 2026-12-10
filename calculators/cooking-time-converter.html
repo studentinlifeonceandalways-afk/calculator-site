@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooking Time Converter — Oven & Recipe Time | CalcHub</title>
+  <meta name="description" content="Convert cooking time between conventional and convection ovens, or scale recipe time by a factor. Enter your own adjustment percentage — ovens vary." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/cooking-time-converter.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html" class="active">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../food.html">Food</a> <span>›</span>
+      <span>Cooking Time Converter</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Cooking Time Converter</h1>
+      <p class="intro">Convection (fan) ovens cook faster than conventional ovens, and scaling a recipe up or down usually changes the cooking time too. This calculator converts a stated cooking time in three directions: conventional to convection (reducing the time by the percentage you enter), convection to conventional (increasing it), or scaling a base time by a recipe factor. You supply the adjustment percentage — ovens and recipes vary too much for a hardcoded assumption to be reliable.</p>
+
+      <div class="field">
+        <label for="mode">Conversion mode</label>
+        <select id="mode">
+          <option value="conventional-to-convection">Conventional oven → convection (reduce time)</option>
+          <option value="convection-to-conventional">Convection → conventional oven (increase time)</option>
+          <option value="scale-by-factor">Scale base time by a recipe factor</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="baseTime">Base cooking time (minutes)</label>
+        <input type="number" id="baseTime" placeholder="30" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="reductionPercent">Time reduction (%) — used in conventional → convection mode</label>
+        <input type="number" id="reductionPercent" placeholder="20" min="0" max="99" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="increasePercent">Time increase (%) — used in convection → conventional mode</label>
+        <input type="number" id="increasePercent" placeholder="25" min="0" step="1" />
+      </div>
+
+      <div class="field">
+        <label for="scaleFactor">Recipe scale factor — used in scale-by-factor mode</label>
+        <input type="number" id="scaleFactor" placeholder="1.5" min="0" step="0.01" />
+      </div>
+
+      <button class="btn" data-calc="calcCookingTimeConverter">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario A — conventional → convection:</strong> 30 min conventional oven, 20% reduction.</p>
+        <ul>
+          <li>Convection time: <strong>24.0 min</strong></li>
+        </ul>
+        <p><strong>Scenario B — convection → conventional:</strong> 24 min convection, 25% increase.</p>
+        <ul>
+          <li>Conventional time: <strong>30.0 min</strong></li>
+        </ul>
+        <p><strong>Scenario C — scale by factor:</strong> 30 min base time, ×1.5 recipe factor.</p>
+        <ul>
+          <li>Scaled time: <strong>45.0 min</strong></li>
+        </ul>
+        <p>Scenarios A and B are inverses — the same 30 min appears at both ends when the percentages match (20% reduction and 25% increase are reciprocal: 1 ÷ 0.8 = 1.25).</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Oven calibration, pan material, food mass, and altitude all affect actual time. Results are a guide, not a guarantee — always check doneness.</li>
+          <li>The reduction and increase percentages are user-supplied because convection oven behaviour varies widely. 15–25% is a common starting range; smaller reductions suit delicate bakes, larger ones suit dense roasts.</li>
+          <li>Scaling by factor assumes roughly linear time scaling, which is approximate. Doubling a batch rarely doubles the time — dense or large batches often need more time than a straight multiplication suggests. Check doneness early.</li>
+          <li>Temperature is not adjusted by this calculator. Convection ovens commonly run ~25°F (15°C) cooler than the conventional recipe temperature; see the FAQ.</li>
+          <li>Placeholder values shown above are for illustration only.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Convection time = conventional time × (1 − reduction ÷ 100)</strong></p>
+        <p><strong>Conventional time = convection time × (1 + increase ÷ 100)</strong></p>
+        <p><strong>Scaled time = base time × scale factor</strong></p>
+        <p>All times are in minutes. Reduction and increase are entered as percentages (20 means 20%), and the scale factor is a multiplier (1.5 means 1.5× the recipe).</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>How much should I reduce time for a convection oven?</h3>
+        <p>Most convection-oven guidance suggests a 15–25% reduction in time, or alternatively a ~25°F (15°C) drop in temperature at the original time. 20% is a common starting point. Because ovens vary, check doneness earlier than the converted time.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I also lower the temperature?</h3>
+        <p>Often yes — convection ovens move hot air, so many recipes recommend baking at ~25°F (15°C) lower than a conventional recipe. This calculator is time-only; adjust temperature separately if your recipe calls for it.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does scaling a recipe scale the cooking time linearly?</h3>
+        <p>Not exactly. Doubling a batch does not always double the time — a larger mass heats more slowly, so a big batch often needs more time than a straight multiplication suggests, but not necessarily twice as much. Use the scaled time as a starting point and check doneness.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the calculator ask me to enter my own percentages?</h3>
+        <p>Convection ovens, pan materials, and recipe densities vary too much for one hardcoded number to be safe. Entering your own percentage lets you apply the convention from your oven's manual or a trusted recipe source.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="pizza-dough.html">Pizza Dough Calculator</a></li>
+          <li><a href="bread-hydration.html">Bread Hydration Calculator</a></li>
+          <li><a href="coffee-ratio.html">Coffee Ratio Calculator</a></li>
+          <li><a href="serving-size.html">Serving Size Calculator</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> USDA / FDA cooking guidance; convection oven manufacturer convention (per-oven temperature/time relationship).</p>
+        <p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/cooking-time-converter.js"></script>
+</body>
+</html>
