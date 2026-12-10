@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Ratio Calculator — Dose, Water & Brew Ratio | CalcHub</title>
+  <meta name="description" content="Enter coffee dose and water to get the brew ratio (1:N), or enter one plus a target ratio to solve for the other. Accepts '1:16' or decimal entry." />
+  <link rel="canonical" href="https://YOURUSERNAME.github.io/calculator-site/calculators/coffee-ratio.html" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html" class="active">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../food.html">Food</a> <span>›</span>
+      <span>Coffee Ratio Calculator</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Coffee Ratio Calculator</h1>
+      <p class="intro">Brew ratio is the weight of coffee relative to the weight of water, written as 1:N — for example, 1:16 means 1 gram of coffee per 16 grams of water. This calculator works in any direction: enter dose and water to see the ratio, enter dose and a target ratio to get the water weight, or enter water and a target ratio to get the dose. Ratio can be typed as "1:16", "16", or "0.0625".</p>
+
+      <div class="field">
+        <label for="ratioMode">Mode</label>
+        <select id="ratioMode">
+          <option value="solve-ratio">Find ratio (given dose and water)</option>
+          <option value="solve-water">Find water (given dose and ratio)</option>
+          <option value="solve-dose">Find dose (given water and ratio)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="coffeeDose">Coffee dose (g)</label>
+        <input type="number" id="coffeeDose" placeholder="18" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="waterAmount">Water (g or ml)</label>
+        <input type="number" id="waterAmount" placeholder="288" min="0" step="0.1" />
+      </div>
+
+      <div class="field">
+        <label for="ratioInput">Ratio (e.g. 1:16, 16, or 0.0625)</label>
+        <input type="text" id="ratioInput" placeholder="1:16" />
+      </div>
+
+      <button class="btn" data-calc="calcCoffeeRatio">Calculate</button>
+      <button class="btn btn-secondary" data-reset>Reset</button>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>Scenario A — ratio from numbers:</strong> 18 g coffee + 288 g water.</p>
+        <ul>
+          <li>Ratio: <strong>1:16.0</strong></li>
+          <li>Dose: <strong>18.0 g</strong>, water: <strong>288.0 g</strong></li>
+        </ul>
+        <p><strong>Scenario B — water from ratio:</strong> 18 g coffee + 1:17.</p>
+        <ul>
+          <li>Water needed: <strong>306.0 g</strong></li>
+        </ul>
+        <p><strong>Scenario C — dose from ratio:</strong> 288 g water + 1:16.</p>
+        <ul>
+          <li>Coffee dose needed: <strong>18.0 g</strong></li>
+        </ul>
+        <p>1:16–1:17 is a common starting range for drip and pour-over; espresso typically sits at 1:2.</p>
+      </div>
+
+      <h2>Assumptions and limitations</h2>
+      <div class="assumptions-box">
+        <ul>
+          <li>Ratio is expressed as coffee:water by weight, i.e. 1:16 = 1 g coffee per 16 g water. Water weight and volume are treated as 1 g ≈ 1 ml.</li>
+          <li>Ratio is only a starting point. Grind size, water temperature, brew time, and method drive actual extraction — this calculator does not model extraction yield or TDS.</li>
+          <li>For "1:N" notation the first number is coffee and the second is water; "16:1" would be interpreted as 16 parts coffee to 1 part water and is not a typical brew ratio.</li>
+          <li>Placeholder values shown above are for illustration only.</li>
+        </ul>
+      </div>
+
+      <h2>How the calculation works</h2>
+      <div class="formula-box">
+        <p><strong>Ratio (water per 1 coffee) = water ÷ dose</strong></p>
+        <p><strong>Water needed = dose × ratio</strong></p>
+        <p><strong>Dose needed = water ÷ ratio</strong></p>
+        <p>Input parsing: "1:16" → 16; "16" → 16; "0.0625" → 1 ÷ 0.0625 = 16.</p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a good starting brew ratio?</h3>
+        <p>For pour-over and drip, 1:15 to 1:17 is typical. For immersion methods like French press, 1:15 is common. For espresso, 1:2 is standard. Adjust to taste and to the coffee.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I weigh water or use a volume measure?</h3>
+        <p>Weighing is more accurate because coffee and water densities vary. If you only have millilitres, treat 1 ml ≈ 1 g for water; that assumption is close enough for home brewing.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does my 1:16 taste different from someone else's 1:16?</h3>
+        <p>Ratio is only one variable. Grind size, water temperature, brew time, and the coffee itself have a big effect on extraction and flavour. Ratio sets the strength of the brew, not its character.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I enter a ratio like "1:15.5"?</h3>
+        <p>Yes — decimals are accepted on both sides of the colon. "1:15.5" is parsed as 15.5 g water per 1 g coffee.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="bread-hydration.html">Bread Hydration Calculator</a></li>
+          <li><a href="pizza-dough.html">Pizza Dough Calculator</a></li>
+          <li><a href="serving-size.html">Serving Size Calculator</a></li>
+          <li><a href="recipe-scaler.html">Recipe Scaler</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Specialty Coffee Association brewing-ratio convention.</p>
+        <p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>© <span id="year"></span> CalcHub. For informational purposes only.</p></div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+  <script src="../js/coffee-ratio.js"></script>
+</body>
+</html>
