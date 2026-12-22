@@ -28,7 +28,7 @@ jobs:
           for f in glob.glob("calculators/*.html"):
               s = open(f, encoding="utf-8").read()
               checked += 1
-              opens = len(re.findall(r'<a\s+href="[^"]+"', s))
+              opens = len(re.findall(r'<a\b', s))
               closes = s.count('</a>')
               if opens != closes:
                   print(f"MISMATCH {f}: {opens} opens vs {closes} closes")
