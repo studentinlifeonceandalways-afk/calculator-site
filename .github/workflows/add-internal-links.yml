@@ -1,0 +1,48 @@
+name: Add contextual internal links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run internal-link injector
+        run: python3 .github/scripts/inject_internal_links.py
+
+      - name: Sanity check HTML
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          broken = 0
+          checked = 0
+          for f in glob.glob("calculators/*.html"):
+              s = open(f, encoding="utf-8").read()
+              checked += 1
+              # Every <a href="..."> should have a matching </a>
+              opens = len(re.findall(r'<a\s+href="[^"]+"', s))
+              closes = s.count('</a>')
+              if opens != closes:
+                  print(f"MISMATCH {f}: {opens} opens vs {closes} closes")
+                  broken += 1
+          print(f"Checked {checked} files. Broken: {broken}")
+          exit(1 if broken else 0)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add -A
+            git commit -m "Add contextual internal links to calculator pages"
+            git push
+          fi
