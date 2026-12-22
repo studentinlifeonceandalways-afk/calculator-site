@@ -1,0 +1,17 @@
+name: Count contextual links
+
+on:
+  workflow_dispatch:
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Beautiful Soup
+        run: pip install beautifulsoup4
+
+      - name: Count contextual links
+        run: python3 .github/scripts/count_contextual_links.py
