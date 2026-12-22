@@ -1,0 +1,55 @@
+name: Enhance related links with descriptions
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  enhance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Beautiful Soup
+        run: pip install beautifulsoup4
+
+      - name: Run enhancer
+        run: python3 .github/scripts/enhance_related_links.py
+
+      - name: Sanity check HTML
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          broken = 0
+          checked = 0
+          for f in glob.glob("calculators/*.html"):
+              s = open(f, encoding="utf-8").read()
+              checked += 1
+              opens = len(re.findall(r'<a\b', s))
+              closes = s.count('</a>')
+              if opens != closes:
+                  print(f"anchor mismatch {f}: {opens} vs {closes}")
+                  broken += 1
+              li_open = len(re.findall(r'<li\b', s))
+              li_close = s.count('</li>')
+              if li_open != li_close:
+                  print(f"li mismatch {f}: {li_open} vs {li_close}")
+                  broken += 1
+          print(f"Checked {checked} files. Broken: {broken}")
+          exit(1 if broken else 0)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add -A
+            git commit -m "Add descriptions to related calculator links"
+            git push
+          fi
