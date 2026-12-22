@@ -1,545 +1,545 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <!-- Homepage -->
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/</loc></url>
+  <url><loc>https://hubcalculator.net/</loc></url>
 
   <!-- Category hubs -->
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/finance.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/health.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/business.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/realestate.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/construction.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/math.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/date.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/converter.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/food.html</loc></url>
+  <url><loc>https://hubcalculator.net/finance.html</loc></url>
+  <url><loc>https://hubcalculator.net/health.html</loc></url>
+  <url><loc>https://hubcalculator.net/business.html</loc></url>
+  <url><loc>https://hubcalculator.net/realestate.html</loc></url>
+  <url><loc>https://hubcalculator.net/construction.html</loc></url>
+  <url><loc>https://hubcalculator.net/math.html</loc></url>
+  <url><loc>https://hubcalculator.net/date.html</loc></url>
+  <url><loc>https://hubcalculator.net/converter.html</loc></url>
+  <url><loc>https://hubcalculator.net/food.html</loc></url>
 
   <!-- Calculators -->
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/mortgage.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/compound-interest.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/auto-loan.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/bmi.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/calorie.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/body-fat.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/profit-margin.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/breakeven.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/roi.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/rental-yield.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/rent-vs-buy.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cap-rate.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/concrete.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/paint.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/square-footage.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/percentage.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/fraction.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/age.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/date-difference.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/unit-converter.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/temperature.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/recipe-scaler.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/pizza-dough.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/mortgage.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/compound-interest.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/auto-loan.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/bmi.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/calorie.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/body-fat.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/profit-margin.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/breakeven.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/roi.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/rental-yield.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/rent-vs-buy.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/cap-rate.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/concrete.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/paint.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/square-footage.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/percentage.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/fraction.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/age.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/date-difference.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/unit-converter.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/temperature.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/recipe-scaler.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/pizza-dough.html</loc></url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/mortgage-affordability.html</loc>
+  <loc>https://hubcalculator.net/calculators/mortgage-affordability.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/refinance-breakeven.html</loc>
+  <loc>https://hubcalculator.net/calculators/refinance-breakeven.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/down-payment.html</loc>
+  <loc>https://hubcalculator.net/calculators/down-payment.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/personal-loan.html</loc>
+  <loc>https://hubcalculator.net/calculators/personal-loan.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/lease-vs-buy-car.html</loc>
+  <loc>https://hubcalculator.net/calculators/lease-vs-buy-car.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/student-loan.html</loc>
+  <loc>https://hubcalculator.net/calculators/student-loan.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/credit-card-payoff.html</loc>
+  <loc>https://hubcalculator.net/calculators/credit-card-payoff.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/debt-snowball.html</loc>
+  <loc>https://hubcalculator.net/calculators/debt-snowball.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/debt-avalanche.html</loc>
+  <loc>https://hubcalculator.net/calculators/debt-avalanche.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/savings-goal.html</loc>
+  <loc>https://hubcalculator.net/calculators/savings-goal.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/emergency-fund.html</loc>
+  <loc>https://hubcalculator.net/calculators/emergency-fund.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/retirement-savings.html</loc>
+  <loc>https://hubcalculator.net/calculators/retirement-savings.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/401k.html</loc>
+  <loc>https://hubcalculator.net/calculators/401k.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/roth-vs-traditional-ira.html</loc>
+  <loc>https://hubcalculator.net/calculators/roth-vs-traditional-ira.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/investment-return.html</loc>
+  <loc>https://hubcalculator.net/calculators/investment-return.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.8</priority>
 </url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/dividend-income.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/inflation.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/budget.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/net-worth.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/hourly-to-salary.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/salary-to-hourly.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/paycheck.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/overtime-pay.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/freelance-rate.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/tip.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/bill-split.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/sales-tax.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/income-tax.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/currency-converter.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-<url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/crypto-profit.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hubcalculator.net/calculators/dividend-income.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/inflation.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/budget.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/net-worth.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/hourly-to-salary.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/salary-to-hourly.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/paycheck.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/overtime-pay.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/freelance-rate.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/tip.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/bill-split.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/sales-tax.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/income-tax.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/currency-converter.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+<url><loc>https://hubcalculator.net/calculators/crypto-profit.html</loc><lastmod>2026-11-01</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
     <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/bmr.html</loc>
+    <loc>https://hubcalculator.net/calculators/bmr.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/calorie-deficit.html</loc>
+    <loc>https://hubcalculator.net/calculators/calorie-deficit.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/macro.html</loc>
+    <loc>https://hubcalculator.net/calculators/macro.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/protein-intake.html</loc>
+    <loc>https://hubcalculator.net/calculators/protein-intake.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/ideal-weight.html</loc>
+    <loc>https://hubcalculator.net/calculators/ideal-weight.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/water-intake.html</loc>
+    <loc>https://hubcalculator.net/calculators/water-intake.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/pregnancy-due-date.html</loc>
+    <loc>https://hubcalculator.net/calculators/pregnancy-due-date.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/ovulation.html</loc>
+    <loc>https://hubcalculator.net/calculators/ovulation.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/pace.html</loc>
+    <loc>https://hubcalculator.net/calculators/pace.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/one-rep-max.html</loc>
+    <loc>https://hubcalculator.net/calculators/one-rep-max.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/heart-rate-zone.html</loc>
+    <loc>https://hubcalculator.net/calculators/heart-rate-zone.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/sleep.html</loc>
+    <loc>https://hubcalculator.net/calculators/sleep.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/alcohol-calorie.html</loc>
+    <loc>https://hubcalculator.net/calculators/alcohol-calorie.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/markup.html</loc>
+  <loc>https://hubcalculator.net/calculators/markup.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cac.html</loc>
+  <loc>https://hubcalculator.net/calculators/cac.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/ltv.html</loc>
+  <loc>https://hubcalculator.net/calculators/ltv.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/churn.html</loc>
+  <loc>https://hubcalculator.net/calculators/churn.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/mrr-arr.html</loc>
+  <loc>https://hubcalculator.net/calculators/mrr-arr.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/saas-quick-ratio.html</loc>
+  <loc>https://hubcalculator.net/calculators/saas-quick-ratio.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/pricing.html</loc>
+  <loc>https://hubcalculator.net/calculators/pricing.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/discount.html</loc>
+  <loc>https://hubcalculator.net/calculators/discount.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/commission.html</loc>
+  <loc>https://hubcalculator.net/calculators/commission.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/vat-gst.html</loc>
+  <loc>https://hubcalculator.net/calculators/vat-gst.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/payroll-cost.html</loc>
+  <loc>https://hubcalculator.net/calculators/payroll-cost.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/invoice-total.html</loc>
+  <loc>https://hubcalculator.net/calculators/invoice-total.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/shipping-cost.html</loc>
+  <loc>https://hubcalculator.net/calculators/shipping-cost.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/inventory-turnover.html</loc>
+  <loc>https://hubcalculator.net/calculators/inventory-turnover.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/roas.html</loc>
+  <loc>https://hubcalculator.net/calculators/roas.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/conversion-rate.html</loc>
+  <loc>https://hubcalculator.net/calculators/conversion-rate.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/email-list-growth.html</loc>
+  <loc>https://hubcalculator.net/calculators/email-list-growth.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/freelance-project-quote.html</loc>
+  <loc>https://hubcalculator.net/calculators/freelance-project-quote.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/agency-hourly-rate.html</loc>
+  <loc>https://hubcalculator.net/calculators/agency-hourly-rate.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/etsy-amazon-fee.html</loc>
+  <loc>https://hubcalculator.net/calculators/etsy-amazon-fee.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/dropshipping-profit.html</loc>
+  <loc>https://hubcalculator.net/calculators/dropshipping-profit.html</loc>
   <lastmod>2026-11-01</lastmod>
   <changefreq>monthly</changefreq>
   <priority>0.6</priority>
 </url>
-    <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cash-on-cash-return.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/closing-costs.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/property-tax.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/home-equity.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/down-payment-assistance.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/home-renovation-budget.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/airbnb-income.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/landlord-cash-flow.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/security-deposit.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/move-cost.html</loc></url>
-    <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/flooring.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/tile.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/wallpaper.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/gravel.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/mulch.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/topsoil.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/asphalt.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/lumber.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/decking.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/fence.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/roofing.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/drywall.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/insulation.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/hvac-btu-load.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/electrical-load.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/solar-panel-savings.html</loc></url>
-  <url><loc>https://YOURUSERNAME.github.io/calculator-site/calculators/home-improvement-roi.html</loc></url>
+    <url><loc>https://hubcalculator.net/calculators/cash-on-cash-return.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/closing-costs.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/property-tax.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/home-equity.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/down-payment-assistance.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/home-renovation-budget.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/airbnb-income.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/landlord-cash-flow.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/security-deposit.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/move-cost.html</loc></url>
+    <url><loc>https://hubcalculator.net/calculators/flooring.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/tile.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/wallpaper.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/gravel.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/mulch.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/topsoil.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/asphalt.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/lumber.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/decking.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/fence.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/roofing.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/drywall.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/insulation.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/hvac-btu-load.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/electrical-load.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/solar-panel-savings.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/home-improvement-roi.html</loc></url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/ratio.html</loc>
+  <loc>https://hubcalculator.net/calculators/ratio.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/average.html</loc>
+  <loc>https://hubcalculator.net/calculators/average.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/standard-deviation.html</loc>
+  <loc>https://hubcalculator.net/calculators/standard-deviation.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/quadratic.html</loc>
+  <loc>https://hubcalculator.net/calculators/quadratic.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/triangle.html</loc>
+  <loc>https://hubcalculator.net/calculators/triangle.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/circle.html</loc>
+  <loc>https://hubcalculator.net/calculators/circle.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/area.html</loc>
+  <loc>https://hubcalculator.net/calculators/area.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/volume.html</loc>
+  <loc>https://hubcalculator.net/calculators/volume.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/gpa.html</loc>
+  <loc>https://hubcalculator.net/calculators/gpa.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/grade.html</loc>
+  <loc>https://hubcalculator.net/calculators/grade.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/test-score.html</loc>
+  <loc>https://hubcalculator.net/calculators/test-score.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/final-grade-needed.html</loc>
+  <loc>https://hubcalculator.net/calculators/final-grade-needed.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/scientific-notation.html</loc>
+  <loc>https://hubcalculator.net/calculators/scientific-notation.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/probability.html</loc>
+  <loc>https://hubcalculator.net/calculators/probability.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
     <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/business-days.html</loc>
+    <loc>https://hubcalculator.net/calculators/business-days.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/countdown.html</loc>
+    <loc>https://hubcalculator.net/calculators/countdown.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/hours.html</loc>
+    <loc>https://hubcalculator.net/calculators/hours.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/timesheet.html</loc>
+    <loc>https://hubcalculator.net/calculators/timesheet.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/overtime.html</loc>
+    <loc>https://hubcalculator.net/calculators/overtime.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/time-zone-converter.html</loc>
+    <loc>https://hubcalculator.net/calculators/time-zone-converter.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/meeting-cost.html</loc>
+    <loc>https://hubcalculator.net/calculators/meeting-cost.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/pomodoro.html</loc>
+    <loc>https://hubcalculator.net/calculators/pomodoro.html</loc>
     <lastmod>2026-11-01</lastmod>
   </url>
     <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/length.html</loc>
+    <loc>https://hubcalculator.net/calculators/length.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/weight.html</loc>
+    <loc>https://hubcalculator.net/calculators/weight.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cooking-measurement.html</loc>
+    <loc>https://hubcalculator.net/calculators/cooking-measurement.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/recipe-scaling.html</loc>
+    <loc>https://hubcalculator.net/calculators/recipe-scaling.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/fuel-economy.html</loc>
+    <loc>https://hubcalculator.net/calculators/fuel-economy.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/fuel-cost.html</loc>
+    <loc>https://hubcalculator.net/calculators/fuel-cost.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/ev-charging-cost.html</loc>
+    <loc>https://hubcalculator.net/calculators/ev-charging-cost.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/road-trip-cost.html</loc>
+    <loc>https://hubcalculator.net/calculators/road-trip-cost.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/travel-budget.html</loc>
+    <loc>https://hubcalculator.net/calculators/travel-budget.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/luggage-size.html</loc>
+    <loc>https://hubcalculator.net/calculators/luggage-size.html</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/serving-size.html</loc>
+  <loc>https://hubcalculator.net/calculators/serving-size.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/bread-hydration.html</loc>
+  <loc>https://hubcalculator.net/calculators/bread-hydration.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/coffee-ratio.html</loc>
+  <loc>https://hubcalculator.net/calculators/coffee-ratio.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
 <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/macros-for-recipes.html</loc>
+  <loc>https://hubcalculator.net/calculators/macros-for-recipes.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
   <url>
-  <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cooking-time-converter.html</loc>
+  <loc>https://hubcalculator.net/calculators/cooking-time-converter.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
     <!-- About and Privacy -->
