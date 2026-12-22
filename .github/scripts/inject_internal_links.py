@@ -1,14 +1,18 @@
 import re, os, glob
+from bs4 import BeautifulSoup, NavigableString
 
 BASE = "https://hubcalculator.net/"
+MARKER = "<!-- internal-links-auto:v2 -->"
+OLD_MARKER = "<!-- internal-links-auto -->"
+MAX_LINKS = 4
 
-# Keyword -> target slug. The script only links within the same category,
-# so a keyword that appears on a Finance page can only link to a Finance sibling.
 KEYWORDS = {
     # Finance
     "mortgage": "mortgage",
     "down payment": "down-payment",
-    "refinanc": "refinance-breakeven",
+    "refinance": "refinance-breakeven",
+    "refinancing": "refinance-breakeven",
+    "refinanced": "refinance-breakeven",
     "auto loan": "auto-loan",
     "personal loan": "personal-loan",
     "lease": "lease-vs-buy-car",
@@ -22,6 +26,7 @@ KEYWORDS = {
     "retirement savings": "retirement-savings",
     "401(k)": "401k",
     "traditional IRA": "roth-vs-traditional-ira",
+    "Roth IRA": "roth-vs-traditional-ira",
     "investment return": "investment-return",
     "hourly wage": "hourly-to-salary",
     "annual salary": "salary-to-hourly",
@@ -57,6 +62,7 @@ KEYWORDS = {
     "due date": "pregnancy-due-date",
     "ovulation window": "ovulation",
     "sleep duration": "sleep",
+    "weight loss": "calorie-deficit",
 
     # Business
     "profit margin": "profit-margin",
@@ -70,11 +76,14 @@ KEYWORDS = {
     "Amazon": "etsy-amazon-fee",
     "dropshipping": "dropshipping-profit",
     "acquisition cost": "cac",
+    "CAC": "cac",
     "lifetime value": "ltv",
+    "LTV": "ltv",
     "churn": "churn",
     "MRR": "mrr-arr",
     "ARR": "mrr-arr",
     "quick ratio": "saas-quick-ratio",
+    "SaaS": "saas-quick-ratio",
     "conversion rate": "conversion-rate",
     "ROAS": "roas",
     "email list": "email-list-growth",
@@ -127,6 +136,7 @@ KEYWORDS = {
 
     # Math
     "percentage": "percentage",
+    "percent": "percentage",
     "fraction": "fraction",
     "average": "average",
     "ratio": "ratio",
@@ -147,7 +157,6 @@ KEYWORDS = {
     "age": "age",
     "date difference": "date-difference",
     "countdown": "countdown",
-    "hours": "hours",
     "timesheet": "timesheet",
     "overtime hours": "overtime",
     "business days": "business-days",
@@ -175,8 +184,15 @@ KEYWORDS = {
     "recipe macros": "macros-for-recipes",
     "pizza dough": "pizza-dough",
     "bread hydration": "bread-hydration",
+    "hydration": "bread-hydration",
+    "sourdough": "bread-hydration",
+    "levain": "bread-hydration",
     "coffee ratio": "coffee-ratio",
-    "cooking time": "cooking-time-converter",
+    "espresso": "coffee-ratio",
+    "pour-over": "coffee-ratio",
+    "brew ratio": "coffee-ratio",
+    "convection": "cooking-time-converter",
+    "fan oven": "cooking-time-converter",
 }
 
 CATEGORIES = {
@@ -229,9 +245,6 @@ CATEGORIES = {
              "pizza-dough", "bread-hydration", "coffee-ratio", "cooking-time-converter"],
 }
 
-MARKER = "<!-- internal-links-auto -->"
-MAX_LINKS = 3  # contextual links added per page
-
 def get_category(slug):
     for cat, slugs in CATEGORIES.items():
         if slug in slugs:
@@ -239,24 +252,35 @@ def get_category(slug):
     return None
 
 def keywords_for_category(category):
-    result = {}
-    for kw, slug in KEYWORDS.items():
-        if get_category(slug) == category:
-            result[kw] = slug
-    return result
+    return {kw: slug for kw, slug in KEYWORDS.items() if get_category(slug) == category}
+
+def keyword_pattern(kw):
+    base = re.escape(kw)
+    if kw.islower():
+        return re.compile(r'(?<![A-Za-z0-9])' + base + r'(?![A-Za-z0-9])', re.IGNORECASE)
+    return re.compile(r'(?<![A-Za-z0-9])' + base + r'(?![A-Za-z0-9])')
+
+def is_inside_anchor(node):
+    p = node.parent
+    while p is not None:
+        if getattr(p, 'name', None) == 'a':
+            return True
+        p = p.parent
+    return False
 
 def process_file(path):
-    """Return (links_added, list_of_(keyword, target))."""
-    slug = os.path.basename(path).replace(".html", "")
+    slug = os.path.basename(path).replace('.html', '')
     category = get_category(slug)
     if not category:
         return 0, []
 
-    s = open(path, encoding="utf-8").read()
+    s = open(path, encoding='utf-8').read()
     if MARKER in s:
         return 0, []
+    if OLD_MARKER in s:
+        s = s.replace(OLD_MARKER, '')
 
-    linked = set(re.findall(r'href="([a-z0-9-]+)\.html"', s))
+    linked = set(re.findall(r'href="(?:[^"]*/)?([a-z0-9-]+)\.html"', s))
     linked.add(slug)
 
     siblings = set(CATEGORIES[category]) - linked
@@ -267,84 +291,90 @@ def process_file(path):
     if not available:
         return 0, []
 
-    # Sort longest keywords first so multi-word phrases win over short ones.
     ordered = sorted(available.items(), key=lambda x: -len(x[0]))
 
-    main_start = s.find('<section class="calc-page">')
-    if main_start == -1:
-        return 0, []
-    main_end = s.find('</section>', main_start)
-    if main_end == -1:
-        return 0, []
-
-    main = s[main_start:main_end]
     links_added = 0
     added = []
 
-    def process(m, tag):
-        nonlocal links_added
-        if links_added >= MAX_LINKS:
-            return m.group(0)
-        opening, content, closing = m.group(1), m.group(2), m.group(3)
-        if '<a ' in content or '<a>' in content:
-            return m.group(0)
+    for _ in range(MAX_LINKS):
+        soup = BeautifulSoup(s, 'html.parser')
+        section = soup.find('section', class_='calc-page')
+        if not section:
+            break
 
-        new_content = content
-        for kw, target in ordered:
-            if links_added >= MAX_LINKS:
+        found = False
+        for block in section.find_all(['p', 'li']):
+            for node in list(block.find_all(string=True)):
+                if is_inside_anchor(node):
+                    continue
+                text = str(node)
+                if len(text.strip()) < 3:
+                    continue
+
+                for kw, target in ordered:
+                    if target in linked:
+                        continue
+                    mm = keyword_pattern(kw).search(text)
+                    if mm:
+                        before = text[:mm.start()]
+                        match_text = mm.group(0)
+                        after = text[mm.end():]
+
+                        new_anchor = soup.new_tag('a', href=target + '.html')
+                        new_anchor.string = match_text
+
+                        parts = []
+                        if before:
+                            parts.append(NavigableString(before))
+                        parts.append(new_anchor)
+                        if after:
+                            parts.append(NavigableString(after))
+                        node.replace_with(*parts)
+
+                        linked.add(target)
+                        links_added += 1
+                        added.append((kw, target))
+                        found = True
+                        break
+                if found:
+                    break
+            if found:
                 break
-            if target in linked:
-                continue
-            if kw.islower():
-                pat = re.compile(r'(?<![A-Za-z0-9])(' + re.escape(kw) + r')(?![A-Za-z0-9])', re.IGNORECASE)
-            else:
-                pat = re.compile(r'(?<![A-Za-z0-9])(' + re.escape(kw) + r')(?![A-Za-z0-9])')
-            mm = pat.search(new_content)
-            if mm:
-                text = mm.group(1)
-                anchor = '<a href="' + target + '.html">' + text + '</a>'
-                new_content = new_content[:mm.start()] + anchor + new_content[mm.end():]
-                linked.add(target)
-                links_added += 1
-                added.append((kw, target))
 
-        if new_content != content:
-            return opening + new_content + closing
-        return m.group(0)
+        if not found:
+            break
+        s = str(soup)
 
-    p_pat = re.compile(r'(<p(?:\s[^>]*)?>)([^<>]+)(</p>)')
-    li_pat = re.compile(r'(<li>)([^<>]+)(</li>)')
-
-    new_main = p_pat.sub(lambda m: process(m, 'p'), main)
-    new_main = li_pat.sub(lambda m: process(m, 'li'), new_main)
-
-    if new_main != main:
-        s2 = s[:main_start] + new_main + s[main_end:]
-        # Insert marker just before </body> so re-runs skip this file.
-        if MARKER not in s2:
-            s2 = s2.replace('</body>', '  ' + MARKER + '\n</body>', 1)
-        open(path, "w", encoding="utf-8").write(s2)
+    if links_added > 0:
+        if MARKER not in s:
+            s = s.replace('</body>', '  ' + MARKER + '\n</body>', 1)
+        open(path, 'w', encoding='utf-8').write(s)
 
     return links_added, added
 
 total_files = 0
 files_changed = 0
 total_links = 0
-per_file = []
+zero_link_files = []
 
-for path in sorted(glob.glob("calculators/*.html")):
+for path in sorted(glob.glob('calculators/*.html')):
     total_files += 1
     n, added = process_file(path)
     if n > 0:
         files_changed += 1
         total_links += n
-        per_file.append((os.path.basename(path), n, added))
+    else:
+        slug = os.path.basename(path).replace('.html', '')
+        category = get_category(slug)
+        s = open(path, encoding='utf-8').read()
+        already = MARKER in s
+        zero_link_files.append((os.path.basename(path), category, 'already-processed' if already else 'no-match'))
 
-print(f"Processed: {total_files} files")
-print(f"Changed:   {files_changed} files")
-print(f"Links added: {total_links}")
-if per_file:
-    print("\nSample of pages changed (first 10):")
-    for fname, n, added in per_file[:10]:
-        kw_list = ", ".join(f"{kw}->{target}" for kw, target in added)
-        print(f"  {fname}: +{n} ({kw_list})")
+print(f'Processed: {total_files} files')
+print(f'Changed:   {files_changed} files')
+print(f'Links added: {total_links}')
+print(f'No links:  {len(zero_link_files)} files')
+print()
+print('Pages with no new links (first 25):')
+for fname, cat, reason in zero_link_files[:25]:
+    print(f'  {fname} [{cat}] — {reason}')

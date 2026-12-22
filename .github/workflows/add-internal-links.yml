@@ -13,6 +13,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install Beautiful Soup
+        run: pip install beautifulsoup4
+
       - name: Run internal-link injector
         run: python3 .github/scripts/inject_internal_links.py
 
@@ -25,7 +28,6 @@ jobs:
           for f in glob.glob("calculators/*.html"):
               s = open(f, encoding="utf-8").read()
               checked += 1
-              # Every <a href="..."> should have a matching </a>
               opens = len(re.findall(r'<a\s+href="[^"]+"', s))
               closes = s.count('</a>')
               if opens != closes:
@@ -43,6 +45,6 @@ jobs:
             echo "No changes to commit"
           else
             git add -A
-            git commit -m "Add contextual internal links to calculator pages"
+            git commit -m "Add more contextual internal links (v2)"
             git push
           fi
