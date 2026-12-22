@@ -542,4 +542,7 @@
   <loc>https://YOURUSERNAME.github.io/calculator-site/calculators/cooking-time-converter.html</loc>
   <lastmod>2026-11-01</lastmod>
 </url>
+    <!-- About and Privacy -->
+  <url><loc>https://hubcalculator.net/about.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://hubcalculator.net/privacy.html</loc><lastmod>2026-11-01</lastmod></url>
 </urlset>
