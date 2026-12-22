@@ -7,6 +7,101 @@
   <meta name="description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/ev-charging-cost.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="EV Charging Cost Calculator | CalcHub" />
+  <meta property="og:description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/ev-charging-cost.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="EV Charging Cost Calculator | CalcHub" />
+  <meta name="twitter:description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/ev-charging-cost.html#webapp",
+        "name": "EV Charging Cost Calculator",
+        "url": "https://hubcalculator.net/calculators/ev-charging-cost.html",
+        "description": "Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Converter",
+            "item": "https://hubcalculator.net/converter.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "EV Charging Cost Calculator",
+            "item": "https://hubcalculator.net/calculators/ev-charging-cost.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is the cost based on grid energy rather than energy added?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You pay the meter for what the charger draws, and some of that is lost as heat before it reaches the battery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What efficiency should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "90% is a reasonable starting point for home AC charging. If you leave the field blank the calculator assumes no losses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this include public charger session fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only the per-kWh price you enter is applied. Add any fixed fees separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it for a plug-in hybrid?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as long as you enter the usable battery capacity in kWh rather than the total pack rating."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

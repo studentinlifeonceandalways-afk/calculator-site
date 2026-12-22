@@ -7,6 +7,93 @@
   <meta name="description" content="Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/mrr-arr.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="MRR / ARR Calculator — Recurring Revenue | CalcHub" />
+  <meta property="og:description" content="Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/mrr-arr.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MRR / ARR Calculator — Recurring Revenue | CalcHub" />
+  <meta name="twitter:description" content="Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/mrr-arr.html#webapp",
+        "name": "MRR / ARR Calculator",
+        "url": "https://hubcalculator.net/calculators/mrr-arr.html",
+        "description": "Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Business",
+            "item": "https://hubcalculator.net/business.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MRR / ARR Calculator",
+            "item": "https://hubcalculator.net/calculators/mrr-arr.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should annual contracts be counted as ARR immediately?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes under standard SaaS convention — annual contract value is recognized as ARR and normalized to MRR by dividing by 12, even if cash is collected upfront."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does MRR include usage-based revenue?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if it's recurring and predictable. True usage overages are usually reported separately as \"usage revenue\" or \"non-recurring.\""
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What about trials and free plans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Exclude them. Only paying subscribers belong in the subscriber count for MRR/ARR purposes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

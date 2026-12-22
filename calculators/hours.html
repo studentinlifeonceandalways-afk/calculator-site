@@ -7,6 +7,93 @@
   <meta name="description" content="Calculate a shift duration between clock-in and clock-out, subtract an unpaid break, and support overnight shifts. Outputs hours, minutes, and decimal hours." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/hours.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Hours Calculator — Shift Duration | CalcHub" />
+  <meta property="og:description" content="Calculate a shift duration between clock-in and clock-out, subtract an unpaid break, and support overnight shifts. Outputs hours, minutes, and decimal hours." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/hours.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Hours Calculator — Shift Duration | CalcHub" />
+  <meta name="twitter:description" content="Calculate a shift duration between clock-in and clock-out, subtract an unpaid break, and support overnight shifts. Outputs hours, minutes, and decimal hours." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/hours.html#webapp",
+        "name": "Hours Calculator",
+        "url": "https://hubcalculator.net/calculators/hours.html",
+        "description": "Calculate a shift duration between clock-in and clock-out, subtract an unpaid break, and support overnight shifts. Outputs hours, minutes, and decimal hours.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Date, Time & Productivity",
+            "item": "https://hubcalculator.net/date.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Hours Calculator",
+            "item": "https://hubcalculator.net/calculators/hours.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are overnight shifts handled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If clock-out is earlier than clock-in, the calculator adds 24 hours to the clock-out time and treats the shift as ending the next day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the break deducted automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Enter the unpaid break in minutes; leave it blank or set it to 0 if there is no break."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if the break is longer than the shift?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The calculator throws an error explaining that the break exceeds the shift length, so you can correct the input."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

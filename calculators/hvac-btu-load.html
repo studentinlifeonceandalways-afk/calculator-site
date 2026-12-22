@@ -7,6 +7,93 @@
   <meta name="description" content="Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/hvac-btu-load.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="HVAC BTU Load Calculator — Sizing Estimate | CalcHub" />
+  <meta property="og:description" content="Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/hvac-btu-load.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="HVAC BTU Load Calculator — Sizing Estimate | CalcHub" />
+  <meta name="twitter:description" content="Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/hvac-btu-load.html#webapp",
+        "name": "HVAC BTU Load Calculator",
+        "url": "https://hubcalculator.net/calculators/hvac-btu-load.html",
+        "description": "Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Construction",
+            "item": "https://hubcalculator.net/construction.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "HVAC BTU Load Calculator",
+            "item": "https://hubcalculator.net/calculators/hvac-btu-load.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a ton of cooling?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One ton of cooling equals 12,000 BTU per hour. A 3-ton unit removes about 36,000 BTU per hour. Sizing is normally based on a Manual J calculation, not just square footage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why isn't this a Manual J calculation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ACCA Manual J accounts for wall and window U-values, orientation, infiltration, duct losses, and internal gains. This tool uses a simplified multiplier so it can run in a browser without live data — accurate enough to spot large imbalances, not to size a system."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What climate factor should I use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common ranges are 20–25 BTU/sq ft for mild climates, 30–35 for moderate, and 40–50 for hot climates. Your HVAC contractor or local utility can provide a locally calibrated number."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

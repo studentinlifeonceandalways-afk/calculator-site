@@ -7,6 +7,93 @@
   <meta name="description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/invoice-total.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Invoice Total Calculator — Subtotal to Total | CalcHub" />
+  <meta property="og:description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/invoice-total.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Invoice Total Calculator — Subtotal to Total | CalcHub" />
+  <meta name="twitter:description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/invoice-total.html#webapp",
+        "name": "Invoice Total Calculator",
+        "url": "https://hubcalculator.net/calculators/invoice-total.html",
+        "description": "Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Business",
+            "item": "https://hubcalculator.net/business.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Invoice Total Calculator",
+            "item": "https://hubcalculator.net/calculators/invoice-total.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should tax be calculated before or after discount?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "After discount in most jurisdictions — the customer is taxed on what they actually pay. Check your local rules; a few places differ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is shipping taxable?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depends on jurisdiction and whether shipping is separately stated. This calculator assumes shipping is non-taxable. If it is taxable, add it to the pre-tax subtotal before applying tax."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this for a quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — the same arithmetic applies. Just label the output \"quote total\" rather than \"invoice total\" in your customer-facing document."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

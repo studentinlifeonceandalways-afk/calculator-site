@@ -7,6 +7,93 @@
   <meta name="description" content="Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/probability.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Probability Calculator — Single and Two Events | CalcHub" />
+  <meta property="og:description" content="Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/probability.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Probability Calculator — Single and Two Events | CalcHub" />
+  <meta name="twitter:description" content="Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/probability.html#webapp",
+        "name": "Probability Calculator",
+        "url": "https://hubcalculator.net/calculators/probability.html",
+        "description": "Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Math",
+            "item": "https://hubcalculator.net/math.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Probability Calculator",
+            "item": "https://hubcalculator.net/calculators/probability.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between \"and\" and \"or\"?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "\"And\" means both events happen — the probabilities multiply, so the result is smaller than either. \"Or\" means at least one happens — the probabilities add (minus the overlap), so the result is larger."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do I subtract P(A) × P(B) in the \"or\" formula?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Adding P(A) + P(B) counts the case where both happen twice. Subtracting the overlap once corrects the double count."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this for dependent events?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No — dependent events need P(A and B) = P(A) × P(B|A), which requires a conditional probability you supply separately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

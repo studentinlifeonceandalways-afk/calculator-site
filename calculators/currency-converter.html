@@ -7,6 +7,93 @@
   <meta name="description" content="Convert between currencies using an exchange rate you enter yourself. Enter amount and rate to get instant converted value. No API, no stale rates." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/currency-converter.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Currency Converter (Manual Rate) | CalcHub" />
+  <meta property="og:description" content="Convert between currencies using an exchange rate you enter yourself. Enter amount and rate to get instant converted value. No API, no stale rates." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/currency-converter.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Currency Converter (Manual Rate) | CalcHub" />
+  <meta name="twitter:description" content="Convert between currencies using an exchange rate you enter yourself. Enter amount and rate to get instant converted value. No API, no stale rates." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/currency-converter.html#webapp",
+        "name": "Currency Converter (Manual Rate)",
+        "url": "https://hubcalculator.net/calculators/currency-converter.html",
+        "description": "Convert between currencies using an exchange rate you enter yourself. Enter amount and rate to get instant converted value. No API, no stale rates.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Finance",
+            "item": "https://hubcalculator.net/finance.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Currency Converter (Manual Rate)",
+            "item": "https://hubcalculator.net/calculators/currency-converter.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Where do I find the current rate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Google \"USD to EUR\", check xe.com, or open your bank's foreign exchange page. For a purchase, use the rate your bank actually charges — it includes their spread."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why doesn't this fetch live rates?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Live rates require an API and a backend. GitHub Pages is static — no server to call. Entering the rate yourself avoids stale data and keeps the tool free and private."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What about fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Multiply the converted amount by (1 − fee%) to estimate fees. Most cards charge 2–3% foreign transaction fees; wire transfers have flat fees plus a spread."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header"><div class="container">

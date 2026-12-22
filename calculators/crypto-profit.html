@@ -7,6 +7,93 @@
   <meta name="description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/crypto-profit.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Crypto Profit Calculator | CalcHub" />
+  <meta property="og:description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/crypto-profit.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Crypto Profit Calculator | CalcHub" />
+  <meta name="twitter:description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/crypto-profit.html#webapp",
+        "name": "Crypto Profit Calculator",
+        "url": "https://hubcalculator.net/calculators/crypto-profit.html",
+        "description": "Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Finance",
+            "item": "https://hubcalculator.net/finance.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Crypto Profit Calculator",
+            "item": "https://hubcalculator.net/calculators/crypto-profit.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How are crypto taxes calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In the US, crypto is treated as property. Sales trigger capital gains or losses. Held ≤ 1 year = short-term (ordinary income rates); > 1 year = long-term (0/15/20%). Mining and staking are ordinary income. Track every transaction."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why doesn't this show live prices?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Live prices require an API. GitHub Pages is static. You enter your buy and sell prices directly, which also lets you model hypothetical scenarios (\"what if BTC hits $80k?\")."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this include gas fees?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only if you roll them into the buy or sell fee percentage. For on-chain trades, add gas to the fee input, or track gas separately and reduce your cost basis manually."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header"><div class="container">

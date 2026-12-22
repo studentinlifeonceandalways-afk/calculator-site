@@ -7,6 +7,93 @@
   <meta name="description" content="Add up to five daily shifts into a weekly timesheet total. Enter start, end, and break for each day; get decimal hours and an HH:MM equivalent." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/timesheet.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Timesheet Calculator — Weekly Hours | CalcHub" />
+  <meta property="og:description" content="Add up to five daily shifts into a weekly timesheet total. Enter start, end, and break for each day; get decimal hours and an HH:MM equivalent." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/timesheet.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Timesheet Calculator — Weekly Hours | CalcHub" />
+  <meta name="twitter:description" content="Add up to five daily shifts into a weekly timesheet total. Enter start, end, and break for each day; get decimal hours and an HH:MM equivalent." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/timesheet.html#webapp",
+        "name": "Timesheet Calculator",
+        "url": "https://hubcalculator.net/calculators/timesheet.html",
+        "description": "Add up to five daily shifts into a weekly timesheet total. Enter start, end, and break for each day; get decimal hours and an HH:MM equivalent.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Date, Time & Productivity",
+            "item": "https://hubcalculator.net/date.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Timesheet Calculator",
+            "item": "https://hubcalculator.net/calculators/timesheet.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can I leave days blank?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Rows with no start and no end are skipped. If only one of start or end is filled on a row, the calculator raises an error so you can correct it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a day crosses midnight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Overnight is detected per row: if that row's end time is earlier than its start time, 24 hours are added to that row only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it calculate pay?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It reports hours only. For rate-based pay use Finance's overtime-pay calculator; for splitting a weekly total into regular and overtime use this category's Overtime Calculator."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">

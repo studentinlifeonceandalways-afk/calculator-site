@@ -7,6 +7,93 @@
   <meta name="description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
   <link rel="canonical" href="https://hubcalculator.net/calculators/pricing.html" />
   <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" />
+  <meta property="og:description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hubcalculator.net/calculators/pricing.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" />
+  <meta name="twitter:description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://hubcalculator.net/calculators/pricing.html#webapp",
+        "name": "Pricing Calculator",
+        "url": "https://hubcalculator.net/calculators/pricing.html",
+        "description": "Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "CalcHub",
+          "url": "https://hubcalculator.net/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://hubcalculator.net/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Business",
+            "item": "https://hubcalculator.net/business.html"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Pricing Calculator",
+            "item": "https://hubcalculator.net/calculators/pricing.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is the price higher than cost × (1 + margin)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because margin is a percentage of price, not of cost. To achieve a 40% margin you must divide by (1 − 0.40), not multiply by 1.40."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if I don't know my fixed costs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter 0. You'll still get the recommended price and profit per unit; only break-even units and total profit will be omitted from a meaningful sense."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use this for services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes — set \"unit cost\" to your delivery cost per engagement and \"volume\" to expected engagements. The same logic applies."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
