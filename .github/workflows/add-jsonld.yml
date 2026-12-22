@@ -1,0 +1,48 @@
+name: Add JSON-LD structured data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-ld:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run injector script
+        run: python3 .github/scripts/inject_ld.py
+
+      - name: Verify JSON-LD blocks are valid JSON
+        run: |
+          python3 - <<'PY'
+          import re, json, glob
+          errors = 0
+          checked = 0
+          for f in glob.glob("**/*.html", recursive=True):
+              s = open(f, encoding="utf-8").read()
+              for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+                  checked += 1
+                  try:
+                      json.loads(m.group(1))
+                  except Exception as e:
+                      print(f"INVALID JSON-LD in {f}: {e}")
+                      errors += 1
+          print(f"Verified {checked} JSON-LD blocks. Errors: {errors}")
+          exit(1 if errors else 0)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add -A
+            git commit -m "Add JSON-LD structured data to all pages"
+            git push
+          fi
