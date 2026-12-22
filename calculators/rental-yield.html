@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rental Yield Calculator — Gross and Net Yield | CalcHub</title>
-  <meta name="description" content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/rental-yield.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Rental Yield Calculator — Gross and Net Yield | CalcHub" />
-  <meta property="og:description" content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/rental-yield.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Rental Yield Calculator — Gross and Net Yield | CalcHub" />
-  <meta name="twitter:description" content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Rental Yield Calculator — Gross and Net Yield | CalcHub</title>
+<meta content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." name="description"/>
+<link href="https://hubcalculator.net/calculators/rental-yield.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Rental Yield Calculator — Gross and Net Yield | CalcHub" property="og:title"/>
+<meta content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/rental-yield.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Rental Yield Calculator — Gross and Net Yield | CalcHub" name="twitter:title"/>
+<meta content="Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,148 +96,137 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html" class="active">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../realestate.html">Real Estate</a> <span>›</span>
-      <span>Rental Yield Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Rental Yield Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a class="active" href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../realestate.html">Real Estate</a> <span>›</span>
+<span>Rental Yield Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Rental Yield Calculator</h1>
+<p class="intro">
         Use this rental yield calculator to estimate the gross and net rental yield of an investment
         property. Gross yield measures annual rent as a percentage of property value; net yield
         subtracts operating expenses first. Both help you compare properties, but net yield is the
         more realistic measure of return before financing costs.
       </p>
-
-      <div class="field">
-        <label for="value">Property value ($)</label>
-        <input type="number" id="value" placeholder="350000" min="0" />
-      </div>
-      <div class="field">
-        <label for="rent">Annual rent ($)</label>
-        <input type="number" id="rent" placeholder="24000" min="0" />
-      </div>
-      <div class="field">
-        <label for="expenses">Annual expenses ($)</label>
-        <input type="number" id="expenses" placeholder="4000" min="0" />
-      </div>
-
-      <button class="btn" data-calc="calcYield">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>$350,000 property, $24,000 rent, $4,000 expenses:</strong></p>
-        <ul>
-          <li>Gross yield: <strong>6.86%</strong></li>
-          <li>Net yield: <strong>5.71%</strong></li>
-          <li>Annual net income: <strong>$20,000</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Property value is purchase price or current market value, not loan amount</li>
-          <li>Expenses exclude mortgage payments</li>
-          <li>Does not account for appreciation, tax benefits, or financing</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Gross yield</strong> = (Annual rent ÷ Property value) × 100</p>
-        <p><strong>Net yield</strong> = ((Rent − Expenses) ÷ Property value) × 100</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What is a good rental yield?</h3>
-        <p>It depends on the market. Many US markets show 5–8% gross yields for residential rentals.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should mortgage payments be included in expenses?</h3>
-        <p>No. Yield measures the property's return independent of financing.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Gross vs net yield — which should I use?</h3>
-        <p>Gross for quick screening, net for serious comparison.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="rent-vs-buy.html">Rent vs Buy Calculator</a></li>
-          <li><a href="mortgage.html">Mortgage Payment Calculator</a></li>
-          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard real estate investment yield definitions.</p>
-        <p>This calculator is for informational purposes only and is not investment advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<div class="field">
+<label for="value">Property value ($)</label>
+<input id="value" min="0" placeholder="350000" type="number"/>
+</div>
+<div class="field">
+<label for="rent">Annual rent ($)</label>
+<input id="rent" min="0" placeholder="24000" type="number"/>
+</div>
+<div class="field">
+<label for="expenses">Annual expenses ($)</label>
+<input id="expenses" min="0" placeholder="4000" type="number"/>
+</div>
+<button class="btn" data-calc="calcYield">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>$350,000 property, $24,000 rent, $4,000 expenses:</strong></p>
+<ul>
+<li>Gross yield: <strong>6.86%</strong></li>
+<li>Net yield: <strong>5.71%</strong></li>
+<li>Annual net income: <strong>$20,000</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Property value is purchase price or current market value, not loan amount</li>
+<li>Expenses exclude mortgage payments</li>
+<li>Does not account for appreciation, tax benefits, or financing</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Gross yield</strong> = (Annual rent ÷ Property value) × 100</p>
+<p><strong>Net yield</strong> = ((Rent − Expenses) ÷ Property value) × 100</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What is a good rental yield?</h3>
+<p>It depends on the market. Many US markets show 5–8% gross yields for residential rentals.</p>
+</div>
+<div class="faq-item">
+<h3>Should mortgage payments be included in expenses?</h3>
+<p>No. Yield measures the property's return independent of financing.</p>
+</div>
+<div class="faq-item">
+<h3>Gross vs net yield — which should I use?</h3>
+<p>Gross for quick screening, net for serious comparison.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="rent-vs-buy.html">Rent vs Buy Calculator</a> — Free rent vs buy calculator. Compare monthly rent to monthly ownership cost including mortgage, tax, and maintenance.</li>
+<li><a href="mortgage.html">Mortgage Payment Calculator</a> — Free mortgage payment calculator. Estimate monthly principal and interest, total interest, and total cost of a fixed-rate mortgage. Includes formula, example, and FAQs.</li>
+<li><a href="compound-interest.html">Compound Interest Calculator</a> — Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard real estate investment yield definitions.</p>
+<p>This calculator is for informational purposes only and is not investment advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/rental.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/rental.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

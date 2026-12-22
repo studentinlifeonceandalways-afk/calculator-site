@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solar Panel Savings Calculator | CalcHub</title>
-  <meta name="description" content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/solar-panel-savings.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Solar Panel Savings Calculator | CalcHub" />
-  <meta property="og:description" content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/solar-panel-savings.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Solar Panel Savings Calculator | CalcHub" />
-  <meta name="twitter:description" content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solar Panel Savings Calculator | CalcHub</title>
+<meta content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." name="description"/>
+<link href="https://hubcalculator.net/calculators/solar-panel-savings.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Solar Panel Savings Calculator | CalcHub" property="og:title"/>
+<meta content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/solar-panel-savings.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Solar Panel Savings Calculator | CalcHub" name="twitter:title"/>
+<meta content="Estimate annual solar production, electricity savings, net cost after incentive, payback years, and lifetime savings from user-supplied rates." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,163 +96,152 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html" class="active">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../construction.html">Construction</a> <span>›</span>
-      <span>Solar Panel Savings Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Solar Panel Savings Calculator</h1>
-      <p class="intro">This solar calculator estimates annual electricity production, annual bill savings, net installed cost after incentives, simple payback years, and cumulative savings over a chosen analysis period. It uses only the numbers you enter: system size, annual production per installed kilowatt for your location, your electricity rate, the share of production that actually offsets usage, installed cost, incentive percentage, and analysis years. No live irradiance, utility, or incentive data is fetched.</p>
-
-      <div class="field">
-        <label for="systemSize">System size (kW)</label>
-        <input type="number" id="systemSize" placeholder="8" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="productionPerKW">Annual production per kW (kWh)</label>
-        <input type="number" id="productionPerKW" placeholder="1400" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="rate">Electricity rate (per kWh)</label>
-        <input type="number" id="rate" placeholder="0.16" min="0" step="0.001" />
-      </div>
-      <div class="field">
-        <label for="offset">Offset % of production</label>
-        <input type="number" id="offset" placeholder="90" min="0" max="100" step="1" />
-      </div>
-      <div class="field">
-        <label for="installedCost">Installed cost</label>
-        <input type="number" id="installedCost" placeholder="20000" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="incentive">Incentive (%)</label>
-        <input type="number" id="incentive" placeholder="30" min="0" max="100" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="years">Analysis period (years)</label>
-        <input type="number" id="years" placeholder="25" min="0" step="1" />
-      </div>
-
-      <button class="btn" data-calc="calcSolarPanelSavings">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>8 kW system, 1,400 kWh per kW, $0.16 per kWh, 90% offset, $20,000 installed, 30% incentive, 25 years:</strong></p>
-        <ul>
-          <li>Annual production: <strong>11,200 kWh</strong></li>
-          <li>Annual savings: <strong>$1,612.80</strong></li>
-          <li>Net cost after incentive: <strong>$14,000.00</strong></li>
-          <li>Simple payback: <strong>8.68 years</strong></li>
-          <li>Savings over 25 years: <strong>$40,320.00</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Excludes net-metering policy changes, utility rate escalation, panel degradation, inverter replacement, and financing cost; payback is undiscounted.</li>
-          <li>Production-per-kW input should reflect your location, roof orientation, tilt, and shading; verify with a local installer or PVWatts.</li>
-          <li>This calculator does not collect, store, or transmit any data you enter.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>AnnualKWh = SystemSize × ProductionPerKW; AnnualSavings = AnnualKWh × Rate × (Offset ÷ 100); NetCost = InstalledCost × (1 − Incentive ÷ 100); PaybackYears = NetCost ÷ AnnualSavings; TotalSavings = AnnualSavings × Years − NetCost</strong></p>
-        <p>System size in kW, production in kWh per kW per year, rate in currency per kWh, offset and incentive as percentages.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What is a typical production-per-kW value?</h3>
-        <p>In the U.S., most locations produce about 1,100–1,600 kWh per installed kW per year, depending on latitude, weather, tilt, and shading. A local installer or NREL PVWatts can give a site-specific number.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why an "offset %" field?</h3>
-        <p>Some production may be exported to the grid at a lower net-metering rate than it offsets at retail. If you use 100% of production behind the meter, enter 100. If half is exported at a lower rate, a blended offset like 70–80% is more realistic.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does payback include panel degradation?</h3>
-        <p>No. Real panels lose about 0.5% per year, so actual lifetime savings will be slightly lower than this simple calculation suggests. Incentives and utility rules also change.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="electrical-load.html">Electrical Load Calculator</a></li>
-          <li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a></li>
-          <li><a href="home-improvement-roi.html">Home Improvement ROI Calculator</a></li>
-          <li><a href="insulation.html">Insulation Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> DOE / NREL PVWatts methodology (conceptual; no live data).</p>
-        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a class="active" href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../construction.html">Construction</a> <span>›</span>
+<span>Solar Panel Savings Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Solar Panel Savings Calculator</h1>
+<p class="intro">This solar calculator estimates annual electricity production, annual bill savings, net installed cost after incentives, simple payback years, and cumulative savings over a chosen analysis period. It uses only the numbers you enter: system size, annual production per installed kilowatt for your location, your electricity rate, the share of production that actually offsets usage, installed cost, incentive percentage, and analysis years. No live irradiance, utility, or incentive data is fetched.</p>
+<div class="field">
+<label for="systemSize">System size (kW)</label>
+<input id="systemSize" min="0" placeholder="8" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="productionPerKW">Annual production per kW (kWh)</label>
+<input id="productionPerKW" min="0" placeholder="1400" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="rate">Electricity rate (per kWh)</label>
+<input id="rate" min="0" placeholder="0.16" step="0.001" type="number"/>
+</div>
+<div class="field">
+<label for="offset">Offset % of production</label>
+<input id="offset" max="100" min="0" placeholder="90" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="installedCost">Installed cost</label>
+<input id="installedCost" min="0" placeholder="20000" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="incentive">Incentive (%)</label>
+<input id="incentive" max="100" min="0" placeholder="30" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="years">Analysis period (years)</label>
+<input id="years" min="0" placeholder="25" step="1" type="number"/>
+</div>
+<button class="btn" data-calc="calcSolarPanelSavings">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>8 kW system, 1,400 kWh per kW, $0.16 per kWh, 90% offset, $20,000 installed, 30% incentive, 25 years:</strong></p>
+<ul>
+<li>Annual production: <strong>11,200 kWh</strong></li>
+<li>Annual savings: <strong>$1,612.80</strong></li>
+<li>Net cost after incentive: <strong>$14,000.00</strong></li>
+<li>Simple payback: <strong>8.68 years</strong></li>
+<li>Savings over 25 years: <strong>$40,320.00</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Excludes net-metering policy changes, utility rate escalation, panel degradation, inverter replacement, and financing cost; payback is undiscounted.</li>
+<li>Production-per-kW input should reflect your location, roof orientation, tilt, and shading; verify with a local installer or PVWatts.</li>
+<li>This calculator does not collect, store, or transmit any data you enter.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>AnnualKWh = SystemSize × ProductionPerKW; AnnualSavings = AnnualKWh × Rate × (Offset ÷ 100); NetCost = InstalledCost × (1 − Incentive ÷ 100); PaybackYears = NetCost ÷ AnnualSavings; TotalSavings = AnnualSavings × Years − NetCost</strong></p>
+<p>System size in kW, production in kWh per kW per year, rate in currency per kWh, offset and incentive as percentages.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What is a typical production-per-kW value?</h3>
+<p>In the U.S., most locations produce about 1,100–1,600 kWh per installed kW per year, depending on latitude, weather, tilt, and shading. A local installer or NREL PVWatts can give a site-specific number.</p>
+</div>
+<div class="faq-item">
+<h3>Why an "offset %" field?</h3>
+<p>Some production may be exported to the grid at a lower net-metering rate than it offsets at retail. If you use 100% of production behind the meter, enter 100. If half is exported at a lower rate, a blended offset like 70–80% is more realistic.</p>
+</div>
+<div class="faq-item">
+<h3>Does payback include panel degradation?</h3>
+<p>No. Real panels lose about 0.5% per year, so actual lifetime savings will be slightly lower than this simple calculation suggests. Incentives and utility rules also change.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="electrical-load.html">Electrical Load Calculator</a> — Estimate connected load, demand load, and service amperage using a simplified NEC optional-method approach. Free electrical load calculator.</li>
+<li><a href="hvac-btu-load.html">HVAC BTU Load Calculator</a> — Estimate heating and cooling BTU load and tonnage from area, ceiling height, climate factor, insulation, and windows. Simplified sizing tool.</li>
+<li><a href="home-improvement-roi.html">Home Improvement ROI Calculator</a> — Estimate return on investment for a home improvement project from project cost, value added, and optional hold period.</li>
+<li><a href="insulation.html">Insulation Calculator</a> — Estimate insulation bags and cost from area, target R-value, bag coverage at that R-value, and price per bag. Free insulation calculator.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> DOE / NREL PVWatts methodology (conceptual; no live data).</p>
+<p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/solar-panel-savings.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/solar-panel-savings.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

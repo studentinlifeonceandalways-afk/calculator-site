@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Body Fat Calculator — U.S. Navy Method | CalcHub</title>
-  <meta name="description" content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/body-fat.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Body Fat Calculator — U.S. Navy Method | CalcHub" />
-  <meta property="og:description" content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/body-fat.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Body Fat Calculator — U.S. Navy Method | CalcHub" />
-  <meta name="twitter:description" content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Body Fat Calculator — U.S. Navy Method | CalcHub</title>
+<meta content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." name="description"/>
+<link href="https://hubcalculator.net/calculators/body-fat.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Body Fat Calculator — U.S. Navy Method | CalcHub" property="og:title"/>
+<meta content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/body-fat.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Body Fat Calculator — U.S. Navy Method | CalcHub" name="twitter:title"/>
+<meta content="Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,186 +96,174 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Body Fat Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Body Fat Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Body Fat Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Body Fat Calculator</h1>
+<p class="intro">
         Use this body fat calculator to estimate body fat percentage using the U.S. Navy circumference
         method. It uses height, neck, and waist measurements (plus hip circumference for women) to
         estimate body fat without calipers or a DEXA scan. Accuracy is typically within ±3–4 percentage
         points compared with clinical methods, making it useful for tracking trends over time rather
         than one-off measurement.
       </p>
-
-      <div class="field">
-        <label for="sex">Sex</label>
-        <select id="sex">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="height">Height (cm)</label>
-        <input type="number" id="height" placeholder="175" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="neck">Neck circumference (cm)</label>
-        <input type="number" id="neck" placeholder="38" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="waist">Waist circumference (cm)</label>
-        <input type="number" id="waist" placeholder="85" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="hip">Hip circumference (cm, women only)</label>
-        <input type="number" id="hip" placeholder="95" min="0" step="0.1" />
-      </div>
-
-      <button class="btn" data-calc="calcBodyFat">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Male, 175 cm, neck 38 cm, waist 85 cm:</strong></p>
-        <ul>
-          <li>Estimated body fat: <strong>~17%</strong></li>
-          <li>Category: <strong>Fitness</strong></li>
-        </ul>
-        <p>Body fat categories vary by sex and age; the result should be read as a trend indicator.</p>
-      </div>
-
-      <h2>Body fat categories (approximate)</h2>
-      <div class="assumptions-box">
-        <p><strong>Men:</strong></p>
-        <ul>
-          <li>Essential: 2–5%</li>
-          <li>Athletic: 6–13%</li>
-          <li>Fitness: 14–17%</li>
-          <li>Average: 18–24%</li>
-          <li>Obese: 25%+</li>
-        </ul>
-        <p><strong>Women:</strong></p>
-        <ul>
-          <li>Essential: 10–13%</li>
-          <li>Athletic: 14–20%</li>
-          <li>Fitness: 21–24%</li>
-          <li>Average: 25–31%</li>
-          <li>Obese: 32%+</li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Uses the U.S. Navy circumference formula; accuracy is ±3–4 percentage points</li>
-          <li>Measurements must be taken at correct anatomical locations (neck at narrowest, waist at navel)</li>
-          <li>Less accurate for very muscular or very obese individuals</li>
-          <li>Not a clinical measurement; DEXA or hydrostatic weighing are more accurate</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Men:</strong> %BF = 495 ÷ (1.0324 − 0.19077×log<sub>10</sub>(waist − neck) + 0.15456×log<sub>10</sub>(height)) − 450</p>
-        <p><strong>Women:</strong> %BF = 495 ÷ (1.29579 − 0.35004×log<sub>10</sub>(waist + hip − neck) + 0.22100×log<sub>10</sub>(height)) − 450</p>
-        <p>All measurements in centimeters.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How accurate is the Navy method?</h3>
-        <p>Typically within ±3–4% of DEXA. It's better for tracking changes over time than for
+<div class="field">
+<label for="sex">Sex</label>
+<select id="sex">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="field">
+<label for="height">Height (cm)</label>
+<input id="height" min="0" placeholder="175" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="neck">Neck circumference (cm)</label>
+<input id="neck" min="0" placeholder="38" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="waist">Waist circumference (cm)</label>
+<input id="waist" min="0" placeholder="85" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="hip">Hip circumference (cm, women only)</label>
+<input id="hip" min="0" placeholder="95" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcBodyFat">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Male, 175 cm, neck 38 cm, waist 85 cm:</strong></p>
+<ul>
+<li>Estimated body fat: <strong>~17%</strong></li>
+<li>Category: <strong>Fitness</strong></li>
+</ul>
+<p>Body fat categories vary by sex and age; the result should be read as a trend indicator.</p>
+</div>
+<h2>Body fat categories (approximate)</h2>
+<div class="assumptions-box">
+<p><strong>Men:</strong></p>
+<ul>
+<li>Essential: 2–5%</li>
+<li>Athletic: 6–13%</li>
+<li>Fitness: 14–17%</li>
+<li>Average: 18–24%</li>
+<li>Obese: 25%+</li>
+</ul>
+<p><strong>Women:</strong></p>
+<ul>
+<li>Essential: 10–13%</li>
+<li>Athletic: 14–20%</li>
+<li>Fitness: 21–24%</li>
+<li>Average: 25–31%</li>
+<li>Obese: 32%+</li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Uses the U.S. Navy circumference formula; accuracy is ±3–4 percentage points</li>
+<li>Measurements must be taken at correct anatomical locations (neck at narrowest, waist at navel)</li>
+<li>Less accurate for very muscular or very obese individuals</li>
+<li>Not a clinical measurement; DEXA or hydrostatic weighing are more accurate</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Men:</strong> %BF = 495 ÷ (1.0324 − 0.19077×log<sub>10</sub>(waist − neck) + 0.15456×log<sub>10</sub>(height)) − 450</p>
+<p><strong>Women:</strong> %BF = 495 ÷ (1.29579 − 0.35004×log<sub>10</sub>(waist + hip − neck) + 0.22100×log<sub>10</sub>(height)) − 450</p>
+<p>All measurements in centimeters.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How accurate is the Navy method?</h3>
+<p>Typically within ±3–4% of DEXA. It's better for tracking changes over time than for
         absolute measurement. Take measurements consistently — same time of day, same tape tension.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where exactly should I measure?</h3>
-        <p>Neck: narrowest point below the larynx. Waist: at the navel for men, at the narrowest point
+</div>
+<div class="faq-item">
+<h3>Where exactly should I measure?</h3>
+<p>Neck: narrowest point below the larynx. Waist: at the navel for men, at the narrowest point
         for women. Hip: widest point of the buttocks. Keep the tape level and snug but not compressing
         the skin.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why do men and women have different formulas?</h3>
-        <p>Men and women store fat differently (women carry more subcutaneous fat, particularly around
+</div>
+<div class="faq-item">
+<h3>Why do men and women have different formulas?</h3>
+<p>Men and women store fat differently (women carry more subcutaneous fat, particularly around
         hips and thighs), so the circumference-based regression is sex-specific.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="calorie.html">Calorie (TDEE) Calculator</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Hodgdon JA, Beckett MB (1984), Naval Health Research Center — U.S. Navy circumference method.</p>
-        <p>This calculator is for informational purposes only and is not medical advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="bmi.html">BMI Calculator</a> — Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations.</li>
+<li><a href="calorie.html">Calorie (TDEE) Calculator</a> — Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier.</li>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Hodgdon JA, Beckett MB (1984), Naval Health Research Center — U.S. Navy circumference method.</p>
+<p>This calculator is for informational purposes only and is not medical advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/body-fat.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/body-fat.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

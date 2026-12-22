@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub</title>
-  <meta name="description" content="Free date difference calculator. Days, weeks, months, and years between two dates." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/date-difference.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub" />
-  <meta property="og:description" content="Free date difference calculator. Days, weeks, months, and years between two dates." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/date-difference.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub" />
-  <meta name="twitter:description" content="Free date difference calculator. Days, weeks, months, and years between two dates." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub</title>
+<meta content="Free date difference calculator. Days, weeks, months, and years between two dates." name="description"/>
+<link href="https://hubcalculator.net/calculators/date-difference.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub" property="og:title"/>
+<meta content="Free date difference calculator. Days, weeks, months, and years between two dates." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/date-difference.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Date Difference Calculator — Days, Weeks, Months Between Dates | CalcHub" name="twitter:title"/>
+<meta content="Free date difference calculator. Days, weeks, months, and years between two dates." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,150 +96,139 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html" class="active">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../date.html">Date</a> <span>›</span>
-      <span>Date Difference Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Date Difference Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a class="active" href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../date.html">Date</a> <span>›</span>
+<span>Date Difference Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Date Difference Calculator</h1>
+<p class="intro">
         Use this date difference calculator to find the number of days, weeks, months, and years
         between two dates. It also shows the calendar difference in years, months, and days. Useful
         for project timelines, contract terms, vacation planning, and deadline calculations.
       </p>
-
-      <div class="field">
-        <label for="start">Start date</label>
-        <input type="date" id="start" />
-      </div>
-      <div class="field">
-        <label for="end">End date</label>
-        <input type="date" id="end" />
-      </div>
-
-      <button class="btn" data-calc="calcDateDiff">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>January 1, 2026 → December 31, 2026:</strong></p>
-        <ul>
-          <li>Days: <strong>364</strong></li>
-          <li>Weeks: <strong>52.0</strong></li>
-          <li>Calendar difference: <strong>0 years, 11 months, 30 days</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Uses the device's local <a href="time-zone-converter.html">time zone</a></li>
-          <li>Excludes the end date from the day count (difference between midnight of each date)</li>
-          <li>Calendar months and years account for leap years and month lengths</li>
-          <li>Order does not matter — the calculator swaps dates to return a positive result</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Days</strong> = floor((end − start) ÷ 86,400,000 ms)</p>
-        <p><strong>Weeks</strong> = Days ÷ 7</p>
-        <p><strong>Calendar difference</strong> = years, months, and days calculated from calendar
+<div class="field">
+<label for="start">Start date</label>
+<input id="start" type="date"/>
+</div>
+<div class="field">
+<label for="end">End date</label>
+<input id="end" type="date"/>
+</div>
+<button class="btn" data-calc="calcDateDiff">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>January 1, 2026 → December 31, 2026:</strong></p>
+<ul>
+<li>Days: <strong>364</strong></li>
+<li>Weeks: <strong>52.0</strong></li>
+<li>Calendar difference: <strong>0 years, 11 months, 30 days</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Uses the device's local <a href="time-zone-converter.html">time zone</a></li>
+<li>Excludes the end date from the day count (difference between midnight of each date)</li>
+<li>Calendar months and years account for leap years and month lengths</li>
+<li>Order does not matter — the calculator swaps dates to return a positive result</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Days</strong> = floor((end − start) ÷ 86,400,000 ms)</p>
+<p><strong>Weeks</strong> = Days ÷ 7</p>
+<p><strong>Calendar difference</strong> = years, months, and days calculated from calendar
         fields (handles leap years and month lengths)</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Does the calculator include the end date?</h3>
-        <p>No. It returns the difference between the two dates (end minus start), not inclusive day
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Does the calculator include the end date?</h3>
+<p>No. It returns the difference between the two dates (end minus start), not inclusive day
         count. Add 1 if you need the inclusive count.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How does it handle leap years?</h3>
-        <p>Leap years are handled automatically because the calculation uses real calendar dates, not
+</div>
+<div class="faq-item">
+<h3>How does it handle leap years?</h3>
+<p>Leap years are handled automatically because the calculation uses real calendar dates, not
         a fixed 365-day year.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I calculate business days?</h3>
-        <p>Not with this version — it counts calendar days. For <a href="business-days.html">business days</a> excluding weekends and
+</div>
+<div class="faq-item">
+<h3>Can I calculate business days?</h3>
+<p>Not with this version — it counts calendar days. For <a href="business-days.html">business days</a> excluding weekends and
         holidays, use a dedicated working-days calculator.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="age.html">Age Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard Gregorian calendar arithmetic.</p>
-        <p>This calculator is for informational purposes only.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="age.html">Age Calculator</a> — Free age calculator. Calculate exact age in years, months, and days from a date of birth.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="compound-interest.html">Compound Interest Calculator</a> — Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard Gregorian calendar arithmetic.</p>
+<p>This calculator is for informational purposes only.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/date-difference.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/date-difference.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

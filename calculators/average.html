@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Average Calculator — Mean, Median, Mode | CalcHub</title>
-  <meta name="description" content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/average.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Average Calculator — Mean, Median, Mode | CalcHub" />
-  <meta property="og:description" content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/average.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Average Calculator — Mean, Median, Mode | CalcHub" />
-  <meta name="twitter:description" content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Average Calculator — Mean, Median, Mode | CalcHub</title>
+<meta content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." name="description"/>
+<link href="https://hubcalculator.net/calculators/average.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Average Calculator — Mean, Median, Mode | CalcHub" property="og:title"/>
+<meta content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/average.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Average Calculator — Mean, Median, Mode | CalcHub" name="twitter:title"/>
+<meta content="Enter a list of numbers to get the mean, median, and mode instantly. Accepts comma- or space-separated values and reports the count of values." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,140 +96,129 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html" class="active">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../math.html">Math</a> <span>›</span>
-      <span>Average Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Average Calculator</h1>
-      <p class="intro">"Average" usually means the mean, but in statistics the median and mode are also averages. This calculator returns all three from a single list of numbers. Paste or type values separated by commas, spaces, or line breaks — the tool splits on any run of separators. The mean is sensitive to outliers, the median is not, and the mode shows the most frequent value. Comparing all three is the fastest way to spot a skewed data set before you rely on a single summary number.</p>
-
-      <div class="field">
-        <label for="numbers">List of numbers</label>
-        <input type="text" id="numbers" placeholder="e.g. 4, 8, 15, 16, 23, 42" />
-      </div>
-
-      <button class="btn" data-calc="calcAverage">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Data set: 4, 8, 15, 16, 23, 42</strong></p>
-        <ul>
-          <li>Count: <strong>6</strong></li>
-          <li>Mean: <strong>18</strong> (sum 108 ÷ 6)</li>
-          <li>Median: <strong>15.5</strong> (mean of the two middle values, 15 and 16)</li>
-          <li>Mode: <strong>No mode</strong> (every value appears once)</li>
-        </ul>
-        <p>The mean sits well above the median, which signals a right-skewed set driven by 42.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Numbers may be separated by commas, spaces, tabs, or newlines. Mixed separators are fine.</li>
-          <li>Blank entries and trailing separators are ignored. Non-numeric tokens raise an error naming the offending token.</li>
-          <li>If more than one value ties for the highest frequency, all tied values are reported as modes.</li>
-          <li>If every value appears exactly once, the set has no mode — that is a valid result, not an error.</li>
-          <li>For an even count, the median is the arithmetic mean of the two middle values.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Mean = (Σx) ÷ n</strong></p>
-        <p><strong>Median</strong> = the middle value of the sorted list, or the mean of the two middle values when n is even.</p>
-        <p><strong>Mode</strong> = the value (or values) with the highest frequency. n is the count of values, Σx is their sum.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Should I use the mean or the median?</h3>
-        <p>Use the mean for roughly symmetric data. Use the median when the data has outliers or is skewed — incomes, house prices, and wait times are classic examples where the median is more representative.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What if my data set has no mode?</h3>
-        <p>That is normal when every value is unique. The tool reports "No mode (all values appear once)" and the mean and median are still valid.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I enter negative numbers?</h3>
-        <p>Yes. Negative values are parsed normally and included in the mean, median, and mode.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="ratio.html">Ratio Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-          <li><a href="standard-deviation.html">Standard Deviation Calculator</a></li>
-          <li><a href="probability.html">Probability Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> NIST/SEMATECH e-Handbook of Statistical Methods, Section 1.3 (measures of location).</p>
-        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a class="active" href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../math.html">Math</a> <span>›</span>
+<span>Average Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Average Calculator</h1>
+<p class="intro">"Average" usually means the mean, but in statistics the median and mode are also averages. This calculator returns all three from a single list of numbers. Paste or type values separated by commas, spaces, or line breaks — the tool splits on any run of separators. The mean is sensitive to outliers, the median is not, and the mode shows the most frequent value. Comparing all three is the fastest way to spot a skewed data set before you rely on a single summary number.</p>
+<div class="field">
+<label for="numbers">List of numbers</label>
+<input id="numbers" placeholder="e.g. 4, 8, 15, 16, 23, 42" type="text"/>
+</div>
+<button class="btn" data-calc="calcAverage">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Data set: 4, 8, 15, 16, 23, 42</strong></p>
+<ul>
+<li>Count: <strong>6</strong></li>
+<li>Mean: <strong>18</strong> (sum 108 ÷ 6)</li>
+<li>Median: <strong>15.5</strong> (mean of the two middle values, 15 and 16)</li>
+<li>Mode: <strong>No mode</strong> (every value appears once)</li>
+</ul>
+<p>The mean sits well above the median, which signals a right-skewed set driven by 42.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Numbers may be separated by commas, spaces, tabs, or newlines. Mixed separators are fine.</li>
+<li>Blank entries and trailing separators are ignored. Non-numeric tokens raise an error naming the offending token.</li>
+<li>If more than one value ties for the highest frequency, all tied values are reported as modes.</li>
+<li>If every value appears exactly once, the set has no mode — that is a valid result, not an error.</li>
+<li>For an even count, the median is the arithmetic mean of the two middle values.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Mean = (Σx) ÷ n</strong></p>
+<p><strong>Median</strong> = the middle value of the sorted list, or the mean of the two middle values when n is even.</p>
+<p><strong>Mode</strong> = the value (or values) with the highest frequency. n is the count of values, Σx is their sum.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Should I use the mean or the median?</h3>
+<p>Use the mean for roughly symmetric data. Use the median when the data has outliers or is skewed — incomes, house prices, and wait times are classic examples where the median is more representative.</p>
+</div>
+<div class="faq-item">
+<h3>What if my data set has no mode?</h3>
+<p>That is normal when every value is unique. The tool reports "No mode (all values appear once)" and the mean and median are still valid.</p>
+</div>
+<div class="faq-item">
+<h3>Can I enter negative numbers?</h3>
+<p>Yes. Negative values are parsed normally and included in the mean, median, and mode.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="ratio.html">Ratio Calculator</a> — Simplify a ratio to its lowest terms and convert between ratio, decimal, and percentage. Works with whole numbers or decimal ratio terms.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+<li><a href="standard-deviation.html">Standard Deviation Calculator</a> — Calculate population and sample standard deviation, variance, mean, and count from a list of numbers. Shows both sigma and s so you can pick the right one.</li>
+<li><a href="probability.html">Probability Calculator</a> — Find the probability of a single event from favourable and total outcomes, or combine two independent events with the and/or rules.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> NIST/SEMATECH e-Handbook of Statistical Methods, Section 1.3 (measures of location).</p>
+<p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/average.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/average.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

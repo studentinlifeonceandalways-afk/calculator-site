@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bread Hydration Calculator — Baker's Percentage Tool | CalcHub</title>
-  <meta name="description" content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/bread-hydration.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Bread Hydration Calculator — Baker's Percentage Tool | CalcHub" />
-  <meta property="og:description" content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/bread-hydration.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Bread Hydration Calculator — Baker's Percentage Tool | CalcHub" />
-  <meta name="twitter:description" content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bread Hydration Calculator — Baker's Percentage Tool | CalcHub</title>
+<meta content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." name="description"/>
+<link href="https://hubcalculator.net/calculators/bread-hydration.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Bread Hydration Calculator — Baker's Percentage Tool | CalcHub" property="og:title"/>
+<meta content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/bread-hydration.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Bread Hydration Calculator — Baker's Percentage Tool | CalcHub" name="twitter:title"/>
+<meta content="Calculate bread hydration percentage (water ÷ flour × 100) or the water weight needed for a target hydration. Optional starter/levain contribution included." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,177 +104,161 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html" class="active">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../food.html">Food</a> <span>›</span>
-      <span>Bread Hydration Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Bread Hydration Calculator</h1>
-      <p class="intro">Bread hydration is the baker's percentage of water relative to total flour — flour is always 100%, and a 75% hydration dough uses 750 g of water per 1000 g of flour. This calculator computes hydration from flour and water weights, or works the other way to find the water weight needed for a target hydration. An optional starter/levain field accounts for the flour and water already present in a pre-ferment.</p>
-
-      <div class="field">
-        <label for="mode">Mode</label>
-        <select id="mode">
-          <option value="hydration-from-water">Find hydration % (given water weight)</option>
-          <option value="water-from-hydration">Find water weight (given target hydration %)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="flourWeight">Flour weight (g)</label>
-        <input type="number" id="flourWeight" placeholder="500" min="0" step="1" />
-      </div>
-
-      <div class="field">
-        <label for="waterWeight">Water weight (g) — used in hydration mode</label>
-        <input type="number" id="waterWeight" placeholder="375" min="0" step="1" />
-      </div>
-
-      <div class="field">
-        <label for="targetHydration">Target hydration (%) — used in water mode</label>
-        <input type="number" id="targetHydration" placeholder="75" min="0" step="0.1" />
-      </div>
-
-      <div class="field">
-        <label for="starterWeight">Starter / levain weight (g) — optional</label>
-        <input type="number" id="starterWeight" placeholder="100" min="0" step="1" />
-      </div>
-
-      <div class="field">
-        <label for="starterHydration">Starter hydration (%) — optional, default 100</label>
-        <input type="number" id="starterHydration" placeholder="100" min="0" step="0.1" />
-      </div>
-
-      <button class="btn" data-calc="calcBreadHydration">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario A — straight hydration:</strong> 500 g flour + 375 g water, no starter.</p>
-        <ul>
-          <li>Hydration: <strong>75.0%</strong></li>
-        </ul>
-        <p><strong>Scenario B — with starter:</strong> 500 g flour + 300 g water + 100 g starter at 100% hydration.</p>
-        <ul>
-          <li>Starter flour / water: <strong>50 g / 50 g</strong></li>
-          <li>Total flour: <strong>550 g</strong>, total water: <strong>350 g</strong></li>
-          <li>Effective hydration: <strong>63.6%</strong> (vs 60.0% straight)</li>
-        </ul>
-        <p>The starter's water counts toward total hydration even though it is not added as tap water.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Hydration is expressed relative to total flour weight (flour = 100% in baker's percentage).</li>
-          <li>Different flours absorb water differently; whole wheat, rye, and high-protein bread flours typically need more water for the same feel.</li>
-          <li>When starter/levain is entered, its flour and water are split using the starter hydration you provide (default 100%).</li>
-          <li>This calculator does not model salt, fat, sugar, or other enrichment — hydration here is water ÷ flour only.</li>
-          <li>Placeholder values shown above are for illustration only.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Straight hydration (%) = water ÷ flour × 100</strong></p>
-        <p><strong>Water needed (g) = flour × target hydration ÷ 100</strong></p>
-        <p>With starter at <em>S</em>% hydration and weight <em>W</em>:</p>
-        <p><strong>Starter flour = W ÷ (1 + S ÷ 100)</strong> &nbsp;·&nbsp; <strong>Starter water = W − starter flour</strong></p>
-        <p>Effective hydration = (added water + starter water) ÷ (flour + starter flour) × 100.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Is a 75% hydration dough wetter than an 80% one?</h3>
-        <p>Yes — higher hydration means more water per unit of flour, which gives a looser, more open crumb but a harder dough to handle. 65–75% is typical for sandwich loaves; 75–85%+ is common for sourdough and ciabatta.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why does my 80% hydration dough feel like 70%?</h3>
-        <p>Flour absorption varies. Whole-grain and high-protein flours absorb more water, so the same percentage feels stiffer. Adjust by feel and by the flour you are using.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I count starter water?</h3>
-        <p>A 100%-hydration starter is half flour and half water by weight. A 100 g starter therefore contributes 50 g flour and 50 g water to the dough. Enter the starter weight and its hydration above.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this replace a recipe formula?</h3>
-        <p>No — it is a percentage helper. You still need to decide the salt percentage, yeast, bulk fermentation time, and shaping method.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="pizza-dough.html">Pizza Dough Calculator</a></li>
-          <li><a href="coffee-ratio.html">Coffee Ratio Calculator</a></li>
-          <li><a href="serving-size.html">Serving Size Calculator</a></li>
-          <li><a href="macros-for-recipes.html">Macros for Recipes</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Baker's percentage convention (flour = 100%); American Institute of Baking / Bread Bakers Guild references.</p>
-        <p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a class="active" href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../food.html">Food</a> <span>›</span>
+<span>Bread Hydration Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Bread Hydration Calculator</h1>
+<p class="intro">Bread hydration is the baker's percentage of water relative to total flour — flour is always 100%, and a 75% hydration dough uses 750 g of water per 1000 g of flour. This calculator computes hydration from flour and water weights, or works the other way to find the water weight needed for a target hydration. An optional starter/levain field accounts for the flour and water already present in a pre-ferment.</p>
+<div class="field">
+<label for="mode">Mode</label>
+<select id="mode">
+<option value="hydration-from-water">Find hydration % (given water weight)</option>
+<option value="water-from-hydration">Find water weight (given target hydration %)</option>
+</select>
+</div>
+<div class="field">
+<label for="flourWeight">Flour weight (g)</label>
+<input id="flourWeight" min="0" placeholder="500" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="waterWeight">Water weight (g) — used in hydration mode</label>
+<input id="waterWeight" min="0" placeholder="375" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="targetHydration">Target hydration (%) — used in water mode</label>
+<input id="targetHydration" min="0" placeholder="75" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="starterWeight">Starter / levain weight (g) — optional</label>
+<input id="starterWeight" min="0" placeholder="100" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="starterHydration">Starter hydration (%) — optional, default 100</label>
+<input id="starterHydration" min="0" placeholder="100" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcBreadHydration">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario A — straight hydration:</strong> 500 g flour + 375 g water, no starter.</p>
+<ul>
+<li>Hydration: <strong>75.0%</strong></li>
+</ul>
+<p><strong>Scenario B — with starter:</strong> 500 g flour + 300 g water + 100 g starter at 100% hydration.</p>
+<ul>
+<li>Starter flour / water: <strong>50 g / 50 g</strong></li>
+<li>Total flour: <strong>550 g</strong>, total water: <strong>350 g</strong></li>
+<li>Effective hydration: <strong>63.6%</strong> (vs 60.0% straight)</li>
+</ul>
+<p>The starter's water counts toward total hydration even though it is not added as tap water.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Hydration is expressed relative to total flour weight (flour = 100% in baker's percentage).</li>
+<li>Different flours absorb water differently; whole wheat, rye, and high-protein bread flours typically need more water for the same feel.</li>
+<li>When starter/levain is entered, its flour and water are split using the starter hydration you provide (default 100%).</li>
+<li>This calculator does not model salt, fat, sugar, or other enrichment — hydration here is water ÷ flour only.</li>
+<li>Placeholder values shown above are for illustration only.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Straight hydration (%) = water ÷ flour × 100</strong></p>
+<p><strong>Water needed (g) = flour × target hydration ÷ 100</strong></p>
+<p>With starter at <em>S</em>% hydration and weight <em>W</em>:</p>
+<p><strong>Starter flour = W ÷ (1 + S ÷ 100)</strong>  ·  <strong>Starter water = W − starter flour</strong></p>
+<p>Effective hydration = (added water + starter water) ÷ (flour + starter flour) × 100.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Is a 75% hydration dough wetter than an 80% one?</h3>
+<p>Yes — higher hydration means more water per unit of flour, which gives a looser, more open crumb but a harder dough to handle. 65–75% is typical for sandwich loaves; 75–85%+ is common for sourdough and ciabatta.</p>
+</div>
+<div class="faq-item">
+<h3>Why does my 80% hydration dough feel like 70%?</h3>
+<p>Flour absorption varies. Whole-grain and high-protein flours absorb more water, so the same percentage feels stiffer. Adjust by feel and by the flour you are using.</p>
+</div>
+<div class="faq-item">
+<h3>How do I count starter water?</h3>
+<p>A 100%-hydration starter is half flour and half water by weight. A 100 g starter therefore contributes 50 g flour and 50 g water to the dough. Enter the starter weight and its hydration above.</p>
+</div>
+<div class="faq-item">
+<h3>Does this replace a recipe formula?</h3>
+<p>No — it is a percentage helper. You still need to decide the salt percentage, yeast, bulk fermentation time, and shaping method.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="pizza-dough.html">Pizza Dough Calculator</a> — Free pizza dough calculator. Baker's percentage recipe: enter number of pizzas and dough ball weight, get flour, water, yeast, and salt amounts.</li>
+<li><a href="coffee-ratio.html">Coffee Ratio Calculator</a> — Enter coffee dose and water to get the brew ratio (1:N), or enter one plus a target ratio to solve for the other. Accepts '1:16' or decimal entry.</li>
+<li><a href="serving-size.html">Serving Size Calculator</a> — Calculate calories, protein, carbs, and fat you actually consume from a package. Enter servings per container, serving size, and how much you ate.</li>
+<li><a href="macros-for-recipes.html">Macros for Recipes</a> — Enter ingredient quantities and per-100g macros to get total and per-serving calories, protein, carbs, and fat for any recipe. Up to 15 ingredients.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Baker's percentage convention (flour = 100%); American Institute of Baking / Bread Bakers Guild references.</p>
+<p>This calculator is for informational and educational purposes only. It is not dietary, nutritional, or medical advice. Verify ingredient data and nutritional information with authoritative sources and consult a qualified professional for dietary decisions.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/bread-hydration.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/bread-hydration.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing Calculator — Price from Cost &amp; Margin | CalcHub</title>
-  <meta name="description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/pricing.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" />
-  <meta property="og:description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/pricing.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" />
-  <meta name="twitter:description" content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing Calculator — Price from Cost &amp; Margin | CalcHub</title>
+<meta content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." name="description"/>
+<link href="https://hubcalculator.net/calculators/pricing.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" property="og:title"/>
+<meta content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/pricing.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Pricing Calculator — Price from Cost &amp; Margin | CalcHub" name="twitter:title"/>
+<meta content="Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,152 +96,141 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html" class="active">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../business.html">Business</a> <span>›</span>
-      <span>Pricing Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Pricing Calculator</h1>
-      <p class="intro">This calculator recommends a selling price based on unit cost, target profit margin, and expected sales volume, then shows profit per unit, break-even units, and total profit at your volume. Unlike a markup calculator, it works from margin (profit as a percentage of price) rather than markup on cost. It also incorporates fixed costs so you can see how many units are needed to break even. It does not model demand elasticity or competitive pricing.</p>
-
-      <div class="field">
-        <label for="unitCost">Unit cost ($)</label>
-        <input type="number" id="unitCost" placeholder="20" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="targetMargin">Target profit margin (%)</label>
-        <input type="number" id="targetMargin" placeholder="40" min="0" max="99.99" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="volume">Expected volume (units)</label>
-        <input type="number" id="volume" placeholder="1000" min="1" step="1" />
-      </div>
-      <div class="field">
-        <label for="fixedCosts">Fixed costs for period ($, optional)</label>
-        <input type="number" id="fixedCosts" placeholder="0" min="0" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcPricing">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>$20 unit cost, 40% target margin, 1,000 units, $5,000 fixed costs:</strong></p>
-        <ul>
-          <li>Recommended price: <strong>$33.33</strong></li>
-          <li>Profit per unit: <strong>$13.33</strong></li>
-          <li>Break-even units: <strong>376</strong></li>
-          <li>Profit at 1,000 units: <strong>$8,333.33</strong></li>
-        </ul>
-        <p>Break-even units = $5,000 ÷ $13.33 = 376 units. Every unit beyond that is pure contribution.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Break-even context is unit-cost based, not full-cost allocation. Fixed costs are treated as period costs.</li>
-          <li>Target margin must be between 0% and 100%; 100% would imply zero cost.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Volume and fixed costs are optional; leave at 0 if you only want the price recommendation.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Price = Unit cost ÷ (1 − Target margin ÷ 100)</strong></p>
-        <p><strong>Profit per unit = Price − Unit cost</strong></p>
-        <p><strong>Break-even units = Fixed costs ÷ Profit per unit</strong></p>
-        <p>Profit at volume = (Profit per unit × Volume) − Fixed costs.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why is the price higher than cost × (1 + margin)?</h3>
-        <p>Because margin is a percentage of price, not of cost. To achieve a 40% margin you must divide by (1 − 0.40), not multiply by 1.40.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What if I don't know my fixed costs?</h3>
-        <p>Enter 0. You'll still get the recommended price and profit per unit; only break-even units and total profit will be omitted from a meaningful sense.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I use this for services?</h3>
-        <p>Yes — set "unit cost" to your delivery cost per engagement and "volume" to expected engagements. The same logic applies.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="markup.html">Markup Calculator</a></li>
-          <li><a href="profit-margin.html">Profit Margin Calculator</a></li>
-          <li><a href="discount.html">Discount Calculator</a></li>
-          <li><a href="breakeven.html">Break-Even Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard cost-plus pricing conventions.</p>
-        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a class="active" href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../business.html">Business</a> <span>›</span>
+<span>Pricing Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Pricing Calculator</h1>
+<p class="intro">This calculator recommends a selling price based on unit cost, target profit margin, and expected sales volume, then shows profit per unit, break-even units, and total profit at your volume. Unlike a markup calculator, it works from margin (profit as a percentage of price) rather than markup on cost. It also incorporates fixed costs so you can see how many units are needed to break even. It does not model demand elasticity or competitive pricing.</p>
+<div class="field">
+<label for="unitCost">Unit cost ($)</label>
+<input id="unitCost" min="0" placeholder="20" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="targetMargin">Target profit margin (%)</label>
+<input id="targetMargin" max="99.99" min="0" placeholder="40" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="volume">Expected volume (units)</label>
+<input id="volume" min="1" placeholder="1000" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="fixedCosts">Fixed costs for period ($, optional)</label>
+<input id="fixedCosts" min="0" placeholder="0" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcPricing">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>$20 unit cost, 40% target margin, 1,000 units, $5,000 fixed costs:</strong></p>
+<ul>
+<li>Recommended price: <strong>$33.33</strong></li>
+<li>Profit per unit: <strong>$13.33</strong></li>
+<li>Break-even units: <strong>376</strong></li>
+<li>Profit at 1,000 units: <strong>$8,333.33</strong></li>
+</ul>
+<p>Break-even units = $5,000 ÷ $13.33 = 376 units. Every unit beyond that is pure contribution.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Break-even context is unit-cost based, not full-cost allocation. Fixed costs are treated as period costs.</li>
+<li>Target margin must be between 0% and 100%; 100% would imply zero cost.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Volume and fixed costs are optional; leave at 0 if you only want the price recommendation.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Price = Unit cost ÷ (1 − Target margin ÷ 100)</strong></p>
+<p><strong>Profit per unit = Price − Unit cost</strong></p>
+<p><strong>Break-even units = Fixed costs ÷ Profit per unit</strong></p>
+<p>Profit at volume = (Profit per unit × Volume) − Fixed costs.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why is the price higher than cost × (1 + margin)?</h3>
+<p>Because margin is a percentage of price, not of cost. To achieve a 40% margin you must divide by (1 − 0.40), not multiply by 1.40.</p>
+</div>
+<div class="faq-item">
+<h3>What if I don't know my fixed costs?</h3>
+<p>Enter 0. You'll still get the recommended price and profit per unit; only break-even units and total profit will be omitted from a meaningful sense.</p>
+</div>
+<div class="faq-item">
+<h3>Can I use this for services?</h3>
+<p>Yes — set "unit cost" to your delivery cost per engagement and "volume" to expected engagements. The same logic applies.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="markup.html">Markup Calculator</a> — Calculate selling price from unit cost and desired markup percentage, plus the equivalent profit margin. Free cost-plus markup calculator for product pricing.</li>
+<li><a href="profit-margin.html">Profit Margin Calculator</a> — Free profit margin calculator. Find profit, profit margin, and markup from cost and selling price.</li>
+<li><a href="discount.html">Discount Calculator</a> — Calculate final price, amount saved, and gross margin impact from an original price, discount percentage, and unit cost. Business discount and margin calculator.</li>
+<li><a href="breakeven.html">Break-Even Calculator</a> — Free break-even calculator. Find units and revenue needed to cover fixed costs.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard cost-plus pricing conventions.</p>
+<p>This calculator is for informational purposes only and is not financial or business advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/pricing.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/pricing.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

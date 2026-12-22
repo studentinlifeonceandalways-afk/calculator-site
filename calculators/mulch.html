@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mulch Calculator — Bags and Cost | CalcHub</title>
-  <meta name="description" content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/mulch.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Mulch Calculator — Bags and Cost | CalcHub" />
-  <meta property="og:description" content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/mulch.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Mulch Calculator — Bags and Cost | CalcHub" />
-  <meta name="twitter:description" content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mulch Calculator — Bags and Cost | CalcHub</title>
+<meta content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." name="description"/>
+<link href="https://hubcalculator.net/calculators/mulch.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Mulch Calculator — Bags and Cost | CalcHub" property="og:title"/>
+<meta content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/mulch.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Mulch Calculator — Bags and Cost | CalcHub" name="twitter:title"/>
+<meta content="Estimate mulch volume in cubic yards and cubic feet, bags needed, and total cost from bed size and depth. Free mulch calculator." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,159 +96,148 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html" class="active">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../construction.html">Construction</a> <span>›</span>
-      <span>Mulch Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Mulch Calculator</h1>
-      <p class="intro">This mulch calculator estimates how many cubic yards or cubic feet of mulch you need for a garden bed and how many bags to buy. Enter the bed's length and width, the desired depth, and the bag size (usually 2 or 3 cubic feet). A waste factor covers uneven spreading and settling. Bagged mulch is convenient for small beds; bulk mulch is cheaper for large areas, so the cubic-yard output is useful either way.</p>
-
-      <div class="field">
-        <label for="length">Bed length (ft)</label>
-        <input type="number" id="length" placeholder="10" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="width">Bed width (ft)</label>
-        <input type="number" id="width" placeholder="20" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="depth">Depth (in)</label>
-        <input type="number" id="depth" placeholder="3" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="bagSize">Bag size (cu ft)</label>
-        <input type="number" id="bagSize" placeholder="2" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="waste">Waste factor (%)</label>
-        <input type="number" id="waste" placeholder="10" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="costPerBag">Cost per bag</label>
-        <input type="number" id="costPerBag" placeholder="4" min="0" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcMulch">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>10 ft × 20 ft bed, 3 in deep, 2 cu ft bags, 10% waste, $4 per bag:</strong></p>
-        <ul>
-          <li>Volume: <strong>50 cubic feet</strong></li>
-          <li>Volume: <strong>1.85 cubic yards</strong></li>
-          <li>Bags needed: <strong>28</strong></li>
-          <li>Estimated cost: <strong>$112.00</strong></li>
-        </ul>
-        <p>Bags are rounded up; buy one extra bag for touch-ups if your bed edges are uneven.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Settling and compaction reduce delivered volume; order 5–10% over the calculated amount.</li>
-          <li>Assumes a rectangular bed; irregular or curved beds should be broken into rectangles.</li>
-          <li>This calculator does not collect, store, or transmit any data you enter.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>CuFt = Length × Width × (Depth ÷ 12); CuFtWithWaste = CuFt × (1 + Waste ÷ 100); CuYd = CuFtWithWaste ÷ 27; Bags = ⌈CuFtWithWaste ÷ BagSize⌉; Cost = Bags × CostPerBag</strong></p>
-        <p>Length and width in feet, depth in inches, bag size in cubic feet. Bags are rounded up to whole bags.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How deep should mulch be?</h3>
-        <p>Two to three inches is typical for weed suppression and moisture retention. More than four inches can suffocate roots and encourage fungus. Keep mulch a few inches away from tree trunks and building siding.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How many 2 cu ft bags are in a cubic yard?</h3>
-        <p>There are 27 cubic feet in a cubic yard, so 13.5 bags of 2 cu ft or 9 bags of 3 cu ft make a cubic yard. Bulk mulch is typically sold by the cubic yard.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does mulch type change the calculation?</h3>
-        <p>No. The volume math is the same for bark, wood chips, straw, and compost. Only the price per bag or yard changes.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="gravel.html">Gravel Calculator</a></li>
-          <li><a href="topsoil.html">Topsoil Calculator</a></li>
-          <li><a href="asphalt.html">Asphalt Calculator</a></li>
-          <li><a href="concrete.html">Concrete Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Supplier bag-size and coverage schedules; standard cubic-yard convention.</p>
-        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a class="active" href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../construction.html">Construction</a> <span>›</span>
+<span>Mulch Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Mulch Calculator</h1>
+<p class="intro">This mulch calculator estimates how many cubic yards or cubic feet of mulch you need for a garden bed and how many bags to buy. Enter the bed's length and width, the desired depth, and the bag size (usually 2 or 3 cubic feet). A waste factor covers uneven spreading and settling. Bagged mulch is convenient for small beds; bulk mulch is cheaper for large areas, so the cubic-yard output is useful either way.</p>
+<div class="field">
+<label for="length">Bed length (ft)</label>
+<input id="length" min="0" placeholder="10" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="width">Bed width (ft)</label>
+<input id="width" min="0" placeholder="20" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="depth">Depth (in)</label>
+<input id="depth" min="0" placeholder="3" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="bagSize">Bag size (cu ft)</label>
+<input id="bagSize" min="0" placeholder="2" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="waste">Waste factor (%)</label>
+<input id="waste" min="0" placeholder="10" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="costPerBag">Cost per bag</label>
+<input id="costPerBag" min="0" placeholder="4" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcMulch">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>10 ft × 20 ft bed, 3 in deep, 2 cu ft bags, 10% waste, $4 per bag:</strong></p>
+<ul>
+<li>Volume: <strong>50 cubic feet</strong></li>
+<li>Volume: <strong>1.85 cubic yards</strong></li>
+<li>Bags needed: <strong>28</strong></li>
+<li>Estimated cost: <strong>$112.00</strong></li>
+</ul>
+<p>Bags are rounded up; buy one extra bag for touch-ups if your bed edges are uneven.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Settling and compaction reduce delivered volume; order 5–10% over the calculated amount.</li>
+<li>Assumes a rectangular bed; irregular or curved beds should be broken into rectangles.</li>
+<li>This calculator does not collect, store, or transmit any data you enter.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>CuFt = Length × Width × (Depth ÷ 12); CuFtWithWaste = CuFt × (1 + Waste ÷ 100); CuYd = CuFtWithWaste ÷ 27; Bags = ⌈CuFtWithWaste ÷ BagSize⌉; Cost = Bags × CostPerBag</strong></p>
+<p>Length and width in feet, depth in inches, bag size in cubic feet. Bags are rounded up to whole bags.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How deep should mulch be?</h3>
+<p>Two to three inches is typical for weed suppression and moisture retention. More than four inches can suffocate roots and encourage fungus. Keep mulch a few inches away from tree trunks and building siding.</p>
+</div>
+<div class="faq-item">
+<h3>How many 2 cu ft bags are in a cubic yard?</h3>
+<p>There are 27 cubic feet in a cubic yard, so 13.5 bags of 2 cu ft or 9 bags of 3 cu ft make a cubic yard. Bulk mulch is typically sold by the cubic yard.</p>
+</div>
+<div class="faq-item">
+<h3>Does mulch type change the calculation?</h3>
+<p>No. The volume math is the same for bark, wood chips, straw, and compost. Only the price per bag or yard changes.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="gravel.html">Gravel Calculator</a> — Estimate gravel volume in cubic yards, weight in tons, and total cost from length, width, depth, and density. Free and no sign-up.</li>
+<li><a href="topsoil.html">Topsoil Calculator</a> — Estimate topsoil volume in cubic yards, weight in tons, and cost from area, depth, density, and waste. Free topsoil calculator.</li>
+<li><a href="asphalt.html">Asphalt Calculator</a> — Estimate asphalt volume in cubic yards, weight in tons, and cost from driveway dimensions, thickness, and density. Free tool.</li>
+<li><a href="concrete.html">Concrete Calculator</a> — Free concrete volume calculator. Estimate cubic feet, cubic yards, and 60/80 lb bags for a rectangular slab.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Supplier bag-size and coverage schedules; standard cubic-yard convention.</p>
+<p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/mulch.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/mulch.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

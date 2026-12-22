@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sales Tax Calculator | CalcHub</title>
-  <meta name="description" content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/sales-tax.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Sales Tax Calculator | CalcHub" />
-  <meta property="og:description" content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/sales-tax.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Sales Tax Calculator | CalcHub" />
-  <meta name="twitter:description" content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Tax Calculator | CalcHub</title>
+<meta content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." name="description"/>
+<link href="https://hubcalculator.net/calculators/sales-tax.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Sales Tax Calculator | CalcHub" property="og:title"/>
+<meta content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/sales-tax.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Sales Tax Calculator | CalcHub" name="twitter:title"/>
+<meta content="Add sales tax to a price or extract tax from a total. Enter amount and tax rate to see the tax amount and pre-tax or post-tax price instantly." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,126 +96,116 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="container">
-    <a href="../index.html" class="logo">CalcHub</a>
-    <nav>
-      <a href="../finance.html" class="active">Finance</a>
-      <a href="../health.html">Health</a>
-      <a href="../business.html">Business</a>
-      <a href="../realestate.html">Real Estate</a>
-      <a href="../construction.html">Construction</a>
-      <a href="../math.html">Math</a>
-      <a href="../date.html">Date</a>
-      <a href="../converter.html">Converter</a>
-      <a href="../food.html">Food</a>
-    </nav>
-  </div></header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Sales Tax</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Sales Tax Calculator</h1>
-      <p class="intro">Add sales tax to a pre-tax price or extract the tax from a total that already includes it. Choose "add tax" to see the final price after tax, or "extract tax" to find the original pre-tax price and the tax embedded in a total. Enter your combined state and local rate — sales tax varies by state, county, and city, sometimes adding up to 10%+ in high-tax areas. The calculator uses the rate you supply and does not include excise taxes or VAT.</p>
-
-      <div class="field"><label for="amount">Amount ($)</label>
-        <input type="number" id="amount" placeholder="100" min="0" step="0.01" /></div>
-      <div class="field"><label for="rate">Sales tax rate (%)</label>
-        <input type="number" id="rate" placeholder="8.25" min="0" step="0.01" /></div>
-      <div class="field"><label for="mode">Mode</label>
-        <select id="mode" style="padding:8px; width:100%;">
-          <option value="add">Add tax to a pre-tax price</option>
-          <option value="extract">Extract tax from a total</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcSalesTax">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: $100 pre-tax, 8.25% sales tax (add mode).</strong></p>
-        <ul>
-          <li>Tax: <strong>$8.25</strong></li>
-          <li>Final price: <strong>$108.25</strong></li>
-        </ul>
-        <p>In extract mode, a $108.25 total decomposes to $100 pre-tax + $8.25 tax.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box"><ul>
-        <li>Uses a single combined rate — some states have separate state, county, city, and special district taxes.</li>
-        <li>Doesn't handle exempt items (groceries, prescriptions) or reduced rates (e.g., restaurant vs. retail).</li>
-        <li>Does not model VAT or GST (non-US systems with different mechanics).</li>
-        <li>Currency formatting is $ by default — the math works for any currency.</li>
-      </ul></div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Add tax: tax = amount × rate/100; total = amount + tax</strong></p>
-        <p><strong>Extract tax: pre-tax = amount ÷ (1 + rate/100); tax = amount − pre-tax</strong></p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item"><h3>Which states have no sales tax?</h3>
-        <p>Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon. Alaska allows local taxes, so some cities still charge.</p></div>
-      <div class="faq-item"><h3>How do I find my combined rate?</h3>
-        <p>Check your state revenue department's website or a recent receipt. In many states, county and city add to the state rate — for example, 6% state + 2.25% county = 8.25% combined.</p></div>
-      <div class="faq-item"><h3>Is sales tax deductible?</h3>
-        <p>Sometimes. US taxpayers can elect to deduct state and local sales tax instead of state income tax on Schedule A, subject to SALT caps. Consult a tax advisor.</p></div>
-
-      <div class="related"><h2>Related calculators</h2><ul>
-        <li><a href="income-tax.html">Income Tax Estimator</a></li>
-        <li><a href="tip.html">Tip Calculator</a></li>
-        <li><a href="bill-split.html">Bill Split Calculator</a></li>
-        <li><a href="paycheck.html">Paycheck Calculator</a></li>
-      </ul></div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Sales Tax Institute; state revenue departments; IRS Publication 600.</p>
-        <p>This calculator is for informational purposes only and is not tax advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header"><div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Sales Tax</span>
+</div>
+<section class="calc-page">
+<h1>Sales Tax Calculator</h1>
+<p class="intro">Add sales tax to a pre-tax price or extract the tax from a total that already includes it. Choose "add tax" to see the final price after tax, or "extract tax" to find the original pre-tax price and the tax embedded in a total. Enter your combined state and local rate — sales tax varies by state, county, and city, sometimes adding up to 10%+ in high-tax areas. The calculator uses the rate you supply and does not include excise taxes or VAT.</p>
+<div class="field"><label for="amount">Amount ($)</label>
+<input id="amount" min="0" placeholder="100" step="0.01" type="number"/></div>
+<div class="field"><label for="rate">Sales tax rate (%)</label>
+<input id="rate" min="0" placeholder="8.25" step="0.01" type="number"/></div>
+<div class="field"><label for="mode">Mode</label>
+<select id="mode" style="padding:8px; width:100%;">
+<option value="add">Add tax to a pre-tax price</option>
+<option value="extract">Extract tax from a total</option>
+</select>
+</div>
+<button class="btn" data-calc="calcSalesTax">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: $100 pre-tax, 8.25% sales tax (add mode).</strong></p>
+<ul>
+<li>Tax: <strong>$8.25</strong></li>
+<li>Final price: <strong>$108.25</strong></li>
+</ul>
+<p>In extract mode, a $108.25 total decomposes to $100 pre-tax + $8.25 tax.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box"><ul>
+<li>Uses a single combined rate — some states have separate state, county, city, and special district taxes.</li>
+<li>Doesn't handle exempt items (groceries, prescriptions) or reduced rates (e.g., restaurant vs. retail).</li>
+<li>Does not model VAT or GST (non-US systems with different mechanics).</li>
+<li>Currency formatting is $ by default — the math works for any currency.</li>
+</ul></div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Add tax: tax = amount × rate/100; total = amount + tax</strong></p>
+<p><strong>Extract tax: pre-tax = amount ÷ (1 + rate/100); tax = amount − pre-tax</strong></p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Which states have no sales tax?</h3>
+<p>Five states have no statewide sales tax: Alaska, Delaware, Montana, New Hampshire, and Oregon. Alaska allows local taxes, so some cities still charge.</p></div>
+<div class="faq-item"><h3>How do I find my combined rate?</h3>
+<p>Check your state revenue department's website or a recent receipt. In many states, county and city add to the state rate — for example, 6% state + 2.25% county = 8.25% combined.</p></div>
+<div class="faq-item"><h3>Is sales tax deductible?</h3>
+<p>Sometimes. US taxpayers can elect to deduct state and local sales tax instead of state income tax on Schedule A, subject to SALT caps. Consult a tax advisor.</p></div>
+<div class="related"><h2>Related calculators</h2><ul>
+<li><a href="income-tax.html">Income Tax Estimator</a> — Estimate 2024 US federal income tax and effective rate using standard deduction and current brackets. Enter gross income and filing status.</li>
+<li><a href="tip.html">Tip Calculator</a> — Calculate the tip amount, total bill, and per-person cost when splitting. Enter bill amount, tip percentage, and party size for instant results.</li>
+<li><a href="bill-split.html">Bill Split Calculator</a> — Split a total bill evenly among any number of people. Enter amount, party size, and optional tip or service charge to see per-person cost exactly.</li>
+<li><a href="paycheck.html">Paycheck Calculator</a> — Estimate take-home pay from gross salary after federal, state, and FICA taxes plus pre-tax deductions. See net pay per paycheck, monthly, and annually.</li>
+</ul></div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Sales Tax Institute; state revenue departments; IRS Publication 600.</p>
+<p>This calculator is for informational purposes only and is not tax advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div></footer>
-  <script src="../js/common.js"></script>
-  <script src="../js/sales-tax.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div></footer>
+<script src="../js/common.js"></script>
+<script src="../js/sales-tax.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

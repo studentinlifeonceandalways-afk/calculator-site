@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Paint Calculator — Gallons for a Room | CalcHub</title>
-  <meta name="description" content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/paint.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Paint Calculator — Gallons for a Room | CalcHub" />
-  <meta property="og:description" content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/paint.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Paint Calculator — Gallons for a Room | CalcHub" />
-  <meta name="twitter:description" content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Paint Calculator — Gallons for a Room | CalcHub</title>
+<meta content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." name="description"/>
+<link href="https://hubcalculator.net/calculators/paint.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Paint Calculator — Gallons for a Room | CalcHub" property="og:title"/>
+<meta content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/paint.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Paint Calculator — Gallons for a Room | CalcHub" name="twitter:title"/>
+<meta content="Free paint calculator. Estimate wall area, subtract openings, and find gallons of paint for 1 or 2 coats." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,167 +96,156 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html" class="active">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../construction.html">Construction</a> <span>›</span>
-      <span>Paint Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Paint Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a class="active" href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../construction.html">Construction</a> <span>›</span>
+<span>Paint Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Paint Calculator</h1>
+<p class="intro">
         Use this paint calculator to estimate how many gallons of paint you need for a room. Enter
         length, width, wall height, number of doors and windows, and number of coats. It assumes
         standard coverage of 350 square feet per gallon, typical for interior latex paint on a
         primed surface.
       </p>
-
-      <div class="field">
-        <label for="length">Room length (ft)</label>
-        <input type="number" id="length" placeholder="12" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="width">Room width (ft)</label>
-        <input type="number" id="width" placeholder="10" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="height">Wall height (ft)</label>
-        <input type="number" id="height" placeholder="8" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="doors">Number of doors (21 sq ft each)</label>
-        <input type="number" id="doors" placeholder="1" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="windows">Number of windows (15 sq ft each)</label>
-        <input type="number" id="windows" placeholder="2" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="coats">Number of coats</label>
-        <select id="coats">
-          <option value="1">1 coat</option>
-          <option value="2" selected>2 coats</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcPaint">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>12×10 room, 8 ft walls, 1 door, 2 windows, 2 coats:</strong></p>
-        <ul>
-          <li>Gross wall area: <strong>352 sq ft</strong></li>
-          <li>Paintable area: <strong>301 sq ft</strong></li>
-          <li>Total for 2 coats: <strong>602 sq ft</strong></li>
-          <li>Gallons: <strong>2</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Standard coverage: 350 sq ft per gallon</li>
-          <li>Door ≈ 21 sq ft; window ≈ 15 sq ft</li>
-          <li>Does not include ceiling or trim</li>
-          <li>Round up to whole gallons</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Wall area</strong> = 2 × (L + W) × H</p>
-        <p><strong>Paintable</strong> = Wall area − (Doors × 21) − (Windows × 15)</p>
-        <p><strong>Gallons</strong> = (Paintable × Coats) ÷ 350</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How much area does a gallon of paint cover?</h3>
-        <p>Most interior latex paints cover 350–400 sq ft per gallon per coat on smooth, primed
+<div class="field">
+<label for="length">Room length (ft)</label>
+<input id="length" min="0" placeholder="12" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="width">Room width (ft)</label>
+<input id="width" min="0" placeholder="10" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="height">Wall height (ft)</label>
+<input id="height" min="0" placeholder="8" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="doors">Number of doors (21 sq ft each)</label>
+<input id="doors" min="0" placeholder="1" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="windows">Number of windows (15 sq ft each)</label>
+<input id="windows" min="0" placeholder="2" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="coats">Number of coats</label>
+<select id="coats">
+<option value="1">1 coat</option>
+<option selected="" value="2">2 coats</option>
+</select>
+</div>
+<button class="btn" data-calc="calcPaint">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>12×10 room, 8 ft walls, 1 door, 2 windows, 2 coats:</strong></p>
+<ul>
+<li>Gross wall area: <strong>352 sq ft</strong></li>
+<li>Paintable area: <strong>301 sq ft</strong></li>
+<li>Total for 2 coats: <strong>602 sq ft</strong></li>
+<li>Gallons: <strong>2</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Standard coverage: 350 sq ft per gallon</li>
+<li>Door ≈ 21 sq ft; window ≈ 15 sq ft</li>
+<li>Does not include ceiling or trim</li>
+<li>Round up to whole gallons</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Wall area</strong> = 2 × (L + W) × H</p>
+<p><strong>Paintable</strong> = Wall area − (Doors × 21) − (Windows × 15)</p>
+<p><strong>Gallons</strong> = (Paintable × Coats) ÷ 350</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How much area does a gallon of paint cover?</h3>
+<p>Most interior latex paints cover 350–400 sq ft per gallon per coat on smooth, primed
         surfaces.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should I include the ceiling?</h3>
-        <p>This calculator covers walls only. Add Length × Width for ceilings separately.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why buy extra paint?</h3>
-        <p>Buying 10% extra is common to allow for touch-ups and avoid running out mid-job.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="concrete.html">Concrete Volume Calculator</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="rental-yield.html">Rental Yield Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard interior paint coverage of 350 sq ft/gallon.</p>
-        <p>This calculator is for informational purposes only.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<div class="faq-item">
+<h3>Should I include the ceiling?</h3>
+<p>This calculator covers walls only. Add Length × Width for ceilings separately.</p>
+</div>
+<div class="faq-item">
+<h3>Why buy extra paint?</h3>
+<p>Buying 10% extra is common to allow for touch-ups and avoid running out mid-job.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="concrete.html">Concrete Volume Calculator</a> — Free concrete volume calculator. Estimate cubic feet, cubic yards, and 60/80 lb bags for a rectangular slab.</li>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="rental-yield.html">Rental Yield Calculator</a> — Free rental yield calculator. Calculate gross and net rental yield from property value, rent, and expenses.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard interior paint coverage of 350 sq ft/gallon.</p>
+<p>This calculator is for informational purposes only.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/paint.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/paint.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

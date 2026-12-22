@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Triangle Calculator — Sides, Area, Angles | CalcHub</title>
-  <meta name="description" content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/triangle.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Triangle Calculator — Sides, Area, Angles | CalcHub" />
-  <meta property="og:description" content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/triangle.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Triangle Calculator — Sides, Area, Angles | CalcHub" />
-  <meta name="twitter:description" content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Triangle Calculator — Sides, Area, Angles | CalcHub</title>
+<meta content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." name="description"/>
+<link href="https://hubcalculator.net/calculators/triangle.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Triangle Calculator — Sides, Area, Angles | CalcHub" property="og:title"/>
+<meta content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/triangle.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Triangle Calculator — Sides, Area, Angles | CalcHub" name="twitter:title"/>
+<meta content="Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,148 +96,137 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html" class="active">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../math.html">Math</a> <span>›</span>
-      <span>Triangle Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Triangle Calculator</h1>
-      <p class="intro">Given all three side lengths of a triangle (the SSS case), every other property is determined. This calculator returns the area using Heron's formula, the perimeter, and all three interior angles using the law of cosines. It first checks the triangle inequality — the sum of any two sides must exceed the third — and rejects side combinations that cannot close into a triangle. Angles are reported in degrees and sum to 180°, which is a useful cross-check on the result.</p>
-
-      <div class="field">
-        <label for="sideA">Side a</label>
-        <input type="number" id="sideA" placeholder="3" min="0" step="any" />
-      </div>
-      <div class="field">
-        <label for="sideB">Side b</label>
-        <input type="number" id="sideB" placeholder="4" min="0" step="any" />
-      </div>
-      <div class="field">
-        <label for="sideC">Side c</label>
-        <input type="number" id="sideC" placeholder="5" min="0" step="any" />
-      </div>
-
-      <button class="btn" data-calc="calcTriangle">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Sides a = 3, b = 4, c = 5</strong></p>
-        <ul>
-          <li>Area: <strong>6</strong></li>
-          <li>Perimeter: <strong>12</strong></li>
-          <li>Angle A (opposite a): <strong>36.87°</strong></li>
-          <li>Angle B (opposite b): <strong>53.13°</strong></li>
-          <li>Angle C (opposite c): <strong>90°</strong></li>
-        </ul>
-        <p>This is the classic 3-4-5 right triangle; angle C is exactly 90°.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>All three sides must be strictly positive.</li>
-          <li>The triangle inequality must hold: a + b &gt; c, a + c &gt; b, and b + c &gt; a. Combinations that fail are rejected.</li>
-          <li>Angles are computed from the law of cosines and reported in degrees; they sum to 180° up to rounding.</li>
-          <li>Only the SSS case is supported. Two sides and an angle (SAS) or two angles and a side (ASA) need a different solver.</li>
-          <li>Degenerate triangles (zero area, collinear points) fail the strict inequality check.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Area = √( s(s−a)(s−b)(s−c) )</strong> where s = (a + b + c) ÷ 2 (Heron's formula).</p>
-        <p><strong>Angle A = arccos( (b² + c² − a²) ÷ 2bc )</strong> (law of cosines), with the other angles found by cyclic substitution. The result is converted from radians to degrees by multiplying by 180 ÷ π. Perimeter = a + b + c.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why was my side combination rejected?</h3>
-        <p>It failed the triangle inequality — for example, 1, 2, and 5 cannot form a triangle because 1 + 2 is less than 5. The two short sides must be able to reach across the longest one.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How do I know which angle is which?</h3>
-        <p>By convention, angle A is opposite side a, angle B opposite side b, and angle C opposite side c. The largest angle is always opposite the longest side.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I use this for a right triangle?</h3>
-        <p>Yes. If a² + b² = c², the tool will report one angle as 90° and the other two as complementary.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="circle.html">Circle Calculator</a></li>
-          <li><a href="area.html">Area Calculator</a></li>
-          <li><a href="volume.html">Volume Calculator</a></li>
-          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Heron's formula and the law of cosines (standard Euclidean geometry).</p>
-        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a class="active" href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../math.html">Math</a> <span>›</span>
+<span>Triangle Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Triangle Calculator</h1>
+<p class="intro">Given all three side lengths of a triangle (the SSS case), every other property is determined. This calculator returns the area using Heron's formula, the perimeter, and all three interior angles using the law of cosines. It first checks the triangle inequality — the sum of any two sides must exceed the third — and rejects side combinations that cannot close into a triangle. Angles are reported in degrees and sum to 180°, which is a useful cross-check on the result.</p>
+<div class="field">
+<label for="sideA">Side a</label>
+<input id="sideA" min="0" placeholder="3" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="sideB">Side b</label>
+<input id="sideB" min="0" placeholder="4" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="sideC">Side c</label>
+<input id="sideC" min="0" placeholder="5" step="any" type="number"/>
+</div>
+<button class="btn" data-calc="calcTriangle">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Sides a = 3, b = 4, c = 5</strong></p>
+<ul>
+<li>Area: <strong>6</strong></li>
+<li>Perimeter: <strong>12</strong></li>
+<li>Angle A (opposite a): <strong>36.87°</strong></li>
+<li>Angle B (opposite b): <strong>53.13°</strong></li>
+<li>Angle C (opposite c): <strong>90°</strong></li>
+</ul>
+<p>This is the classic 3-4-5 right triangle; angle C is exactly 90°.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>All three sides must be strictly positive.</li>
+<li>The triangle inequality must hold: a + b &gt; c, a + c &gt; b, and b + c &gt; a. Combinations that fail are rejected.</li>
+<li>Angles are computed from the law of cosines and reported in degrees; they sum to 180° up to rounding.</li>
+<li>Only the SSS case is supported. Two sides and an angle (SAS) or two angles and a side (ASA) need a different solver.</li>
+<li>Degenerate triangles (zero area, collinear points) fail the strict inequality check.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Area = √( s(s−a)(s−b)(s−c) )</strong> where s = (a + b + c) ÷ 2 (Heron's formula).</p>
+<p><strong>Angle A = arccos( (b² + c² − a²) ÷ 2bc )</strong> (law of cosines), with the other angles found by cyclic substitution. The result is converted from radians to degrees by multiplying by 180 ÷ π. Perimeter = a + b + c.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why was my side combination rejected?</h3>
+<p>It failed the triangle inequality — for example, 1, 2, and 5 cannot form a triangle because 1 + 2 is less than 5. The two short sides must be able to reach across the longest one.</p>
+</div>
+<div class="faq-item">
+<h3>How do I know which angle is which?</h3>
+<p>By convention, angle A is opposite side a, angle B opposite side b, and angle C opposite side c. The largest angle is always opposite the longest side.</p>
+</div>
+<div class="faq-item">
+<h3>Can I use this for a right triangle?</h3>
+<p>Yes. If a² + b² = c², the tool will report one angle as 90° and the other two as complementary.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="circle.html">Circle Calculator</a> — Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas.</li>
+<li><a href="area.html">Area Calculator</a> — Pick a shape and enter its dimensions to get the area of a rectangle, triangle, circle, or trapezoid. Uses the standard geometry formulas.</li>
+<li><a href="volume.html">Volume Calculator</a> — Calculate the volume of a rectangular prism, cylinder, sphere, or cone from a shape selector. Uses the standard solid-geometry formulas.</li>
+<li><a href="quadratic.html">Quadratic Equation Calculator</a> — Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Heron's formula and the law of cosines (standard Euclidean geometry).</p>
+<p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/triangle.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/triangle.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

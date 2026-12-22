@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMI Calculator — Body Mass Index | CalcHub</title>
-  <meta name="description" content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/bmi.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="BMI Calculator — Body Mass Index | CalcHub" />
-  <meta property="og:description" content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/bmi.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="BMI Calculator — Body Mass Index | CalcHub" />
-  <meta name="twitter:description" content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BMI Calculator — Body Mass Index | CalcHub</title>
+<meta content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." name="description"/>
+<link href="https://hubcalculator.net/calculators/bmi.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="BMI Calculator — Body Mass Index | CalcHub" property="og:title"/>
+<meta content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/bmi.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="BMI Calculator — Body Mass Index | CalcHub" name="twitter:title"/>
+<meta content="Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,157 +96,145 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>BMI Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>BMI Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>BMI Calculator</span>
+</div>
+<section class="calc-page">
+<h1>BMI Calculator</h1>
+<p class="intro">
         Use this BMI calculator to estimate your Body Mass Index from your height and weight in metric
         units. BMI is a screening tool that compares your weight to a range considered healthy for your
         height in adults 20 and older. It is not a diagnostic tool and does not measure <a href="body-fat.html">body fat</a>
         directly, muscle mass, or distribution of fat.
       </p>
-
-      <div class="field">
-        <label for="weight">Weight (kg)</label>
-        <input type="number" id="weight" placeholder="70" step="0.1" min="0" />
-      </div>
-      <div class="field">
-        <label for="height">Height (cm)</label>
-        <input type="number" id="height" placeholder="175" step="0.1" min="0" />
-      </div>
-
-      <button class="btn" data-calc="calcBMI">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>70 kg at 175 cm:</strong></p>
-        <ul>
-          <li>BMI: <strong>22.9</strong></li>
-          <li>Category: <strong>Normal weight</strong></li>
-        </ul>
-      </div>
-
-      <h2>BMI categories for adults</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Underweight: below 18.5</li>
-          <li>Normal weight: 18.5 – 24.9</li>
-          <li>Overweight: 25.0 – 29.9</li>
-          <li>Obese: 30.0 and above</li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Intended for adults 20 and older; not valid for children or teens</li>
-          <li>Does not distinguish muscle from fat</li>
-          <li>Does not account for age, sex, ethnicity, or fat distribution</li>
-          <li>Not a substitute for medical advice</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>BMI = weight (kg) ÷ height (m)<sup>2</sup></strong></p>
-        <p>Height in centimeters is divided by 100 to convert to meters before squaring.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Is BMI accurate for everyone?</h3>
-        <p>No. BMI can misclassify muscular athletes as overweight and may not reflect health risk
+<div class="field">
+<label for="weight">Weight (kg)</label>
+<input id="weight" min="0" placeholder="70" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="height">Height (cm)</label>
+<input id="height" min="0" placeholder="175" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcBMI">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>70 kg at 175 cm:</strong></p>
+<ul>
+<li>BMI: <strong>22.9</strong></li>
+<li>Category: <strong>Normal weight</strong></li>
+</ul>
+</div>
+<h2>BMI categories for adults</h2>
+<div class="assumptions-box">
+<ul>
+<li>Underweight: below 18.5</li>
+<li>Normal weight: 18.5 – 24.9</li>
+<li>Overweight: 25.0 – 29.9</li>
+<li>Obese: 30.0 and above</li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Intended for adults 20 and older; not valid for children or teens</li>
+<li>Does not distinguish muscle from fat</li>
+<li>Does not account for age, sex, ethnicity, or fat distribution</li>
+<li>Not a substitute for medical advice</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>BMI = weight (kg) ÷ height (m)<sup>2</sup></strong></p>
+<p>Height in centimeters is divided by 100 to convert to meters before squaring.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Is BMI accurate for everyone?</h3>
+<p>No. BMI can misclassify muscular athletes as overweight and may not reflect health risk
         accurately across different ethnic groups.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should I use BMI for children?</h3>
-        <p>No. Children and teens require age- and sex-specific BMI percentile charts.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is a healthy BMI?</h3>
-        <p>For most adults, 18.5–24.9 is considered normal. Individual health depends on many factors
+</div>
+<div class="faq-item">
+<h3>Should I use BMI for children?</h3>
+<p>No. Children and teens require age- and sex-specific BMI percentile charts.</p>
+</div>
+<div class="faq-item">
+<h3>What is a healthy BMI?</h3>
+<p>For most adults, 18.5–24.9 is considered normal. Individual health depends on many factors
         beyond BMI.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="calorie.html">Calorie (TDEE) Calculator</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="recipe-scaler.html">Recipe Scaler</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> World Health Organization (WHO) BMI classification; CDC adult BMI guidance.</p>
-        <p>This calculator is for informational purposes only and is not medical advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="calorie.html">Calorie (TDEE) Calculator</a> — Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier.</li>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="recipe-scaler.html">Recipe Scaler</a> — Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> World Health Organization (WHO) BMI classification; CDC adult BMI guidance.</p>
+<p>This calculator is for informational purposes only and is not medical advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/bmi.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/bmi.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

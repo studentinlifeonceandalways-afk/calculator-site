@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Moving Cost Calculator | CalcHub</title>
-  <meta name="description" content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/move-cost.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Moving Cost Calculator | CalcHub" />
-  <meta property="og:description" content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/move-cost.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Moving Cost Calculator | CalcHub" />
-  <meta name="twitter:description" content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Moving Cost Calculator | CalcHub</title>
+<meta content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." name="description"/>
+<link href="https://hubcalculator.net/calculators/move-cost.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Moving Cost Calculator | CalcHub" property="og:title"/>
+<meta content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/move-cost.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Moving Cost Calculator | CalcHub" name="twitter:title"/>
+<meta content="Estimate total moving cost from a base mover or truck rate, a per-mile or hourly charge, packing materials, deposits, and a contingency percentage." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,162 +96,151 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html" class="active">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../realestate.html">Real Estate</a> <span>›</span>
-      <span>Moving Cost</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Moving Cost Calculator</h1>
-      <p class="intro">Moving quotes are rarely the final bill. Carriers charge a base or truck fee, add a distance or hourly component, and bill separately for packing materials, deposits, and accessorials like stairs or long carries. This calculator combines those components and applies a contingency percentage so you can budget the realistic total rather than the headline quote. Use it for both interstate and local moves.</p>
-
-      <div class="field">
-        <label for="base">Base mover or truck rate</label>
-        <input type="number" id="base" placeholder="1200" min="0" step="50" />
-      </div>
-      <div class="field">
-        <label for="miles">Distance (miles) or billable hours</label>
-        <input type="number" id="miles" placeholder="450" min="0" step="10" />
-      </div>
-      <div class="field">
-        <label for="perMile">Rate per mile or per hour</label>
-        <input type="number" id="perMile" placeholder="1.75" min="0" step="0.05" />
-      </div>
-      <div class="field">
-        <label for="packing">Packing materials and supplies</label>
-        <input type="number" id="packing" placeholder="300" min="0" step="25" />
-      </div>
-      <div class="field">
-        <label for="deposits">Deposits and accessorial fees</label>
-        <input type="number" id="deposits" placeholder="250" min="0" step="25" />
-      </div>
-      <div class="field">
-        <label for="contingency">Contingency (%)</label>
-        <input type="number" id="contingency" placeholder="10" min="0" step="1" />
-      </div>
-
-      <button class="btn" data-calc="calcMoveCost">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>450-mile move at $1.75/mile with a $1,200 base and 10% contingency:</strong></p>
-        <ul>
-          <li>Distance component: <strong>$787.50</strong></li>
-          <li>Subtotal: <strong>$2,537.50</strong></li>
-          <li>Contingency at 10%: <strong>$253.75</strong></li>
-          <li>Total estimated move cost: <strong>$2,791.25</strong></li>
-        </ul>
-        <p>Contingency covers stair carries, long walks, and packing overruns.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Vehicle transport, temporary storage, and utility connection or deposit fees are not included.</li>
-          <li>Carrier rates vary by season, fuel surcharges, weight, and access — the rate here is the figure you supply.</li>
-          <li>Binding versus non-binding estimates behave very differently; a non-binding quote can rise on delivery.</li>
-          <li>Insurance and valuation coverage for goods in transit are not priced here.</li>
-          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Distance component = Distance (or hours) × Rate per mile (or hour)</strong></p>
-        <p><strong>Subtotal = Base rate + Distance component + Packing + Deposits and fees</strong></p>
-        <p><strong>Total = Subtotal + (Subtotal × Contingency % ÷ 100)</strong></p>
-        <p>For local moves, enter billable hours in the distance field and the hourly rate in the per-mile field — the math is identical.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why is my final bill higher than the estimate?</h3>
-        <p>Common causes are added stairs or long carries, extra packing, weight over the estimate on interstate moves, and fuel surcharges. A 10–15% contingency covers most of these.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is a binding estimate?</h3>
-        <p>A binding estimate locks the price for the listed services regardless of actual weight or hours. Non-binding estimates are projections and can change, which is why the contingency matters.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should I move myself to save money?</h3>
-        <p>Truck rental plus fuel and labor can undercut full-service movers for short local moves. For long distances, the gap narrows once fuel, tolls, lodging, and time are counted.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="security-deposit.html">Security Deposit Calculator</a></li>
-          <li><a href="home-renovation-budget.html">Home Renovation Budget Calculator</a></li>
-          <li><a href="closing-costs.html">Closing Costs Calculator</a></li>
-          <li><a href="down-payment-assistance.html">Down Payment Assistance Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard carrier and mover rate-card conventions</p>
-        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a class="active" href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../realestate.html">Real Estate</a> <span>›</span>
+<span>Moving Cost</span>
+</div>
+<section class="calc-page">
+<h1>Moving Cost Calculator</h1>
+<p class="intro">Moving quotes are rarely the final bill. Carriers charge a base or truck fee, add a distance or hourly component, and bill separately for packing materials, deposits, and accessorials like stairs or long carries. This calculator combines those components and applies a contingency percentage so you can budget the realistic total rather than the headline quote. Use it for both interstate and local moves.</p>
+<div class="field">
+<label for="base">Base mover or truck rate</label>
+<input id="base" min="0" placeholder="1200" step="50" type="number"/>
+</div>
+<div class="field">
+<label for="miles">Distance (miles) or billable hours</label>
+<input id="miles" min="0" placeholder="450" step="10" type="number"/>
+</div>
+<div class="field">
+<label for="perMile">Rate per mile or per hour</label>
+<input id="perMile" min="0" placeholder="1.75" step="0.05" type="number"/>
+</div>
+<div class="field">
+<label for="packing">Packing materials and supplies</label>
+<input id="packing" min="0" placeholder="300" step="25" type="number"/>
+</div>
+<div class="field">
+<label for="deposits">Deposits and accessorial fees</label>
+<input id="deposits" min="0" placeholder="250" step="25" type="number"/>
+</div>
+<div class="field">
+<label for="contingency">Contingency (%)</label>
+<input id="contingency" min="0" placeholder="10" step="1" type="number"/>
+</div>
+<button class="btn" data-calc="calcMoveCost">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>450-mile move at $1.75/mile with a $1,200 base and 10% contingency:</strong></p>
+<ul>
+<li>Distance component: <strong>$787.50</strong></li>
+<li>Subtotal: <strong>$2,537.50</strong></li>
+<li>Contingency at 10%: <strong>$253.75</strong></li>
+<li>Total estimated move cost: <strong>$2,791.25</strong></li>
+</ul>
+<p>Contingency covers stair carries, long walks, and packing overruns.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Vehicle transport, temporary storage, and utility connection or deposit fees are not included.</li>
+<li>Carrier rates vary by season, fuel surcharges, weight, and access — the rate here is the figure you supply.</li>
+<li>Binding versus non-binding estimates behave very differently; a non-binding quote can rise on delivery.</li>
+<li>Insurance and valuation coverage for goods in transit are not priced here.</li>
+<li>Placeholder rates shown above are for illustration only and vary by jurisdiction, property type, and provider. Verify the current rate with the relevant tax authority, lender, or platform before relying on the result.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Distance component = Distance (or hours) × Rate per mile (or hour)</strong></p>
+<p><strong>Subtotal = Base rate + Distance component + Packing + Deposits and fees</strong></p>
+<p><strong>Total = Subtotal + (Subtotal × Contingency % ÷ 100)</strong></p>
+<p>For local moves, enter billable hours in the distance field and the hourly rate in the per-mile field — the math is identical.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why is my final bill higher than the estimate?</h3>
+<p>Common causes are added stairs or long carries, extra packing, weight over the estimate on interstate moves, and fuel surcharges. A 10–15% contingency covers most of these.</p>
+</div>
+<div class="faq-item">
+<h3>What is a binding estimate?</h3>
+<p>A binding estimate locks the price for the listed services regardless of actual weight or hours. Non-binding estimates are projections and can change, which is why the contingency matters.</p>
+</div>
+<div class="faq-item">
+<h3>Should I move myself to save money?</h3>
+<p>Truck rental plus fuel and labor can undercut full-service movers for short local moves. For long distances, the gap narrows once fuel, tolls, lodging, and time are counted.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="security-deposit.html">Security Deposit Calculator</a> — Calculate the refundable security deposit balance after itemized deductions, and compare the deposit against a state maximum expressed in months of rent.</li>
+<li><a href="home-renovation-budget.html">Home Renovation Budget Calculator</a> — Build a home renovation budget from materials, labor, and fixture line items, then add a contingency percentage and permit fees for a realistic total.</li>
+<li><a href="closing-costs.html">Closing Costs Calculator</a> — Estimate buyer closing costs from purchase price plus lender, title, escrow, recording, and prepaid percentage components. All rates are your own inputs.</li>
+<li><a href="down-payment-assistance.html">Down Payment Assistance Calculator</a> — Estimate down payment assistance grant or loan amounts from purchase price, assistance percentage, and program cap, and see the buyer contribution still required.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard carrier and mover rate-card conventions</p>
+<p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/move-cost.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/move-cost.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

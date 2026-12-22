@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub</title>
-  <meta name="description" content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/ideal-weight.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub" />
-  <meta property="og:description" content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/ideal-weight.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub" />
-  <meta name="twitter:description" content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub</title>
+<meta content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." name="description"/>
+<link href="https://hubcalculator.net/calculators/ideal-weight.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub" property="og:title"/>
+<meta content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/ideal-weight.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Ideal Weight Calculator — Devine Formula and BMI Range | CalcHub" name="twitter:title"/>
+<meta content="Find a healthy weight range for your height using the NIH BMI band of 18.5 to 24.9 and the Devine formula, with results in kilograms and pounds." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,151 +104,139 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Ideal Weight Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Ideal Weight Calculator</h1>
-      <p class="intro">This calculator gives you two answers to the same question. First, the healthy weight range for your height based on the NIH BMI band of 18.5 to 24.9. Second, a single number from the Devine formula, the clinical rule of thumb still used for drug dosing. Both are population averages. Neither measures body composition, and a number in the range does not mean you are healthy. Results are shown in kilograms and pounds.</p>
-
-      <div class="field">
-        <label for="sex">Sex</label>
-        <select id="sex">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="height">Height (cm)</label>
-        <input type="number" id="height" placeholder="175" min="120" max="250" step="0.1" />
-      </div>
-
-      <button class="btn" data-calc="calcIdealWeight">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>A 175 cm male:</strong></p>
-        <ul>
-          <li>Healthy BMI range (18.5–24.9): <strong>56.7–76.3 kg</strong> (125–168 lb)</li>
-          <li>Devine formula result: <strong>70.6 kg</strong> (156 lb)</li>
-        </ul>
-        <p>The same height for a female gives a Devine result of 66.1 kg (146 lb), about 4.5 kg lower because the female base value is 45.5 kg instead of 50 kg.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>BMI does not distinguish muscle from fat. A muscular athlete can register as overweight while carrying very little fat.</li>
-          <li>The Devine formula was developed in 1974 for drug dosing in a mostly white, male clinical population and has no term for body composition or age.</li>
-          <li>Both formulas use a binary male/female coefficient and are not valid for every body type, hormone profile, or intersex physiology.</li>
-          <li>Weight is not a health outcome on its own. Blood pressure, blood lipids, fitness, and waist circumference matter more.</li>
-          <li>Children, adolescents, and adults over 65 have different healthy ranges. Do not apply these results to them without clinical guidance.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Devine, men: 50 kg + 2.3 kg × (inches over 5 ft)</strong></p>
-        <p><strong>Devine, women: 45.5 kg + 2.3 kg × (inches over 5 ft)</strong></p>
-        <p><strong>BMI range: weight(kg) = BMI × height(m)², for BMI 18.5 and 24.9</strong></p>
-        <p>Height in centimetres is converted to inches by dividing by 2.54. Heights below 5 ft (152.4 cm) use the base value without an increment, which is a known limitation of the formula.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Is there a single "ideal" weight?</h3>
-        <p>No. Healthy weight is a range that depends on body composition, age, and health markers. The BMI band is a screening tool, not a target.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why does the Devine formula give a different number?</h3>
-        <p>Devine was designed for medication dosing, not personal health targets. It produces a single point value, while the BMI range acknowledges that many weights can be healthy.</p>
-      </div>
-      <div class="faq-item">
-        <h3>I am outside the range but feel healthy. Should I worry?</h3>
-        <p>Talk to a clinician. BMI misclassifies muscular people as overweight and can miss metabolic risk in people with a "normal" BMI.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does the calculator work for children?</h3>
-        <p>No. Children and adolescents require age- and sex-specific BMI percentile charts. This calculator is for adults only.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="body-fat.html">Body Fat Calculator</a></li>
-          <li><a href="bmr.html">BMR Calculator</a></li>
-          <li><a href="protein-intake.html">Protein Intake Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Devine BJ, "Gentamicin therapy," <em>Drug Intell Clin Pharm</em> (1974); National Institutes of Health, "Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults" (1998).</p>
-        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Ideal Weight Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Ideal Weight Calculator</h1>
+<p class="intro">This calculator gives you two answers to the same question. First, the healthy weight range for your height based on the NIH BMI band of 18.5 to 24.9. Second, a single number from the Devine formula, the clinical rule of thumb still used for drug dosing. Both are population averages. Neither measures body composition, and a number in the range does not mean you are healthy. Results are shown in kilograms and pounds.</p>
+<div class="field">
+<label for="sex">Sex</label>
+<select id="sex">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="field">
+<label for="height">Height (cm)</label>
+<input id="height" max="250" min="120" placeholder="175" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcIdealWeight">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>A 175 cm male:</strong></p>
+<ul>
+<li>Healthy BMI range (18.5–24.9): <strong>56.7–76.3 kg</strong> (125–168 lb)</li>
+<li>Devine formula result: <strong>70.6 kg</strong> (156 lb)</li>
+</ul>
+<p>The same height for a female gives a Devine result of 66.1 kg (146 lb), about 4.5 kg lower because the female base value is 45.5 kg instead of 50 kg.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>BMI does not distinguish muscle from fat. A muscular athlete can register as overweight while carrying very little fat.</li>
+<li>The Devine formula was developed in 1974 for drug dosing in a mostly white, male clinical population and has no term for body composition or age.</li>
+<li>Both formulas use a binary male/female coefficient and are not valid for every body type, hormone profile, or intersex physiology.</li>
+<li>Weight is not a health outcome on its own. Blood pressure, blood lipids, fitness, and waist circumference matter more.</li>
+<li>Children, adolescents, and adults over 65 have different healthy ranges. Do not apply these results to them without clinical guidance.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Devine, men: 50 kg + 2.3 kg × (inches over 5 ft)</strong></p>
+<p><strong>Devine, women: 45.5 kg + 2.3 kg × (inches over 5 ft)</strong></p>
+<p><strong>BMI range: weight(kg) = BMI × height(m)², for BMI 18.5 and 24.9</strong></p>
+<p>Height in centimetres is converted to inches by dividing by 2.54. Heights below 5 ft (152.4 cm) use the base value without an increment, which is a known limitation of the formula.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Is there a single "ideal" weight?</h3>
+<p>No. Healthy weight is a range that depends on body composition, age, and health markers. The BMI band is a screening tool, not a target.</p>
+</div>
+<div class="faq-item">
+<h3>Why does the Devine formula give a different number?</h3>
+<p>Devine was designed for medication dosing, not personal health targets. It produces a single point value, while the BMI range acknowledges that many weights can be healthy.</p>
+</div>
+<div class="faq-item">
+<h3>I am outside the range but feel healthy. Should I worry?</h3>
+<p>Talk to a clinician. BMI misclassifies muscular people as overweight and can miss metabolic risk in people with a "normal" BMI.</p>
+</div>
+<div class="faq-item">
+<h3>Does the calculator work for children?</h3>
+<p>No. Children and adolescents require age- and sex-specific BMI percentile charts. This calculator is for adults only.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="bmi.html">BMI Calculator</a> — Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations.</li>
+<li><a href="body-fat.html">Body Fat Calculator</a> — Free body fat calculator using the U.S. Navy circumference method. Estimate body fat percentage from height, neck, waist, and (for women) hip measurements.</li>
+<li><a href="bmr.html">BMR Calculator</a> — Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest.</li>
+<li><a href="protein-intake.html">Protein Intake Calculator</a> — Estimate your daily protein target in grams from body weight, training activity, and whether you are maintaining, losing, or gaining weight.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Devine BJ, "Gentamicin therapy," <em>Drug Intell Clin Pharm</em> (1974); National Institutes of Health, "Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults" (1998).</p>
+<p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/ideal-weight.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/ideal-weight.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

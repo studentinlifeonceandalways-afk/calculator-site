@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub</title>
-  <meta name="description" content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/quadratic.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub" />
-  <meta property="og:description" content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/quadratic.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub" />
-  <meta name="twitter:description" content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub</title>
+<meta content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." name="description"/>
+<link href="https://hubcalculator.net/calculators/quadratic.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub" property="og:title"/>
+<meta content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/quadratic.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Quadratic Equation Calculator — Roots &amp; Vertex | CalcHub" name="twitter:title"/>
+<meta content="Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,146 +96,135 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html" class="active">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../math.html">Math</a> <span>›</span>
-      <span>Quadratic Equation Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Quadratic Equation Calculator</h1>
-      <p class="intro">A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. This calculator finds both roots using the quadratic formula, reports the discriminant that tells you whether the roots are real or complex, and gives the vertex of the parabola. It handles all three discriminant cases — two distinct real roots, one repeated real root, and a conjugate pair of complex roots — and flags a = 0 as invalid, because that equation is linear rather than quadratic.</p>
-
-      <div class="field">
-        <label for="qa">Coefficient a</label>
-        <input type="number" id="qa" placeholder="1" step="any" />
-      </div>
-      <div class="field">
-        <label for="qb">Coefficient b</label>
-        <input type="number" id="qb" placeholder="-3" step="any" />
-      </div>
-      <div class="field">
-        <label for="qc">Constant c</label>
-        <input type="number" id="qc" placeholder="2" step="any" />
-      </div>
-
-      <button class="btn" data-calc="calcQuadratic">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Solve x² − 3x + 2 = 0 (a = 1, b = −3, c = 2)</strong></p>
-        <ul>
-          <li>Discriminant: <strong>1</strong> (positive → two distinct real roots)</li>
-          <li>Roots: <strong>x₁ = 2, x₂ = 1</strong></li>
-          <li>Vertex: <strong>(1.5, −0.25)</strong></li>
-        </ul>
-        <p>Because the discriminant is positive, the parabola crosses the x-axis twice.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>If a = 0 the equation is linear, not quadratic; the tool rejects it with an error.</li>
-          <li>Complex roots are shown in the form p + qi and p − qi. The imaginary unit i is not a numeric result you can feed back into the inputs.</li>
-          <li>Roots are computed in floating point; very large coefficients may show small rounding error.</li>
-          <li>The vertex is reported as (x, y) in the same units as your coefficients.</li>
-          <li>This solves a single quadratic equation; it does not factor expressions or handle inequalities.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>x = (−b ± √(b² − 4ac)) ÷ 2a</strong></p>
-        <p><strong>Discriminant Δ = b² − 4ac.</strong> If Δ &gt; 0 there are two distinct real roots; if Δ = 0 there is one repeated real root; if Δ &lt; 0 the roots are complex conjugates. The vertex of y = ax² + bx + c is at x = −b ÷ 2a, and y is found by substituting that x back into the equation.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What does the discriminant tell me?</h3>
-        <p>It tells you how many real solutions exist. Positive: two; zero: one; negative: none (the two roots are complex). This is why it is sometimes called the "root nature" indicator.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why is a = 0 rejected?</h3>
-        <p>Dividing by 2a in the quadratic formula breaks down when a = 0. In that case the equation reduces to bx + c = 0, which has a single solution −c ÷ b — use a linear solver instead.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is the vertex used for?</h3>
-        <p>The vertex is the highest or lowest point on the parabola. It is the minimum when a &gt; 0 and the maximum when a &lt; 0, which makes it useful for optimisation problems.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="scientific-notation.html">Scientific Notation Calculator</a></li>
-          <li><a href="triangle.html">Triangle Calculator</a></li>
-          <li><a href="area.html">Area Calculator</a></li>
-          <li><a href="volume.html">Volume Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard quadratic formula and discriminant convention (elementary algebra).</p>
-        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a class="active" href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../math.html">Math</a> <span>›</span>
+<span>Quadratic Equation Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Quadratic Equation Calculator</h1>
+<p class="intro">A quadratic equation has the form ax² + bx + c = 0 with a ≠ 0. This calculator finds both roots using the quadratic formula, reports the discriminant that tells you whether the roots are real or complex, and gives the vertex of the parabola. It handles all three discriminant cases — two distinct real roots, one repeated real root, and a conjugate pair of complex roots — and flags a = 0 as invalid, because that equation is linear rather than quadratic.</p>
+<div class="field">
+<label for="qa">Coefficient a</label>
+<input id="qa" placeholder="1" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="qb">Coefficient b</label>
+<input id="qb" placeholder="-3" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="qc">Constant c</label>
+<input id="qc" placeholder="2" step="any" type="number"/>
+</div>
+<button class="btn" data-calc="calcQuadratic">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Solve x² − 3x + 2 = 0 (a = 1, b = −3, c = 2)</strong></p>
+<ul>
+<li>Discriminant: <strong>1</strong> (positive → two distinct real roots)</li>
+<li>Roots: <strong>x₁ = 2, x₂ = 1</strong></li>
+<li>Vertex: <strong>(1.5, −0.25)</strong></li>
+</ul>
+<p>Because the discriminant is positive, the parabola crosses the x-axis twice.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>If a = 0 the equation is linear, not quadratic; the tool rejects it with an error.</li>
+<li>Complex roots are shown in the form p + qi and p − qi. The imaginary unit i is not a numeric result you can feed back into the inputs.</li>
+<li>Roots are computed in floating point; very large coefficients may show small rounding error.</li>
+<li>The vertex is reported as (x, y) in the same units as your coefficients.</li>
+<li>This solves a single quadratic equation; it does not factor expressions or handle inequalities.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>x = (−b ± √(b² − 4ac)) ÷ 2a</strong></p>
+<p><strong>Discriminant Δ = b² − 4ac.</strong> If Δ &gt; 0 there are two distinct real roots; if Δ = 0 there is one repeated real root; if Δ &lt; 0 the roots are complex conjugates. The vertex of y = ax² + bx + c is at x = −b ÷ 2a, and y is found by substituting that x back into the equation.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What does the discriminant tell me?</h3>
+<p>It tells you how many real solutions exist. Positive: two; zero: one; negative: none (the two roots are complex). This is why it is sometimes called the "root nature" indicator.</p>
+</div>
+<div class="faq-item">
+<h3>Why is a = 0 rejected?</h3>
+<p>Dividing by 2a in the quadratic formula breaks down when a = 0. In that case the equation reduces to bx + c = 0, which has a single solution −c ÷ b — use a linear solver instead.</p>
+</div>
+<div class="faq-item">
+<h3>What is the vertex used for?</h3>
+<p>The vertex is the highest or lowest point on the parabola. It is the minimum when a &gt; 0 and the maximum when a &lt; 0, which makes it useful for optimisation problems.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="scientific-notation.html">Scientific Notation Calculator</a> — Convert any number to scientific notation, or multiply and divide two numbers given in scientific notation. Handles very large and very small values.</li>
+<li><a href="triangle.html">Triangle Calculator</a> — Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles.</li>
+<li><a href="area.html">Area Calculator</a> — Pick a shape and enter its dimensions to get the area of a rectangle, triangle, circle, or trapezoid. Uses the standard geometry formulas.</li>
+<li><a href="volume.html">Volume Calculator</a> — Calculate the volume of a rectangular prism, cylinder, sphere, or cone from a shape selector. Uses the standard solid-geometry formulas.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard quadratic formula and discriminant convention (elementary algebra).</p>
+<p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/quadratic.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/quadratic.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

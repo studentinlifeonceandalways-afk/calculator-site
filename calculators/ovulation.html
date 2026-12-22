@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub</title>
-  <meta name="description" content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/ovulation.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub" />
-  <meta property="og:description" content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/ovulation.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub" />
-  <meta name="twitter:description" content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub</title>
+<meta content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." name="description"/>
+<link href="https://hubcalculator.net/calculators/ovulation.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub" property="og:title"/>
+<meta content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/ovulation.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Ovulation Calculator — Fertile Window and Next Ovulation | CalcHub" name="twitter:title"/>
+<meta content="Estimate your next ovulation date and six-day fertile window from the first day of your last period and your average cycle length. Not a contraceptive." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,149 +104,137 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Ovulation Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Ovulation Calculator</h1>
-      <p class="intro">This calculator estimates your next ovulation date and the fertile window around it from the first day of your last period and your average cycle length. It assumes a luteal phase of about 14 days, which is the convention used in clinical guidance. Results are a planning aid for people trying to conceive. They are not a birth control method and do not diagnose fertility problems.</p>
-
-      <div class="field">
-        <label for="lastPeriod">First day of last period</label>
-        <input type="date" id="lastPeriod" />
-      </div>
-
-      <div class="field">
-        <label for="cycleLength">Average cycle length (days)</label>
-        <input type="number" id="cycleLength" placeholder="28" min="21" max="45" step="1" />
-      </div>
-
-      <button class="btn" data-calc="calcOvulation">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Last period began 1 March 2026, cycle length 30 days:</strong></p>
-        <ul>
-          <li>Estimated ovulation: <strong>17 March 2026</strong></li>
-          <li>Fertile window: <strong>12–18 March 2026</strong></li>
-          <li>Next period expected: <strong>31 March 2026</strong></li>
-        </ul>
-        <p>With a 28-day cycle and the same start date, ovulation moves to 15 March and the fertile window to 10–16 March.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Not a contraceptive method. Cycle-based estimates fail often enough that they are not recommended as sole birth control.</li>
-          <li>Does not diagnose infertility. If you have been trying to conceive for 12 months (6 months if over 35), speak with a clinician.</li>
-          <li>Assumes a regular cycle and a 14-day luteal phase. Both vary between people and between cycles.</li>
-          <li>Illness, travel, stress, and thyroid conditions can delay ovulation without changing cycle length predictions.</li>
-          <li>Only the dates and cycle length you enter are used. Nothing is stored or transmitted.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Ovulation date = Last period start + (Cycle length − 14) days</strong></p>
-        <p><strong>Fertile window = Ovulation − 5 days through Ovulation + 1 day</strong></p>
-        <p><strong>Next period = Last period start + Cycle length days</strong></p>
-        <p>The luteal phase — the time from ovulation to the next period — is relatively constant at about 14 days, so ovulation is estimated by counting backwards from the expected next period. Sperm survive up to five days in the reproductive tract and the egg survives about 24 hours, which is why the fertile window opens five days before ovulation and closes one day after.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Can I use this to avoid pregnancy?</h3>
-        <p>No. Calendar-based methods have a typical-use failure rate of roughly 12–24% per year. Use a method your clinician recommends.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How can I confirm ovulation?</h3>
-        <p>Ovulation predictor kits detect the LH surge about 24–36 hours before ovulation. Basal body temperature rises after ovulation but confirms it only in hindsight.</p>
-      </div>
-      <div class="faq-item">
-        <h3>My cycles are irregular. Will this still work?</h3>
-        <p>The estimate becomes unreliable. For irregular cycles, tracking with LH kits or working with a clinician gives a much better picture.</p>
-      </div>
-      <div class="faq-item">
-        <h3>When is the best time to try to conceive?</h3>
-        <p>Every one to two days across the fertile window, especially the two days before estimated ovulation, gives the highest chance per cycle.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="pregnancy-due-date.html">Pregnancy Due Date Calculator</a></li>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="bmr.html">BMR Calculator</a></li>
-          <li><a href="sleep.html">Sleep Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> American College of Obstetricians and Gynecologists, "Fertility Awareness-Based Methods of Family Planning," Committee Opinion No. 796 (2020); ACOG patient education on ovulation and the menstrual cycle.</p>
-        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Ovulation Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Ovulation Calculator</h1>
+<p class="intro">This calculator estimates your next ovulation date and the fertile window around it from the first day of your last period and your average cycle length. It assumes a luteal phase of about 14 days, which is the convention used in clinical guidance. Results are a planning aid for people trying to conceive. They are not a birth control method and do not diagnose fertility problems.</p>
+<div class="field">
+<label for="lastPeriod">First day of last period</label>
+<input id="lastPeriod" type="date"/>
+</div>
+<div class="field">
+<label for="cycleLength">Average cycle length (days)</label>
+<input id="cycleLength" max="45" min="21" placeholder="28" step="1" type="number"/>
+</div>
+<button class="btn" data-calc="calcOvulation">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Last period began 1 March 2026, cycle length 30 days:</strong></p>
+<ul>
+<li>Estimated ovulation: <strong>17 March 2026</strong></li>
+<li>Fertile window: <strong>12–18 March 2026</strong></li>
+<li>Next period expected: <strong>31 March 2026</strong></li>
+</ul>
+<p>With a 28-day cycle and the same start date, ovulation moves to 15 March and the fertile window to 10–16 March.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Not a contraceptive method. Cycle-based estimates fail often enough that they are not recommended as sole birth control.</li>
+<li>Does not diagnose infertility. If you have been trying to conceive for 12 months (6 months if over 35), speak with a clinician.</li>
+<li>Assumes a regular cycle and a 14-day luteal phase. Both vary between people and between cycles.</li>
+<li>Illness, travel, stress, and thyroid conditions can delay ovulation without changing cycle length predictions.</li>
+<li>Only the dates and cycle length you enter are used. Nothing is stored or transmitted.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Ovulation date = Last period start + (Cycle length − 14) days</strong></p>
+<p><strong>Fertile window = Ovulation − 5 days through Ovulation + 1 day</strong></p>
+<p><strong>Next period = Last period start + Cycle length days</strong></p>
+<p>The luteal phase — the time from ovulation to the next period — is relatively constant at about 14 days, so ovulation is estimated by counting backwards from the expected next period. Sperm survive up to five days in the reproductive tract and the egg survives about 24 hours, which is why the fertile window opens five days before ovulation and closes one day after.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Can I use this to avoid pregnancy?</h3>
+<p>No. Calendar-based methods have a typical-use failure rate of roughly 12–24% per year. Use a method your clinician recommends.</p>
+</div>
+<div class="faq-item">
+<h3>How can I confirm ovulation?</h3>
+<p>Ovulation predictor kits detect the LH surge about 24–36 hours before ovulation. Basal body temperature rises after ovulation but confirms it only in hindsight.</p>
+</div>
+<div class="faq-item">
+<h3>My cycles are irregular. Will this still work?</h3>
+<p>The estimate becomes unreliable. For irregular cycles, tracking with LH kits or working with a clinician gives a much better picture.</p>
+</div>
+<div class="faq-item">
+<h3>When is the best time to try to conceive?</h3>
+<p>Every one to two days across the fertile window, especially the two days before estimated ovulation, gives the highest chance per cycle.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="pregnancy-due-date.html">Pregnancy Due Date Calculator</a> — Estimate your delivery date from the first day of your last menstrual period or from a known conception date, using Naegele's rule and gestational age.</li>
+<li><a href="bmi.html">BMI Calculator</a> — Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations.</li>
+<li><a href="bmr.html">BMR Calculator</a> — Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest.</li>
+<li><a href="sleep.html">Sleep Calculator</a> — Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> American College of Obstetricians and Gynecologists, "Fertility Awareness-Based Methods of Family Planning," Committee Opinion No. 796 (2020); ACOG patient education on ovulation and the menstrual cycle.</p>
+<p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/ovulation.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/ovulation.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

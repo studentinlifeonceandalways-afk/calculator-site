@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invoice Total Calculator — Subtotal to Total | CalcHub</title>
-  <meta name="description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/invoice-total.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Invoice Total Calculator — Subtotal to Total | CalcHub" />
-  <meta property="og:description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/invoice-total.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Invoice Total Calculator — Subtotal to Total | CalcHub" />
-  <meta name="twitter:description" content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Invoice Total Calculator — Subtotal to Total | CalcHub</title>
+<meta content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." name="description"/>
+<link href="https://hubcalculator.net/calculators/invoice-total.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Invoice Total Calculator — Subtotal to Total | CalcHub" property="og:title"/>
+<meta content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/invoice-total.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Invoice Total Calculator — Subtotal to Total | CalcHub" name="twitter:title"/>
+<meta content="Calculate the final invoice total from subtotal, discount, tax rate, and shipping. Shows discount amount, tax on the discounted subtotal, and grand total." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,151 +96,140 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html" class="active">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../business.html">Business</a> <span>›</span>
-      <span>Invoice Total Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Invoice Total Calculator</h1>
-      <p class="intro">This calculator builds a final invoice total from a subtotal, an optional discount, a tax rate, and shipping charges. It applies the discount to the subtotal first, then applies tax to the discounted amount, then adds shipping — the sequence most jurisdictions and accounting systems expect. Use it to double-check invoices, model <a href="pricing.html">pricing</a>, or train staff. It does not generate invoice documents, numbers, or customer records.</p>
-
-      <div class="field">
-        <label for="subtotal">Subtotal ($)</label>
-        <input type="number" id="subtotal" placeholder="1000" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="discountPercent">Discount (%)</label>
-        <input type="number" id="discountPercent" placeholder="10" min="0" max="100" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="taxRate">Tax rate (%)</label>
-        <input type="number" id="taxRate" placeholder="8" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="shipping">Shipping ($)</label>
-        <input type="number" id="shipping" placeholder="25" min="0" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcInvoiceTotal">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>$1,000 subtotal, 10% discount, 8% tax, $25 shipping:</strong></p>
-        <ul>
-          <li>Discount: <strong>$100.00</strong></li>
-          <li>Tax on $900: <strong>$72.00</strong></li>
-          <li>Invoice total: <strong>$997.00</strong></li>
-        </ul>
-        <p>Tax is applied to the discounted subtotal, not the original. Shipping is added after tax.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
-          <li>Tax is applied after discount. Some jurisdictions tax shipping; this calculator assumes shipping is not taxed.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>This tool does not store, transmit, or generate invoice numbers, payee names, or customer data — only numerical components.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Discount = Subtotal × (Discount % ÷ 100)</strong></p>
-        <p><strong>Tax = (Subtotal − Discount) × (Tax rate ÷ 100)</strong></p>
-        <p><strong>Total = Subtotal − Discount + Tax + Shipping</strong></p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Should tax be calculated before or after discount?</h3>
-        <p>After discount in most jurisdictions — the customer is taxed on what they actually pay. Check your local rules; a few places differ.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is shipping taxable?</h3>
-        <p>Depends on jurisdiction and whether shipping is separately stated. This calculator assumes shipping is non-taxable. If it is taxable, add it to the pre-tax subtotal before applying tax.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I use this for a quote?</h3>
-        <p>Yes — the same arithmetic applies. Just label the output "quote total" rather than "invoice total" in your customer-facing document.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="vat-gst.html">VAT / GST Calculator</a></li>
-          <li><a href="payroll-cost.html">Payroll Cost Calculator</a></li>
-          <li><a href="discount.html">Discount Calculator</a></li>
-          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard invoicing and tax calculation conventions.</p>
-        <p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a class="active" href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../business.html">Business</a> <span>›</span>
+<span>Invoice Total Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Invoice Total Calculator</h1>
+<p class="intro">This calculator builds a final invoice total from a subtotal, an optional discount, a tax rate, and shipping charges. It applies the discount to the subtotal first, then applies tax to the discounted amount, then adds shipping — the sequence most jurisdictions and accounting systems expect. Use it to double-check invoices, model <a href="pricing.html">pricing</a>, or train staff. It does not generate invoice documents, numbers, or customer records.</p>
+<div class="field">
+<label for="subtotal">Subtotal ($)</label>
+<input id="subtotal" min="0" placeholder="1000" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="discountPercent">Discount (%)</label>
+<input id="discountPercent" max="100" min="0" placeholder="10" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="taxRate">Tax rate (%)</label>
+<input id="taxRate" min="0" placeholder="8" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="shipping">Shipping ($)</label>
+<input id="shipping" min="0" placeholder="25" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcInvoiceTotal">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>$1,000 subtotal, 10% discount, 8% tax, $25 shipping:</strong></p>
+<ul>
+<li>Discount: <strong>$100.00</strong></li>
+<li>Tax on $900: <strong>$72.00</strong></li>
+<li>Invoice total: <strong>$997.00</strong></li>
+</ul>
+<p>Tax is applied to the discounted subtotal, not the original. Shipping is added after tax.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+<li>Tax is applied after discount. Some jurisdictions tax shipping; this calculator assumes shipping is not taxed.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>This tool does not store, transmit, or generate invoice numbers, payee names, or customer data — only numerical components.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Discount = Subtotal × (Discount % ÷ 100)</strong></p>
+<p><strong>Tax = (Subtotal − Discount) × (Tax rate ÷ 100)</strong></p>
+<p><strong>Total = Subtotal − Discount + Tax + Shipping</strong></p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Should tax be calculated before or after discount?</h3>
+<p>After discount in most jurisdictions — the customer is taxed on what they actually pay. Check your local rules; a few places differ.</p>
+</div>
+<div class="faq-item">
+<h3>Is shipping taxable?</h3>
+<p>Depends on jurisdiction and whether shipping is separately stated. This calculator assumes shipping is non-taxable. If it is taxable, add it to the pre-tax subtotal before applying tax.</p>
+</div>
+<div class="faq-item">
+<h3>Can I use this for a quote?</h3>
+<p>Yes — the same arithmetic applies. Just label the output "quote total" rather than "invoice total" in your customer-facing document.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="vat-gst.html">VAT / GST Calculator</a> — Add VAT/GST to a net amount or extract VAT/GST from a gross amount using a user-supplied rate. Shows net, tax, and gross components. Works for any jurisdiction.</li>
+<li><a href="payroll-cost.html">Payroll Cost Calculator</a> — Calculate total employer payroll cost from gross salary, employer tax rate, benefits per employee, and headcount. Annual and per-employee employer cost.</li>
+<li><a href="discount.html">Discount Calculator</a> — Calculate final price, amount saved, and gross margin impact from an original price, discount percentage, and unit cost. Business discount and margin calculator.</li>
+<li><a href="shipping-cost.html">Shipping Cost Calculator</a> — Calculate total shipping cost from a base rate, per-package rate, units shipped, and a fuel surcharge percentage. Useful for e-commerce and fulfillment quotes.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard invoicing and tax calculation conventions.</p>
+<p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/invoice-total.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/invoice-total.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

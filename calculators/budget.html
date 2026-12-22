@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Budget Calculator — 50/30/20 Rule | CalcHub</title>
-  <meta name="description" content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/budget.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Budget Calculator — 50/30/20 Rule | CalcHub" />
-  <meta property="og:description" content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/budget.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Budget Calculator — 50/30/20 Rule | CalcHub" />
-  <meta name="twitter:description" content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Budget Calculator — 50/30/20 Rule | CalcHub</title>
+<meta content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." name="description"/>
+<link href="https://hubcalculator.net/calculators/budget.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Budget Calculator — 50/30/20 Rule | CalcHub" property="og:title"/>
+<meta content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/budget.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Budget Calculator — 50/30/20 Rule | CalcHub" name="twitter:title"/>
+<meta content="Split monthly take-home pay into needs, wants, and savings using the 50/30/20 rule. Customize the percentages and see dollar amounts for each category." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,128 +96,118 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="container">
-    <a href="../index.html" class="logo">CalcHub</a>
-    <nav>
-      <a href="../finance.html" class="active">Finance</a>
-      <a href="../health.html">Health</a>
-      <a href="../business.html">Business</a>
-      <a href="../realestate.html">Real Estate</a>
-      <a href="../construction.html">Construction</a>
-      <a href="../math.html">Math</a>
-      <a href="../date.html">Date</a>
-      <a href="../converter.html">Converter</a>
-      <a href="../food.html">Food</a>
-    </nav>
-  </div></header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Budget</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Budget Calculator (50/30/20 Rule)</h1>
-      <p class="intro">Split your monthly take-home pay into three buckets — needs, wants, and savings — using the popular 50/30/20 rule or your own percentages. Enter net (after-tax) monthly income and the three percentages; the calculator returns dollar amounts for each category. It assumes a single monthly snapshot and does not account for irregular income, seasonal expenses, or variable bills. Percentages must total 100%.</p>
-
-      <div class="field"><label for="income">Monthly take-home pay ($)</label>
-        <input type="number" id="income" placeholder="4500" min="0" step="50" /></div>
-      <div class="field"><label for="needsPct">Needs (%)</label>
-        <input type="number" id="needsPct" placeholder="50" min="0" max="100" step="1" /></div>
-      <div class="field"><label for="wantsPct">Wants (%)</label>
-        <input type="number" id="wantsPct" placeholder="30" min="0" max="100" step="1" /></div>
-      <div class="field"><label for="savingsPct">Savings (%)</label>
-        <input type="number" id="savingsPct" placeholder="20" min="0" max="100" step="1" /></div>
-
-      <button class="btn" data-calc="calcBudget">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: $4,500/month, 50/30/20.</strong></p>
-        <ul>
-          <li>Needs: <strong>$2,250</strong></li>
-          <li>Wants: <strong>$1,350</strong></li>
-          <li>Savings: <strong>$900</strong></li>
-        </ul>
-        <p>At $900/month saved, you'd build a $10,800 emergency fund in about 12 months.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box"><ul>
-        <li>Uses net (take-home) income — taxes and pre-tax deductions are already removed.</li>
-        <li>Percentages must total exactly 100%.</li>
-        <li>The rule is a guideline, not a law — high-cost cities often push needs above 50%.</li>
-        <li>Ignores irregular income, annual expenses, and debt minimums (count those as needs).</li>
-      </ul></div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Needs = income × needs%</strong></p>
-        <p><strong>Wants = income × wants%</strong></p>
-        <p><strong>Savings = income × savings%</strong></p>
-        <p>Percentages must sum to 100.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item"><h3>What counts as "needs" vs "wants"?</h3>
-        <p>Needs are must-pay essentials: rent/<a href="mortgage.html">mortgage</a>, groceries, utilities, insurance, minimum debt payments, transportation to work. Wants are discretionary: dining out, subscriptions, travel, hobbies.</p></div>
-      <div class="faq-item"><h3>My rent is 60% of income — is the rule broken?</h3>
-        <p>It's a guideline. High-cost cities often force needs above 50%. In that case, trim wants first and treat any savings above 0 as a win while you build income.</p></div>
-      <div class="faq-item"><h3>Should savings come before or after expenses?</h3>
-        <p>Automate savings first — pay yourself like a bill. If you save "whatever's left," the amount is usually zero. Move savings to the top of your budget order.</p></div>
-
-      <div class="related"><h2>Related calculators</h2><ul>
-        <li><a href="net-worth.html">Net Worth Calculator</a></li>
-        <li><a href="emergency-fund.html">Emergency Fund Calculator</a></li>
-        <li><a href="paycheck.html">Paycheck Calculator</a></li>
-        <li><a href="savings-goal.html">Savings Goal Calculator</a></li>
-      </ul></div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> CFPB — Budgeting; Elizabeth Warren & Amelia Warren Tyagi, "All Your Worth" (50/30/20 origin).</p>
-        <p>This calculator is for informational purposes only and is not financial advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header"><div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Budget</span>
+</div>
+<section class="calc-page">
+<h1>Budget Calculator (50/30/20 Rule)</h1>
+<p class="intro">Split your monthly take-home pay into three buckets — needs, wants, and savings — using the popular 50/30/20 rule or your own percentages. Enter net (after-tax) monthly income and the three percentages; the calculator returns dollar amounts for each category. It assumes a single monthly snapshot and does not account for irregular income, seasonal expenses, or variable bills. Percentages must total 100%.</p>
+<div class="field"><label for="income">Monthly take-home pay ($)</label>
+<input id="income" min="0" placeholder="4500" step="50" type="number"/></div>
+<div class="field"><label for="needsPct">Needs (%)</label>
+<input id="needsPct" max="100" min="0" placeholder="50" step="1" type="number"/></div>
+<div class="field"><label for="wantsPct">Wants (%)</label>
+<input id="wantsPct" max="100" min="0" placeholder="30" step="1" type="number"/></div>
+<div class="field"><label for="savingsPct">Savings (%)</label>
+<input id="savingsPct" max="100" min="0" placeholder="20" step="1" type="number"/></div>
+<button class="btn" data-calc="calcBudget">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: $4,500/month, 50/30/20.</strong></p>
+<ul>
+<li>Needs: <strong>$2,250</strong></li>
+<li>Wants: <strong>$1,350</strong></li>
+<li>Savings: <strong>$900</strong></li>
+</ul>
+<p>At $900/month saved, you'd build a $10,800 emergency fund in about 12 months.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box"><ul>
+<li>Uses net (take-home) income — taxes and pre-tax deductions are already removed.</li>
+<li>Percentages must total exactly 100%.</li>
+<li>The rule is a guideline, not a law — high-cost cities often push needs above 50%.</li>
+<li>Ignores irregular income, annual expenses, and debt minimums (count those as needs).</li>
+</ul></div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Needs = income × needs%</strong></p>
+<p><strong>Wants = income × wants%</strong></p>
+<p><strong>Savings = income × savings%</strong></p>
+<p>Percentages must sum to 100.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What counts as "needs" vs "wants"?</h3>
+<p>Needs are must-pay essentials: rent/<a href="mortgage.html">mortgage</a>, groceries, utilities, insurance, minimum debt payments, transportation to work. Wants are discretionary: dining out, subscriptions, travel, hobbies.</p></div>
+<div class="faq-item"><h3>My rent is 60% of income — is the rule broken?</h3>
+<p>It's a guideline. High-cost cities often force needs above 50%. In that case, trim wants first and treat any savings above 0 as a win while you build income.</p></div>
+<div class="faq-item"><h3>Should savings come before or after expenses?</h3>
+<p>Automate savings first — pay yourself like a bill. If you save "whatever's left," the amount is usually zero. Move savings to the top of your budget order.</p></div>
+<div class="related"><h2>Related calculators</h2><ul>
+<li><a href="net-worth.html">Net Worth Calculator</a> — Calculate your net worth from total assets minus total liabilities. Enter cash, investments, property, and debts to see your financial position.</li>
+<li><a href="emergency-fund.html">Emergency Fund Calculator</a> — Calculate recommended emergency fund size based on monthly essential expenses and months of coverage. See the target amount and monthly savings needed.</li>
+<li><a href="paycheck.html">Paycheck Calculator</a> — Estimate take-home pay from gross salary after federal, state, and FICA taxes plus pre-tax deductions. See net pay per paycheck, monthly, and annually.</li>
+<li><a href="savings-goal.html">Savings Goal Calculator</a> — Calculate the monthly contribution needed to reach a savings goal by a deadline. Enter target amount, current savings, months, and expected return.</li>
+</ul></div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> CFPB — Budgeting; Elizabeth Warren &amp; Amelia Warren Tyagi, "All Your Worth" (50/30/20 origin).</p>
+<p>This calculator is for informational purposes only and is not financial advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div></footer>
-  <script src="../js/common.js"></script>
-  <script src="../js/budget.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div></footer>
+<script src="../js/common.js"></script>
+<script src="../js/budget.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

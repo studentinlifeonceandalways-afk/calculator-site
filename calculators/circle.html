@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Circle Calculator — Radius, Area, Circumference | CalcHub</title>
-  <meta name="description" content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/circle.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Circle Calculator — Radius, Area, Circumference | CalcHub" />
-  <meta property="og:description" content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/circle.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Circle Calculator — Radius, Area, Circumference | CalcHub" />
-  <meta name="twitter:description" content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Circle Calculator — Radius, Area, Circumference | CalcHub</title>
+<meta content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." name="description"/>
+<link href="https://hubcalculator.net/calculators/circle.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Circle Calculator — Radius, Area, Circumference | CalcHub" property="og:title"/>
+<meta content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/circle.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Circle Calculator — Radius, Area, Circumference | CalcHub" name="twitter:title"/>
+<meta content="Enter a radius or a diameter and get the other plus circumference and area. Instant circle calculator using the standard pi formulas." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,144 +96,133 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html" class="active">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../math.html">Math</a> <span>›</span>
-      <span>Circle Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Circle Calculator</h1>
-      <p class="intro">A circle is fully defined by a single measurement — its radius or its diameter. This calculator takes whichever one you have and returns the other, plus the circumference and the area. Choose the input type from the drop-down, enter the value, and the tool applies the standard π formulas. It is useful for geometry homework, checking a drawing, sizing a round table, or converting a diameter spec into a circumference. π is used at full double-precision, so results are accurate to the precision you enter.</p>
-
-      <div class="field">
-        <label for="mode">I know the</label>
-        <select id="mode">
-          <option value="radius">Radius</option>
-          <option value="diameter">Diameter</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="value">Value</label>
-        <input type="number" id="value" placeholder="5" min="0" step="any" />
-      </div>
-
-      <button class="btn" data-calc="calcCircle">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Radius = 5</strong></p>
-        <ul>
-          <li>Diameter: <strong>10</strong></li>
-          <li>Circumference: <strong>31.4159</strong></li>
-          <li>Area: <strong>78.5398</strong></li>
-        </ul>
-        <p>Circumference is 2πr and area is πr²; both scale with the radius you entered.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>The input value must be strictly positive.</li>
-          <li>π is treated as the irrational constant (≈ 3.141592653589793); results are rounded for display.</li>
-          <li>Only a perfect circle is modelled. Ellipses, arcs, and sectors are out of scope.</li>
-          <li>Units are whatever you supply — the tool does not convert between centimetres, inches, metres, or feet.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>d = 2r &nbsp;·&nbsp; C = 2πr &nbsp;·&nbsp; A = πr²</strong></p>
-        <p>r is the radius, d is the diameter, C is the circumference, and A is the area. If you enter a diameter, the tool first halves it to get r, then applies the same formulas.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Is circumference the same as perimeter?</h3>
-        <p>For a circle, yes — "circumference" is just the special name for the distance around the outside, which is the perimeter of any shape.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why does doubling the radius quadruple the area?</h3>
-        <p>Area grows with the square of the radius. Doubling r multiplies r² by 4, so the area becomes four times larger while the circumference only doubles.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I work backwards from the area?</h3>
-        <p>Yes — enter the radius you would derive as √(A ÷ π). The tool does not solve for r from A directly, but that rearrangement is one step.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="area.html">Area Calculator</a></li>
-          <li><a href="volume.html">Volume Calculator</a></li>
-          <li><a href="triangle.html">Triangle Calculator</a></li>
-          <li><a href="quadratic.html">Quadratic Equation Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard Euclidean geometry formulas for circles (C = 2πr, A = πr²).</p>
-        <p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a class="active" href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../math.html">Math</a> <span>›</span>
+<span>Circle Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Circle Calculator</h1>
+<p class="intro">A circle is fully defined by a single measurement — its radius or its diameter. This calculator takes whichever one you have and returns the other, plus the circumference and the area. Choose the input type from the drop-down, enter the value, and the tool applies the standard π formulas. It is useful for geometry homework, checking a drawing, sizing a round table, or converting a diameter spec into a circumference. π is used at full double-precision, so results are accurate to the precision you enter.</p>
+<div class="field">
+<label for="mode">I know the</label>
+<select id="mode">
+<option value="radius">Radius</option>
+<option value="diameter">Diameter</option>
+</select>
+</div>
+<div class="field">
+<label for="value">Value</label>
+<input id="value" min="0" placeholder="5" step="any" type="number"/>
+</div>
+<button class="btn" data-calc="calcCircle">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Radius = 5</strong></p>
+<ul>
+<li>Diameter: <strong>10</strong></li>
+<li>Circumference: <strong>31.4159</strong></li>
+<li>Area: <strong>78.5398</strong></li>
+</ul>
+<p>Circumference is 2πr and area is πr²; both scale with the radius you entered.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>The input value must be strictly positive.</li>
+<li>π is treated as the irrational constant (≈ 3.141592653589793); results are rounded for display.</li>
+<li>Only a perfect circle is modelled. Ellipses, arcs, and sectors are out of scope.</li>
+<li>Units are whatever you supply — the tool does not convert between centimetres, inches, metres, or feet.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>d = 2r  ·  C = 2πr  ·  A = πr²</strong></p>
+<p>r is the radius, d is the diameter, C is the circumference, and A is the area. If you enter a diameter, the tool first halves it to get r, then applies the same formulas.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Is circumference the same as perimeter?</h3>
+<p>For a circle, yes — "circumference" is just the special name for the distance around the outside, which is the perimeter of any shape.</p>
+</div>
+<div class="faq-item">
+<h3>Why does doubling the radius quadruple the area?</h3>
+<p>Area grows with the square of the radius. Doubling r multiplies r² by 4, so the area becomes four times larger while the circumference only doubles.</p>
+</div>
+<div class="faq-item">
+<h3>Can I work backwards from the area?</h3>
+<p>Yes — enter the radius you would derive as √(A ÷ π). The tool does not solve for r from A directly, but that rearrangement is one step.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="area.html">Area Calculator</a> — Pick a shape and enter its dimensions to get the area of a rectangle, triangle, circle, or trapezoid. Uses the standard geometry formulas.</li>
+<li><a href="volume.html">Volume Calculator</a> — Calculate the volume of a rectangular prism, cylinder, sphere, or cone from a shape selector. Uses the standard solid-geometry formulas.</li>
+<li><a href="triangle.html">Triangle Calculator</a> — Enter three side lengths to get the area via Heron's formula, the perimeter, and all three angles via the law of cosines. Flags impossible triangles.</li>
+<li><a href="quadratic.html">Quadratic Equation Calculator</a> — Solve ax² + bx + c = 0 for real or complex roots, with the discriminant and parabola vertex. Flags a = 0 because that is a line, not a quadratic.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard Euclidean geometry formulas for circles (C = 2πr, A = πr²).</p>
+<p>This calculator is for informational and educational purposes only. It is not professional, academic, or engineering advice. Verify results independently before relying on them for coursework, grading, or construction.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/circle.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/circle.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

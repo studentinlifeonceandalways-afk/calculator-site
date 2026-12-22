@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Decking Calculator — Boards and Cost | CalcHub</title>
-  <meta name="description" content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/decking.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Decking Calculator — Boards and Cost | CalcHub" />
-  <meta property="og:description" content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/decking.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Decking Calculator — Boards and Cost | CalcHub" />
-  <meta name="twitter:description" content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Decking Calculator — Boards and Cost | CalcHub</title>
+<meta content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." name="description"/>
+<link href="https://hubcalculator.net/calculators/decking.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Decking Calculator — Boards and Cost | CalcHub" property="og:title"/>
+<meta content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/decking.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Decking Calculator — Boards and Cost | CalcHub" name="twitter:title"/>
+<meta content="Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,163 +96,152 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html" class="active">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../construction.html">Construction</a> <span>›</span>
-      <span>Decking Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Decking Calculator</h1>
-      <p class="intro">This decking calculator estimates how many deck boards, how many rows, and how much the decking will cost for a rectangular deck. It accounts for the gap between boards (which slightly increases the effective coverage of each row) and adds a waste factor for cuts. Enter your deck length and width, board width, gap, board length, and price. The output is a row count and a total board count rounded up to whole boards.</p>
-
-      <div class="field">
-        <label for="deckLength">Deck length (ft)</label>
-        <input type="number" id="deckLength" placeholder="16" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="deckWidth">Deck width (ft)</label>
-        <input type="number" id="deckWidth" placeholder="12" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="boardWidth">Board width (in)</label>
-        <input type="number" id="boardWidth" placeholder="5.5" min="0" step="0.1" />
-      </div>
-      <div class="field">
-        <label for="gap">Gap between boards (in)</label>
-        <input type="number" id="gap" placeholder="0.125" min="0" step="0.005" />
-      </div>
-      <div class="field">
-        <label for="boardLength">Board length (ft)</label>
-        <input type="number" id="boardLength" placeholder="16" min="0" step="0.5" />
-      </div>
-      <div class="field">
-        <label for="waste">Waste factor (%)</label>
-        <input type="number" id="waste" placeholder="10" min="0" step="1" />
-      </div>
-      <div class="field">
-        <label for="costPerBoard">Cost per board</label>
-        <input type="number" id="costPerBoard" placeholder="12" min="0" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcDecking">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>16 ft × 12 ft deck, 5.5 in boards, 1/8 in gap, 16 ft board length, 10% waste, $12 per board:</strong></p>
-        <ul>
-          <li>Rows: <strong>26</strong></li>
-          <li>Boards per row: <strong>1</strong></li>
-          <li>Total boards: <strong>26</strong></li>
-          <li>With waste: <strong>29 boards</strong></li>
-          <li>Estimated cost: <strong>$348.00</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Does not model joist span, ledger attachment, or footing depth — those require local code review.</li>
-          <li>Assumes boards run the length of the deck and span the full deck length without waste cuts from stairs, angles, or fascia.</li>
-          <li>This calculator does not collect, store, or transmit any data you enter.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>EffectiveWidth = (BoardWidth + Gap) ÷ 12; Rows = ⌈DeckWidth ÷ EffectiveWidth⌉; BoardsPerRow = ⌈DeckLength ÷ BoardLength⌉; TotalBoards = Rows × BoardsPerRow × (1 + Waste ÷ 100)</strong></p>
-        <p>Deck dimensions in feet, board width and gap in inches. Total boards rounded up to whole boards.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Should I butt boards end-to-end or use longer boards?</h3>
-        <p>Longer boards look cleaner and require fewer butt joints. Where a full-length board isn't practical, stagger butt joints on adjacent rows so they don't align. Waste can rise with more joints.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What gap should I use between deck boards?</h3>
-        <p>Common gaps are 1/8 to 3/16 inch for wood and composite. Some composite systems use hidden clips with a fixed gap — check the manufacturer's spacing table.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this account for picture-frame borders?</h3>
-        <p>No. Picture-frame borders, stairs, and angled cuts are not modeled; add 10–15% extra boards if you plan those features.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="lumber.html">Lumber Calculator</a></li>
-          <li><a href="fence.html">Fence Calculator</a></li>
-          <li><a href="flooring.html">Flooring Calculator</a></li>
-          <li><a href="square-footage.html">Square Footage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Manufacturer span and spacing tables; IRC deck provisions (referenced).</p>
-        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a class="active" href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../construction.html">Construction</a> <span>›</span>
+<span>Decking Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Decking Calculator</h1>
+<p class="intro">This decking calculator estimates how many deck boards, how many rows, and how much the decking will cost for a rectangular deck. It accounts for the gap between boards (which slightly increases the effective coverage of each row) and adds a waste factor for cuts. Enter your deck length and width, board width, gap, board length, and price. The output is a row count and a total board count rounded up to whole boards.</p>
+<div class="field">
+<label for="deckLength">Deck length (ft)</label>
+<input id="deckLength" min="0" placeholder="16" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="deckWidth">Deck width (ft)</label>
+<input id="deckWidth" min="0" placeholder="12" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="boardWidth">Board width (in)</label>
+<input id="boardWidth" min="0" placeholder="5.5" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="gap">Gap between boards (in)</label>
+<input id="gap" min="0" placeholder="0.125" step="0.005" type="number"/>
+</div>
+<div class="field">
+<label for="boardLength">Board length (ft)</label>
+<input id="boardLength" min="0" placeholder="16" step="0.5" type="number"/>
+</div>
+<div class="field">
+<label for="waste">Waste factor (%)</label>
+<input id="waste" min="0" placeholder="10" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="costPerBoard">Cost per board</label>
+<input id="costPerBoard" min="0" placeholder="12" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcDecking">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>16 ft × 12 ft deck, 5.5 in boards, 1/8 in gap, 16 ft board length, 10% waste, $12 per board:</strong></p>
+<ul>
+<li>Rows: <strong>26</strong></li>
+<li>Boards per row: <strong>1</strong></li>
+<li>Total boards: <strong>26</strong></li>
+<li>With waste: <strong>29 boards</strong></li>
+<li>Estimated cost: <strong>$348.00</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Does not model joist span, ledger attachment, or footing depth — those require local code review.</li>
+<li>Assumes boards run the length of the deck and span the full deck length without waste cuts from stairs, angles, or fascia.</li>
+<li>This calculator does not collect, store, or transmit any data you enter.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>EffectiveWidth = (BoardWidth + Gap) ÷ 12; Rows = ⌈DeckWidth ÷ EffectiveWidth⌉; BoardsPerRow = ⌈DeckLength ÷ BoardLength⌉; TotalBoards = Rows × BoardsPerRow × (1 + Waste ÷ 100)</strong></p>
+<p>Deck dimensions in feet, board width and gap in inches. Total boards rounded up to whole boards.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Should I butt boards end-to-end or use longer boards?</h3>
+<p>Longer boards look cleaner and require fewer butt joints. Where a full-length board isn't practical, stagger butt joints on adjacent rows so they don't align. Waste can rise with more joints.</p>
+</div>
+<div class="faq-item">
+<h3>What gap should I use between deck boards?</h3>
+<p>Common gaps are 1/8 to 3/16 inch for wood and composite. Some composite systems use hidden clips with a fixed gap — check the manufacturer's spacing table.</p>
+</div>
+<div class="faq-item">
+<h3>Does this account for picture-frame borders?</h3>
+<p>No. Picture-frame borders, stairs, and angled cuts are not modeled; add 10–15% extra boards if you plan those features.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="lumber.html">Lumber Calculator</a> — Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool.</li>
+<li><a href="fence.html">Fence Calculator</a> — Estimate fence posts, rails, pickets, gates, and total cost from linear feet, spacing, and picket size. Free fence material calculator.</li>
+<li><a href="flooring.html">Flooring Calculator</a> — Estimate flooring area, boxes needed, and total cost from room length, width, waste factor, and coverage per box. Free calculator, no sign-up required.</li>
+<li><a href="square-footage.html">Square Footage Calculator</a> — Free square footage calculator. Calculate square feet and square yards from length and width in feet.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Manufacturer span and spacing tables; IRC deck provisions (referenced).</p>
+<p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/decking.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/decking.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

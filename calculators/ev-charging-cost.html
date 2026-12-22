@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EV Charging Cost Calculator | CalcHub</title>
-  <meta name="description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/ev-charging-cost.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="EV Charging Cost Calculator | CalcHub" />
-  <meta property="og:description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/ev-charging-cost.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="EV Charging Cost Calculator | CalcHub" />
-  <meta name="twitter:description" content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EV Charging Cost Calculator | CalcHub</title>
+<meta content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." name="description"/>
+<link href="https://hubcalculator.net/calculators/ev-charging-cost.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="EV Charging Cost Calculator | CalcHub" property="og:title"/>
+<meta content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/ev-charging-cost.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="EV Charging Cost Calculator | CalcHub" name="twitter:title"/>
+<meta content="Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,166 +104,151 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html" class="active">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../converter.html">Converter</a> <span>›</span>
-      <span>EV Charging Cost Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>EV Charging Cost Calculator</h1>
-      <p class="intro">The cost of an electric vehicle charging session depends on how much energy the battery actually gains and how efficiently the charger delivers it. This calculator takes the battery capacity, the starting and target state of charge, your electricity rate and an optional charging efficiency, then reports the energy added, the energy drawn from the supply and the session cost. It works for home charging and for public chargers where you know the per-kWh price.</p>
-
-      <div class="field">
-        <label for="batteryKwh">Battery capacity (kWh)</label>
-        <input type="number" id="batteryKwh" placeholder="75" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="startSoc">Starting state of charge (%)</label>
-        <input type="number" id="startSoc" placeholder="20" min="0" max="100" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="targetSoc">Target state of charge (%)</label>
-        <input type="number" id="targetSoc" placeholder="80" min="0" max="100" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="ratePerKwh">Electricity rate ($/kWh)</label>
-        <input type="number" id="ratePerKwh" placeholder="0.16" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="efficiency">Charging efficiency (%) — optional, defaults to 100</label>
-        <input type="number" id="efficiency" placeholder="90" min="1" max="100" step="any" />
-      </div>
-
-      <button class="btn" data-calc="calcEvChargingCost">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>A 75 kWh battery charged from 20% to 80% at $0.16/kWh with 90% efficiency:</strong></p>
-        <ul>
-          <li>Energy added to the battery: <strong>45.00 kWh</strong></li>
-          <li>Energy drawn from the supply: <strong>50.00 kWh</strong></li>
-          <li>Charging cost: <strong>$8.00</strong></li>
-          <li>Effective cost per kWh added: <strong>$0.1778</strong></li>
-        </ul>
-        <p>Efficiency losses are the difference between what the battery stores and what the meter bills.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Energy added = battery capacity × (target − start) ÷ 100, which assumes the usable capacity equals the stated capacity.</li>
-          <li>Charging efficiency is a user input. Real efficiency varies with charger type, <a href="temperature.html">temperature</a> and battery state, and is often 85–95% for AC charging.</li>
-          <li>Time-of-use tariffs, demand charges, session fees, idle fees and public-charger connection fees are not modelled.</li>
-          <li>Battery degradation and charging taper above roughly 80% are not modelled.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>energy added (kWh) = capacity × (target% − start%) ÷ 100</strong></p>
-        <p><strong>grid energy (kWh) = energy added ÷ (efficiency ÷ 100)</strong></p>
-        <p><strong>cost = grid energy × rate per kWh</strong></p>
-        <p>Cost per kWh added divides the total cost by the energy added, which is the price you effectively pay per stored kilowatt-hour.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why is the cost based on grid energy rather than energy added?</h3>
-        <p>You pay the meter for what the charger draws, and some of that is lost as heat before it reaches the battery.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What efficiency should I use?</h3>
-        <p>90% is a reasonable starting point for home AC charging. If you leave the field blank the calculator assumes no losses.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this include public charger session fees?</h3>
-        <p>No. Only the per-kWh price you enter is applied. Add any fixed fees separately.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I use it for a plug-in hybrid?</h3>
-        <p>Yes, as long as you enter the usable battery capacity in kWh rather than the total pack rating.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="fuel-cost.html">Fuel Cost Calculator</a></li>
-          <li><a href="fuel-economy.html">Fuel Economy Converter</a></li>
-          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
-          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> US Department of Energy Alternative Fuels Data Center charging-efficiency convention; user-supplied electricity rate.</p>
-        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a class="active" href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../converter.html">Converter</a> <span>›</span>
+<span>EV Charging Cost Calculator</span>
+</div>
+<section class="calc-page">
+<h1>EV Charging Cost Calculator</h1>
+<p class="intro">The cost of an electric vehicle charging session depends on how much energy the battery actually gains and how efficiently the charger delivers it. This calculator takes the battery capacity, the starting and target state of charge, your electricity rate and an optional charging efficiency, then reports the energy added, the energy drawn from the supply and the session cost. It works for home charging and for public chargers where you know the per-kWh price.</p>
+<div class="field">
+<label for="batteryKwh">Battery capacity (kWh)</label>
+<input id="batteryKwh" min="0" placeholder="75" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="startSoc">Starting state of charge (%)</label>
+<input id="startSoc" max="100" min="0" placeholder="20" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="targetSoc">Target state of charge (%)</label>
+<input id="targetSoc" max="100" min="0" placeholder="80" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="ratePerKwh">Electricity rate ($/kWh)</label>
+<input id="ratePerKwh" min="0" placeholder="0.16" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="efficiency">Charging efficiency (%) — optional, defaults to 100</label>
+<input id="efficiency" max="100" min="1" placeholder="90" step="any" type="number"/>
+</div>
+<button class="btn" data-calc="calcEvChargingCost">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>A 75 kWh battery charged from 20% to 80% at $0.16/kWh with 90% efficiency:</strong></p>
+<ul>
+<li>Energy added to the battery: <strong>45.00 kWh</strong></li>
+<li>Energy drawn from the supply: <strong>50.00 kWh</strong></li>
+<li>Charging cost: <strong>$8.00</strong></li>
+<li>Effective cost per kWh added: <strong>$0.1778</strong></li>
+</ul>
+<p>Efficiency losses are the difference between what the battery stores and what the meter bills.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Energy added = battery capacity × (target − start) ÷ 100, which assumes the usable capacity equals the stated capacity.</li>
+<li>Charging efficiency is a user input. Real efficiency varies with charger type, <a href="temperature.html">temperature</a> and battery state, and is often 85–95% for AC charging.</li>
+<li>Time-of-use tariffs, demand charges, session fees, idle fees and public-charger connection fees are not modelled.</li>
+<li>Battery degradation and charging taper above roughly 80% are not modelled.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>energy added (kWh) = capacity × (target% − start%) ÷ 100</strong></p>
+<p><strong>grid energy (kWh) = energy added ÷ (efficiency ÷ 100)</strong></p>
+<p><strong>cost = grid energy × rate per kWh</strong></p>
+<p>Cost per kWh added divides the total cost by the energy added, which is the price you effectively pay per stored kilowatt-hour.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why is the cost based on grid energy rather than energy added?</h3>
+<p>You pay the meter for what the charger draws, and some of that is lost as heat before it reaches the battery.</p>
+</div>
+<div class="faq-item">
+<h3>What efficiency should I use?</h3>
+<p>90% is a reasonable starting point for home AC charging. If you leave the field blank the calculator assumes no losses.</p>
+</div>
+<div class="faq-item">
+<h3>Does this include public charger session fees?</h3>
+<p>No. Only the per-kWh price you enter is applied. Add any fixed fees separately.</p>
+</div>
+<div class="faq-item">
+<h3>Can I use it for a plug-in hybrid?</h3>
+<p>Yes, as long as you enter the usable battery capacity in kWh rather than the total pack rating.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="fuel-cost.html">Fuel Cost Calculator</a> — Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre.</li>
+<li><a href="fuel-economy.html">Fuel Economy Converter</a> — Convert between US MPG, UK MPG, litres per 100 km and kilometres per litre using standard DOE and EPA conversion factors. Free fuel economy converter.</li>
+<li><a href="road-trip-cost.html">Road Trip Cost Calculator</a> — Total road trip cost from distance, fuel economy and fuel price, plus tolls, lodging and food. See fuel vs non-fuel split and cost per mile.</li>
+<li><a href="travel-budget.html">Travel Budget Calculator</a> — Build a trip budget from days, travelers, daily lodging, food and activity costs, plus one-time flights, visas and insurance. See per-person totals.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> US Department of Energy Alternative Fuels Data Center charging-efficiency convention; user-supplied electricity rate.</p>
+<p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/ev-charging-cost.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/ev-charging-cost.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

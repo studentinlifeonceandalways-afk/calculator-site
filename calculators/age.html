@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Age Calculator — Exact Age in Years, Months, Days | CalcHub</title>
-  <meta name="description" content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/age.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Age Calculator — Exact Age in Years, Months, Days | CalcHub" />
-  <meta property="og:description" content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/age.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Age Calculator — Exact Age in Years, Months, Days | CalcHub" />
-  <meta name="twitter:description" content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Age Calculator — Exact Age in Years, Months, Days | CalcHub</title>
+<meta content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." name="description"/>
+<link href="https://hubcalculator.net/calculators/age.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Age Calculator — Exact Age in Years, Months, Days | CalcHub" property="og:title"/>
+<meta content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/age.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Age Calculator — Exact Age in Years, Months, Days | CalcHub" name="twitter:title"/>
+<meta content="Free age calculator. Calculate exact age in years, months, and days from a date of birth." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,140 +96,129 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html" class="active">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../date.html">Date</a> <span>›</span>
-      <span>Age Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Age Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a class="active" href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../date.html">Date</a> <span>›</span>
+<span>Age Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Age Calculator</h1>
+<p class="intro">
         Use this age calculator to find exact age in years, months, and days from a date of birth to
         today. It also shows total months and total days. Useful for forms, anniversaries, and
         eligibility checks where exact age matters.
       </p>
-
-      <div class="field">
-        <label for="dob">Date of birth</label>
-        <input type="date" id="dob" />
-      </div>
-
-      <button class="btn" data-calc="calcAge">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Born May 10, 1990; today November 23, 2026:</strong></p>
-        <ul>
-          <li>Exact age: <strong>36 years, 6 months, 13 days</strong></li>
-          <li>Total months: <strong>438</strong></li>
-          <li>Total days: <strong>13,346</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Uses the local <a href="time-zone-converter.html">time zone</a> of your device</li>
-          <li>Leap years handled automatically</li>
-          <li>Months are calendar months, not fixed 30-day periods</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p>Subtracts the birth date from today's date in calendar units: years, then months, then
+<div class="field">
+<label for="dob">Date of birth</label>
+<input id="dob" type="date"/>
+</div>
+<button class="btn" data-calc="calcAge">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Born May 10, 1990; today November 23, 2026:</strong></p>
+<ul>
+<li>Exact age: <strong>36 years, 6 months, 13 days</strong></li>
+<li>Total months: <strong>438</strong></li>
+<li>Total days: <strong>13,346</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Uses the local <a href="time-zone-converter.html">time zone</a> of your device</li>
+<li>Leap years handled automatically</li>
+<li>Months are calendar months, not fixed 30-day periods</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p>Subtracts the birth date from today's date in calendar units: years, then months, then
         days, borrowing from the previous month when the day difference is negative.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Does this account for leap years?</h3>
-        <p>Yes. Leap years are handled automatically because the calculation uses real calendar dates.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why does the "months" count differ from a simple division?</h3>
-        <p>Calendar months vary in length. This calculator counts full calendar months.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I calculate age on a future date?</h3>
-        <p>Not with this version — it calculates age as of today.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="mortgage.html">Mortgage Payment Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard Gregorian calendar date arithmetic.</p>
-        <p>This calculator is for informational purposes only.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Does this account for leap years?</h3>
+<p>Yes. Leap years are handled automatically because the calculation uses real calendar dates.</p>
+</div>
+<div class="faq-item">
+<h3>Why does the "months" count differ from a simple division?</h3>
+<p>Calendar months vary in length. This calculator counts full calendar months.</p>
+</div>
+<div class="faq-item">
+<h3>Can I calculate age on a future date?</h3>
+<p>Not with this version — it calculates age as of today.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="bmi.html">BMI Calculator</a> — Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations.</li>
+<li><a href="mortgage.html">Mortgage Payment Calculator</a> — Free mortgage payment calculator. Estimate monthly principal and interest, total interest, and total cost of a fixed-rate mortgage. Includes formula, example, and FAQs.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard Gregorian calendar date arithmetic.</p>
+<p>This calculator is for informational purposes only.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/age.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/age.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fuel Cost Calculator | CalcHub</title>
-  <meta name="description" content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/fuel-cost.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Fuel Cost Calculator | CalcHub" />
-  <meta property="og:description" content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/fuel-cost.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Fuel Cost Calculator | CalcHub" />
-  <meta name="twitter:description" content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fuel Cost Calculator | CalcHub</title>
+<meta content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." name="description"/>
+<link href="https://hubcalculator.net/calculators/fuel-cost.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Fuel Cost Calculator | CalcHub" property="og:title"/>
+<meta content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/fuel-cost.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Fuel Cost Calculator | CalcHub" name="twitter:title"/>
+<meta content="Work out trip fuel cost from distance, fuel economy and fuel price. Get litres or gallons used plus cost per mile and per kilometre." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,181 +104,165 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html" class="active">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../converter.html">Converter</a> <span>›</span>
-      <span>Fuel Cost Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Fuel Cost Calculator</h1>
-      <p class="intro">Fuel cost for a journey is distance multiplied by consumption multiplied by price, but the units rarely line up: miles against litres, kilometres against gallons. This calculator lets you pick the distance unit, the fuel-economy unit and the price unit independently, then reports the fuel used, the total cost and the cost per mile or kilometre. It is useful for budgeting a commute, comparing two vehicles, or checking a mileage claim.</p>
-
-      <div class="field">
-        <label for="distance">Trip distance</label>
-        <input type="number" id="distance" placeholder="300" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="distUnit">Distance unit</label>
-        <select id="distUnit">
-          <option value="mi" selected>Miles</option>
-          <option value="km">Kilometres</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="economy">Fuel economy</label>
-        <input type="number" id="economy" placeholder="30" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="ecoUnit">Fuel economy unit</label>
-        <select id="ecoUnit">
-          <option value="mpg-us" selected>Miles per gallon (US)</option>
-          <option value="mpg-uk">Miles per gallon (UK)</option>
-          <option value="l/100km">Litres per 100 km</option>
-          <option value="km/l">Kilometres per litre</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="fuelPrice">Fuel price</label>
-        <input type="number" id="fuelPrice" placeholder="3.50" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="priceUnit">Fuel price is per</label>
-        <select id="priceUnit">
-          <option value="gal" selected>US gallon</option>
-          <option value="l">Litre</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcFuelCost">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>A 300-mile trip at 30 MPG (US) with fuel at $3.50 per US gallon:</strong></p>
-        <ul>
-          <li>Fuel used: <strong>10.00 US gallons (37.85 litres)</strong></li>
-          <li>Total fuel cost: <strong>$35.00</strong></li>
-          <li>Cost per mile: <strong>$0.1167</strong></li>
-          <li>Cost per kilometre: <strong>$0.0725</strong></li>
-        </ul>
-        <p>Fuel is only one part of running a car — tyres, servicing and depreciation are not included.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Fuel price is user-supplied; prices vary by station, region and date and are not looked up.</li>
-          <li>Economy is treated as a constant average. Traffic, idling, terrain, payload, air conditioning and driving style all change real consumption.</li>
-          <li>The US gallon is 3.785411784 litres; the imperial gallon is 4.54609 litres and is only used when you select UK MPG.</li>
-          <li>No other trip costs, taxes or reimbursements are modelled.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>km/L = economy converted to kilometres per litre</strong></p>
-        <p><strong>litres used = distance<sub>km</sub> ÷ km/L</strong></p>
-        <p><strong>cost = litres used × price<sub>per litre</sub></strong> (or gallons × price per gallon)</p>
-        <p><strong>cost per mile = cost ÷ distance<sub>mi</sub></strong>; cost per kilometre uses the kilometre distance.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Can I mix miles with litres per 100 km?</h3>
-        <p>Yes. The distance unit and the economy unit are independent, and the calculator converts internally before combining them.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why is my real-world cost higher?</h3>
-        <p>Official economy figures come from controlled test cycles. Real driving usually uses more fuel, especially in town or with a loaded car.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this include tolls or parking?</h3>
-        <p>No. This page covers fuel only; the Road Trip Cost Calculator adds tolls, lodging and food.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Which gallon should I pick for UK fuel prices?</h3>
-        <p>UK fuel is sold by the litre. Choose the litre price option rather than converting to gallons.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="fuel-economy.html">Fuel Economy Converter</a></li>
-          <li><a href="road-trip-cost.html">Road Trip Cost Calculator</a></li>
-          <li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a></li>
-          <li><a href="travel-budget.html">Travel Budget Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard distance × rate convention; US DOE / EPA fuel-economy conversion factors.</p>
-        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a class="active" href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../converter.html">Converter</a> <span>›</span>
+<span>Fuel Cost Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Fuel Cost Calculator</h1>
+<p class="intro">Fuel cost for a journey is distance multiplied by consumption multiplied by price, but the units rarely line up: miles against litres, kilometres against gallons. This calculator lets you pick the distance unit, the fuel-economy unit and the price unit independently, then reports the fuel used, the total cost and the cost per mile or kilometre. It is useful for budgeting a commute, comparing two vehicles, or checking a mileage claim.</p>
+<div class="field">
+<label for="distance">Trip distance</label>
+<input id="distance" min="0" placeholder="300" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="distUnit">Distance unit</label>
+<select id="distUnit">
+<option selected="" value="mi">Miles</option>
+<option value="km">Kilometres</option>
+</select>
+</div>
+<div class="field">
+<label for="economy">Fuel economy</label>
+<input id="economy" min="0" placeholder="30" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="ecoUnit">Fuel economy unit</label>
+<select id="ecoUnit">
+<option selected="" value="mpg-us">Miles per gallon (US)</option>
+<option value="mpg-uk">Miles per gallon (UK)</option>
+<option value="l/100km">Litres per 100 km</option>
+<option value="km/l">Kilometres per litre</option>
+</select>
+</div>
+<div class="field">
+<label for="fuelPrice">Fuel price</label>
+<input id="fuelPrice" min="0" placeholder="3.50" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="priceUnit">Fuel price is per</label>
+<select id="priceUnit">
+<option selected="" value="gal">US gallon</option>
+<option value="l">Litre</option>
+</select>
+</div>
+<button class="btn" data-calc="calcFuelCost">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>A 300-mile trip at 30 MPG (US) with fuel at $3.50 per US gallon:</strong></p>
+<ul>
+<li>Fuel used: <strong>10.00 US gallons (37.85 litres)</strong></li>
+<li>Total fuel cost: <strong>$35.00</strong></li>
+<li>Cost per mile: <strong>$0.1167</strong></li>
+<li>Cost per kilometre: <strong>$0.0725</strong></li>
+</ul>
+<p>Fuel is only one part of running a car — tyres, servicing and depreciation are not included.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Fuel price is user-supplied; prices vary by station, region and date and are not looked up.</li>
+<li>Economy is treated as a constant average. Traffic, idling, terrain, payload, air conditioning and driving style all change real consumption.</li>
+<li>The US gallon is 3.785411784 litres; the imperial gallon is 4.54609 litres and is only used when you select UK MPG.</li>
+<li>No other trip costs, taxes or reimbursements are modelled.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>km/L = economy converted to kilometres per litre</strong></p>
+<p><strong>litres used = distance<sub>km</sub> ÷ km/L</strong></p>
+<p><strong>cost = litres used × price<sub>per litre</sub></strong> (or gallons × price per gallon)</p>
+<p><strong>cost per mile = cost ÷ distance<sub>mi</sub></strong>; cost per kilometre uses the kilometre distance.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Can I mix miles with litres per 100 km?</h3>
+<p>Yes. The distance unit and the economy unit are independent, and the calculator converts internally before combining them.</p>
+</div>
+<div class="faq-item">
+<h3>Why is my real-world cost higher?</h3>
+<p>Official economy figures come from controlled test cycles. Real driving usually uses more fuel, especially in town or with a loaded car.</p>
+</div>
+<div class="faq-item">
+<h3>Does this include tolls or parking?</h3>
+<p>No. This page covers fuel only; the Road Trip Cost Calculator adds tolls, lodging and food.</p>
+</div>
+<div class="faq-item">
+<h3>Which gallon should I pick for UK fuel prices?</h3>
+<p>UK fuel is sold by the litre. Choose the litre price option rather than converting to gallons.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="fuel-economy.html">Fuel Economy Converter</a> — Convert between US MPG, UK MPG, litres per 100 km and kilometres per litre using standard DOE and EPA conversion factors. Free fuel economy converter.</li>
+<li><a href="road-trip-cost.html">Road Trip Cost Calculator</a> — Total road trip cost from distance, fuel economy and fuel price, plus tolls, lodging and food. See fuel vs non-fuel split and cost per mile.</li>
+<li><a href="ev-charging-cost.html">EV Charging Cost Calculator</a> — Estimate electric vehicle charging cost from battery size, start and target state of charge, electricity rate and charging efficiency.</li>
+<li><a href="travel-budget.html">Travel Budget Calculator</a> — Build a trip budget from days, travelers, daily lodging, food and activity costs, plus one-time flights, visas and insurance. See per-person totals.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard distance × rate convention; US DOE / EPA fuel-economy conversion factors.</p>
+<p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/fuel-cost.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/fuel-cost.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

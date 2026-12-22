@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Length Converter — Metric &amp; Imperial | CalcHub</title>
-  <meta name="description" content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/length.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Length Converter — Metric &amp; Imperial | CalcHub" />
-  <meta property="og:description" content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/length.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Length Converter — Metric &amp; Imperial | CalcHub" />
-  <meta name="twitter:description" content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Length Converter — Metric &amp; Imperial | CalcHub</title>
+<meta content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." name="description"/>
+<link href="https://hubcalculator.net/calculators/length.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Length Converter — Metric &amp; Imperial | CalcHub" property="og:title"/>
+<meta content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/length.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Length Converter — Metric &amp; Imperial | CalcHub" name="twitter:title"/>
+<meta content="Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,169 +104,156 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html" class="active">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../converter.html">Converter</a> <span>›</span>
-      <span>Length Converter</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Length Converter</h1>
-      <p class="intro">Length units differ between the metric system used in most of the world and the imperial system still common in the United States and the United Kingdom. This converter moves a single value between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using the exact international definitions. Use it to check a floor plan quoted in feet, a running route quoted in kilometres, or a component size quoted in millimetres, without doing the arithmetic by hand.</p>
-
-      <div class="field">
-        <label for="lengthValue">Value to convert</label>
-        <input type="number" id="lengthValue" placeholder="12" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="fromUnit">From unit</label>
-        <select id="fromUnit">
-          <option value="mm">Millimetre (mm)</option>
-          <option value="cm">Centimetre (cm)</option>
-          <option value="m" selected>Metre (m)</option>
-          <option value="km">Kilometre (km)</option>
-          <option value="in">Inch (in)</option>
-          <option value="ft">Foot (ft)</option>
-          <option value="yd">Yard (yd)</option>
-          <option value="mi">Mile (mi)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="toUnit">To unit</label>
-        <select id="toUnit">
-          <option value="mm">Millimetre (mm)</option>
-          <option value="cm">Centimetre (cm)</option>
-          <option value="m">Metre (m)</option>
-          <option value="km">Kilometre (km)</option>
-          <option value="in">Inch (in)</option>
-          <option value="ft" selected>Foot (ft)</option>
-          <option value="yd">Yard (yd)</option>
-          <option value="mi">Mile (mi)</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcLength">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Converting 12 metres to feet:</strong></p>
-        <ul>
-          <li>Metres to feet factor: <strong>1 m = 3.2808399 ft</strong></li>
-          <li>Result: <strong>12 m = 39.370079 ft</strong></li>
-          <li>Same value in inches: <strong>472.440945 in</strong></li>
-        </ul>
-        <p>Twelve metres is just under 40 feet, roughly the length of a small city bus.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Conversions use the exact international definitions: 1 in = 25.4 mm, 1 ft = 0.3048 m, 1 yd = 0.9144 m, 1 mi = 1609.344 m.</li>
-          <li>Results are pure unit conversions and are shown to six decimal places; no rounding is applied to the underlying arithmetic.</li>
-          <li>Very large or very small values may lose precision because JavaScript stores numbers as IEEE 754 double-precision floats.</li>
-          <li>No historical, survey, nautical or regional units are included.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
-        <p>Every unit is first expressed as a multiple of the metre (the SI base unit), then divided by the target unit's metre factor. The factors are: mm 0.001, cm 0.01, m 1, km 1000, in 0.0254, ft 0.3048, yd 0.9144, mi 1609.344.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How many feet are in a metre?</h3>
-        <p>One metre equals 3.2808399 feet exactly, because a foot is defined as exactly 0.3048 metres.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is a US foot the same as an international foot?</h3>
-        <p>Yes. Since the 1959 international yard and pound agreement, the US and international feet are both exactly 0.3048 metres.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why is my result slightly different from another converter?</h3>
-        <p>Most differences come from rounding the display. This page rounds only at the final step, to six decimal places.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I convert nautical miles?</h3>
-        <p>No. Nautical miles and other specialised units are outside the scope of this page.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="weight.html">Weight Converter</a></li>
-          <li><a href="temperature.html">Temperature Converter</a></li>
-          <li><a href="cooking-measurement.html">Cooking Measurement Converter</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> NIST Handbook 44; BIPM SI Brochure (9th edition) unit definitions.</p>
-        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a class="active" href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../converter.html">Converter</a> <span>›</span>
+<span>Length Converter</span>
+</div>
+<section class="calc-page">
+<h1>Length Converter</h1>
+<p class="intro">Length units differ between the metric system used in most of the world and the imperial system still common in the United States and the United Kingdom. This converter moves a single value between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using the exact international definitions. Use it to check a floor plan quoted in feet, a running route quoted in kilometres, or a component size quoted in millimetres, without doing the arithmetic by hand.</p>
+<div class="field">
+<label for="lengthValue">Value to convert</label>
+<input id="lengthValue" min="0" placeholder="12" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="fromUnit">From unit</label>
+<select id="fromUnit">
+<option value="mm">Millimetre (mm)</option>
+<option value="cm">Centimetre (cm)</option>
+<option selected="" value="m">Metre (m)</option>
+<option value="km">Kilometre (km)</option>
+<option value="in">Inch (in)</option>
+<option value="ft">Foot (ft)</option>
+<option value="yd">Yard (yd)</option>
+<option value="mi">Mile (mi)</option>
+</select>
+</div>
+<div class="field">
+<label for="toUnit">To unit</label>
+<select id="toUnit">
+<option value="mm">Millimetre (mm)</option>
+<option value="cm">Centimetre (cm)</option>
+<option value="m">Metre (m)</option>
+<option value="km">Kilometre (km)</option>
+<option value="in">Inch (in)</option>
+<option selected="" value="ft">Foot (ft)</option>
+<option value="yd">Yard (yd)</option>
+<option value="mi">Mile (mi)</option>
+</select>
+</div>
+<button class="btn" data-calc="calcLength">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Converting 12 metres to feet:</strong></p>
+<ul>
+<li>Metres to feet factor: <strong>1 m = 3.2808399 ft</strong></li>
+<li>Result: <strong>12 m = 39.370079 ft</strong></li>
+<li>Same value in inches: <strong>472.440945 in</strong></li>
+</ul>
+<p>Twelve metres is just under 40 feet, roughly the length of a small city bus.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Conversions use the exact international definitions: 1 in = 25.4 mm, 1 ft = 0.3048 m, 1 yd = 0.9144 m, 1 mi = 1609.344 m.</li>
+<li>Results are pure unit conversions and are shown to six decimal places; no rounding is applied to the underlying arithmetic.</li>
+<li>Very large or very small values may lose precision because JavaScript stores numbers as IEEE 754 double-precision floats.</li>
+<li>No historical, survey, nautical or regional units are included.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
+<p>Every unit is first expressed as a multiple of the metre (the SI base unit), then divided by the target unit's metre factor. The factors are: mm 0.001, cm 0.01, m 1, km 1000, in 0.0254, ft 0.3048, yd 0.9144, mi 1609.344.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How many feet are in a metre?</h3>
+<p>One metre equals 3.2808399 feet exactly, because a foot is defined as exactly 0.3048 metres.</p>
+</div>
+<div class="faq-item">
+<h3>Is a US foot the same as an international foot?</h3>
+<p>Yes. Since the 1959 international yard and pound agreement, the US and international feet are both exactly 0.3048 metres.</p>
+</div>
+<div class="faq-item">
+<h3>Why is my result slightly different from another converter?</h3>
+<p>Most differences come from rounding the display. This page rounds only at the final step, to six decimal places.</p>
+</div>
+<div class="faq-item">
+<h3>Can I convert nautical miles?</h3>
+<p>No. Nautical miles and other specialised units are outside the scope of this page.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="weight.html">Weight Converter</a> — Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter.</li>
+<li><a href="temperature.html">Temperature Converter</a> — Free temperature converter. Convert between Celsius, Fahrenheit, and Kelvin with exact formulas.</li>
+<li><a href="cooking-measurement.html">Cooking Measurement Converter</a> — Convert cups, tablespoons, teaspoons, fluid ounces, millilitres and litres, or ounces, pounds, grams and kilograms. Density for volume to weight.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> NIST Handbook 44; BIPM SI Brochure (9th edition) unit definitions.</p>
+<p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/length.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/length.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

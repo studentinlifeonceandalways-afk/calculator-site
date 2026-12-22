@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lumber Calculator — Board Feet and Cost | CalcHub</title>
-  <meta name="description" content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/lumber.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Lumber Calculator — Board Feet and Cost | CalcHub" />
-  <meta property="og:description" content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/lumber.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Lumber Calculator — Board Feet and Cost | CalcHub" />
-  <meta name="twitter:description" content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lumber Calculator — Board Feet and Cost | CalcHub</title>
+<meta content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." name="description"/>
+<link href="https://hubcalculator.net/calculators/lumber.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Lumber Calculator — Board Feet and Cost | CalcHub" property="og:title"/>
+<meta content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/lumber.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Lumber Calculator — Board Feet and Cost | CalcHub" name="twitter:title"/>
+<meta content="Calculate board feet per piece and total cost from nominal thickness, width, length, quantity, and price per board foot. Free tool." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,154 +96,143 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html" class="active">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../construction.html">Construction</a> <span>›</span>
-      <span>Lumber Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Lumber Calculator</h1>
-      <p class="intro">Hardwood and some softwood lumber is priced by the board foot, a volume measure based on nominal thickness, nominal width, and length. This calculator converts a piece's dimensions into board feet and multiplies by quantity and price to give a total. It uses nominal (pre-milling) dimensions, which is how board footage is priced — a "2×4" is 1.5 × 3.5 inches actual, but it is still charged as a 2×4 in board-foot terms.</p>
-
-      <div class="field">
-        <label for="thickness">Nominal thickness (in)</label>
-        <input type="number" id="thickness" placeholder="2" min="0" step="0.25" />
-      </div>
-      <div class="field">
-        <label for="width">Nominal width (in)</label>
-        <input type="number" id="width" placeholder="4" min="0" step="0.25" />
-      </div>
-      <div class="field">
-        <label for="length">Length (ft)</label>
-        <input type="number" id="length" placeholder="8" min="0" step="0.5" />
-      </div>
-      <div class="field">
-        <label for="quantity">Quantity (pieces)</label>
-        <input type="number" id="quantity" placeholder="10" min="1" step="1" />
-      </div>
-      <div class="field">
-        <label for="costPerBF">Cost per board foot</label>
-        <input type="number" id="costPerBF" placeholder="1.50" min="0" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcLumber">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>2×4 nominal, 8 ft long, quantity 10, $1.50 per board foot:</strong></p>
-        <ul>
-          <li>Board feet per piece: <strong>5.33</strong></li>
-          <li>Total board feet: <strong>53.33</strong></li>
-          <li>Estimated cost: <strong>$80.00</strong></li>
-        </ul>
-        <p>Actual dimensions (1.5 × 3.5 in) do not change the board-foot price.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Nominal vs actual dimensions differ (a 2×4 is 1.5" × 3.5"); board feet use nominal thickness and width.</li>
-          <li>Excludes delivery, tax, milling services, and waste from cutting.</li>
-          <li>This calculator does not collect, store, or transmit any data you enter.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>BoardFeetPerPiece = (NominalThickness × NominalWidth × Length) ÷ 12; TotalBF = BoardFeetPerPiece × Quantity; Cost = TotalBF × CostPerBF</strong></p>
-        <p>Thickness and width in nominal inches, length in feet. Board foot is a volume of 144 cubic inches.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why use nominal dimensions?</h3>
-        <p>Lumber is priced by board footage based on its nominal (rough-sawn) size before planing. A 2×4 has 8 board feet per 8-foot length at nominal size, even though its actual finished dimensions are smaller.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What is a board foot exactly?</h3>
-        <p>One board foot is 144 cubic inches — a piece 1 inch thick, 12 inches wide, and 12 inches long. The formula (T × W × L ÷ 12) uses inches for T and W and feet for L.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this apply to construction lumber?</h3>
-        <p>Yes, but big-box softwood is often sold by the linear foot or per piece, not board foot. Board-foot pricing is more common for hardwoods and specialty lumber.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="decking.html">Decking Calculator</a></li>
-          <li><a href="fence.html">Fence Calculator</a></li>
-          <li><a href="flooring.html">Flooring Calculator</a></li>
-          <li><a href="drywall.html">Drywall Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Board-foot definition (nominal dimensions); American Wood Council conventions.</p>
-        <p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a class="active" href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../construction.html">Construction</a> <span>›</span>
+<span>Lumber Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Lumber Calculator</h1>
+<p class="intro">Hardwood and some softwood lumber is priced by the board foot, a volume measure based on nominal thickness, nominal width, and length. This calculator converts a piece's dimensions into board feet and multiplies by quantity and price to give a total. It uses nominal (pre-milling) dimensions, which is how board footage is priced — a "2×4" is 1.5 × 3.5 inches actual, but it is still charged as a 2×4 in board-foot terms.</p>
+<div class="field">
+<label for="thickness">Nominal thickness (in)</label>
+<input id="thickness" min="0" placeholder="2" step="0.25" type="number"/>
+</div>
+<div class="field">
+<label for="width">Nominal width (in)</label>
+<input id="width" min="0" placeholder="4" step="0.25" type="number"/>
+</div>
+<div class="field">
+<label for="length">Length (ft)</label>
+<input id="length" min="0" placeholder="8" step="0.5" type="number"/>
+</div>
+<div class="field">
+<label for="quantity">Quantity (pieces)</label>
+<input id="quantity" min="1" placeholder="10" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="costPerBF">Cost per board foot</label>
+<input id="costPerBF" min="0" placeholder="1.50" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcLumber">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>2×4 nominal, 8 ft long, quantity 10, $1.50 per board foot:</strong></p>
+<ul>
+<li>Board feet per piece: <strong>5.33</strong></li>
+<li>Total board feet: <strong>53.33</strong></li>
+<li>Estimated cost: <strong>$80.00</strong></li>
+</ul>
+<p>Actual dimensions (1.5 × 3.5 in) do not change the board-foot price.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder values shown above are for illustration only and vary by material, manufacturer, jurisdiction, and supplier. Verify current coverage rates, densities, and prices with your supplier or local building authority before relying on the result.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Nominal vs actual dimensions differ (a 2×4 is 1.5" × 3.5"); board feet use nominal thickness and width.</li>
+<li>Excludes delivery, tax, milling services, and waste from cutting.</li>
+<li>This calculator does not collect, store, or transmit any data you enter.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>BoardFeetPerPiece = (NominalThickness × NominalWidth × Length) ÷ 12; TotalBF = BoardFeetPerPiece × Quantity; Cost = TotalBF × CostPerBF</strong></p>
+<p>Thickness and width in nominal inches, length in feet. Board foot is a volume of 144 cubic inches.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why use nominal dimensions?</h3>
+<p>Lumber is priced by board footage based on its nominal (rough-sawn) size before planing. A 2×4 has 8 board feet per 8-foot length at nominal size, even though its actual finished dimensions are smaller.</p>
+</div>
+<div class="faq-item">
+<h3>What is a board foot exactly?</h3>
+<p>One board foot is 144 cubic inches — a piece 1 inch thick, 12 inches wide, and 12 inches long. The formula (T × W × L ÷ 12) uses inches for T and W and feet for L.</p>
+</div>
+<div class="faq-item">
+<h3>Does this apply to construction lumber?</h3>
+<p>Yes, but big-box softwood is often sold by the linear foot or per piece, not board foot. Board-foot pricing is more common for hardwoods and specialty lumber.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="decking.html">Decking Calculator</a> — Estimate decking boards, rows, and cost from deck size, board width, gap, and board length. Free deck board calculator.</li>
+<li><a href="fence.html">Fence Calculator</a> — Estimate fence posts, rails, pickets, gates, and total cost from linear feet, spacing, and picket size. Free fence material calculator.</li>
+<li><a href="flooring.html">Flooring Calculator</a> — Estimate flooring area, boxes needed, and total cost from room length, width, waste factor, and coverage per box. Free calculator, no sign-up required.</li>
+<li><a href="drywall.html">Drywall Calculator</a> — Estimate drywall sheets and total cost from wall area, sheet size, waste, and price per sheet. Free drywall calculator.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Board-foot definition (nominal dimensions); American Wood Council conventions.</p>
+<p>This calculator is for informational and estimating purposes only. It is not engineering, architectural, electrical, or contracting advice. Verify quantities, load calculations, and code requirements with a licensed professional and your local building authority before ordering materials or starting work.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/lumber.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/lumber.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

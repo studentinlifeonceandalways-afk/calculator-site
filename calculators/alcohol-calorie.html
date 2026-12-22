@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub</title>
-  <meta name="description" content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/alcohol-calorie.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub" />
-  <meta property="og:description" content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/alcohol-calorie.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub" />
-  <meta name="twitter:description" content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub</title>
+<meta content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." name="description"/>
+<link href="https://hubcalculator.net/calculators/alcohol-calorie.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub" property="og:title"/>
+<meta content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/alcohol-calorie.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Alcohol Calorie Calculator — Calories and Standard Drinks | CalcHub" name="twitter:title"/>
+<meta content="Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,168 +104,154 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Alcohol Calorie Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Alcohol Calorie Calculator</h1>
-      <p class="intro">This calculator works out how many calories and how many US standard drinks are in a given volume of beer, wine, or spirits. Alcohol supplies about 7 calories per gram, which is more than carbohydrate or protein and close to fat. Enter the volume and either pick a drink type or supply your own ABV. The result counts ethanol calories only — it does not include sugar, mixers, or cream, which can add far more.</p>
-
-      <div class="field">
-        <label for="sex">Sex</label>
-        <select id="sex">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="drinkType">Drink type</label>
-        <select id="drinkType">
-          <option value="beer">Beer (5% ABV)</option>
-          <option value="cider">Cider (4.5% ABV)</option>
-          <option value="wine">Wine (12% ABV)</option>
-          <option value="spirits">Spirits (40% ABV)</option>
-          <option value="custom">Custom — use the ABV field</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="volume">Volume (ml)</label>
-        <input type="number" id="volume" placeholder="355" min="1" max="5000" step="1" />
-      </div>
-
-      <div class="field">
-        <label for="abv">ABV % (optional — overrides the preset)</label>
-        <input type="number" id="abv" placeholder="5" min="0.1" max="95" step="0.1" />
-      </div>
-
-      <button class="btn" data-calc="calcAlcoholCalorie">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>355 ml of 5% beer:</strong></p>
-        <ul>
-          <li>Pure ethanol: <strong>14.0 g</strong></li>
-          <li>Calories from ethanol: <strong>98 kcal</strong></li>
-          <li>US standard drinks: <strong>1.0</strong></li>
-        </ul>
-        <p>A 150 ml glass of 12% wine gives roughly 14.2 g of ethanol and 99 kcal — almost identical, because the smaller volume offsets the higher ABV.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Counts ethanol calories only. Sugar, mixers, cream, and higher-alcohol craft products can add 50–300 kcal per drink.</li>
-          <li>A calorie count does not imply any level of drinking is safe. No alcohol intake is risk-free.</li>
-          <li>The sex input is used only to display the relevant NIAAA moderate-drinking reference. The calorie formula itself does not depend on sex.</li>
-          <li>ABV labelling is not always precise. Craft beer and mixed drinks can vary by several percentage points from what is printed or poured.</li>
-          <li>Alcohol calories are not stored the way food calories are — the body prioritises ethanol metabolism and suppresses fat oxidation while it is present.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Ethanol grams = Volume(ml) × (ABV ÷ 100) × 0.789</strong></p>
-        <p><strong>Calories = Ethanol grams × 7</strong></p>
-        <p><strong>US standard drinks = Ethanol grams ÷ 14</strong></p>
-        <p>0.789 g/ml is the density of ethanol at room temperature. The NIAAA defines one US standard drink as 14 grams of pure alcohol, which corresponds to roughly 355 ml of 5% beer, 150 ml of 12% wine, or 44 ml of 40% spirits.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Why are the calories lower than the label on the bottle?</h3>
-        <p>Bottle labels include residual sugar and other carbohydrates, which this calculator does not count. It reports ethanol calories only.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What counts as moderate drinking?</h3>
-        <p>NIAAA defines moderate drinking as up to 2 standard drinks per day for men and up to 1 per day for women. These are upper limits, not targets.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Do spirits have fewer calories than beer?</h3>
-        <p>Per millilitre, spirits have far more ethanol and therefore more calories. Per standard drink, all three are similar — around 100 kcal from ethanol.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I save calories by choosing lower-ABV drinks?</h3>
-        <p>Yes. Calories scale directly with ABV and volume, so a 4% beer has about 20% fewer ethanol calories than a 5% beer of the same size.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="calorie.html">Calorie Calculator</a></li>
-          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
-          <li><a href="macro.html">Macro Calculator</a></li>
-          <li><a href="water-intake.html">Water Intake Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> National Institute on Alcohol Abuse and Alcoholism, "What Is a Standard Drink?" (NIAAA, 2021); U.S. Department of Agriculture, FoodData Central energy values for alcoholic beverages.</p>
-        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Alcohol Calorie Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Alcohol Calorie Calculator</h1>
+<p class="intro">This calculator works out how many calories and how many US standard drinks are in a given volume of beer, wine, or spirits. Alcohol supplies about 7 calories per gram, which is more than carbohydrate or protein and close to fat. Enter the volume and either pick a drink type or supply your own ABV. The result counts ethanol calories only — it does not include sugar, mixers, or cream, which can add far more.</p>
+<div class="field">
+<label for="sex">Sex</label>
+<select id="sex">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="field">
+<label for="drinkType">Drink type</label>
+<select id="drinkType">
+<option value="beer">Beer (5% ABV)</option>
+<option value="cider">Cider (4.5% ABV)</option>
+<option value="wine">Wine (12% ABV)</option>
+<option value="spirits">Spirits (40% ABV)</option>
+<option value="custom">Custom — use the ABV field</option>
+</select>
+</div>
+<div class="field">
+<label for="volume">Volume (ml)</label>
+<input id="volume" max="5000" min="1" placeholder="355" step="1" type="number"/>
+</div>
+<div class="field">
+<label for="abv">ABV % (optional — overrides the preset)</label>
+<input id="abv" max="95" min="0.1" placeholder="5" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcAlcoholCalorie">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>355 ml of 5% beer:</strong></p>
+<ul>
+<li>Pure ethanol: <strong>14.0 g</strong></li>
+<li>Calories from ethanol: <strong>98 kcal</strong></li>
+<li>US standard drinks: <strong>1.0</strong></li>
+</ul>
+<p>A 150 ml glass of 12% wine gives roughly 14.2 g of ethanol and 99 kcal — almost identical, because the smaller volume offsets the higher ABV.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Counts ethanol calories only. Sugar, mixers, cream, and higher-alcohol craft products can add 50–300 kcal per drink.</li>
+<li>A calorie count does not imply any level of drinking is safe. No alcohol intake is risk-free.</li>
+<li>The sex input is used only to display the relevant NIAAA moderate-drinking reference. The calorie formula itself does not depend on sex.</li>
+<li>ABV labelling is not always precise. Craft beer and mixed drinks can vary by several percentage points from what is printed or poured.</li>
+<li>Alcohol calories are not stored the way food calories are — the body prioritises ethanol metabolism and suppresses fat oxidation while it is present.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Ethanol grams = Volume(ml) × (ABV ÷ 100) × 0.789</strong></p>
+<p><strong>Calories = Ethanol grams × 7</strong></p>
+<p><strong>US standard drinks = Ethanol grams ÷ 14</strong></p>
+<p>0.789 g/ml is the density of ethanol at room temperature. The NIAAA defines one US standard drink as 14 grams of pure alcohol, which corresponds to roughly 355 ml of 5% beer, 150 ml of 12% wine, or 44 ml of 40% spirits.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Why are the calories lower than the label on the bottle?</h3>
+<p>Bottle labels include residual sugar and other carbohydrates, which this calculator does not count. It reports ethanol calories only.</p>
+</div>
+<div class="faq-item">
+<h3>What counts as moderate drinking?</h3>
+<p>NIAAA defines moderate drinking as up to 2 standard drinks per day for men and up to 1 per day for women. These are upper limits, not targets.</p>
+</div>
+<div class="faq-item">
+<h3>Do spirits have fewer calories than beer?</h3>
+<p>Per millilitre, spirits have far more ethanol and therefore more calories. Per standard drink, all three are similar — around 100 kcal from ethanol.</p>
+</div>
+<div class="faq-item">
+<h3>Can I save calories by choosing lower-ABV drinks?</h3>
+<p>Yes. Calories scale directly with ABV and volume, so a 4% beer has about 20% fewer ethanol calories than a 5% beer of the same size.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="calorie.html">Calorie Calculator</a> — Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier.</li>
+<li><a href="calorie-deficit.html">Calorie Deficit Calculator</a> — Find the daily calorie target that matches your chosen weekly weight-loss or weight-gain rate, based on your BMR, activity level, and a safe rate of change.</li>
+<li><a href="macro.html">Macro Calculator</a> — Split a daily calorie target into grams of protein, carbohydrate, and fat using a balanced, high-protein, low-carb, endurance, or ketogenic ratio.</li>
+<li><a href="water-intake.html">Water Intake Calculator</a> — Estimate a daily fluid target in litres from body weight, exercise minutes, and climate, based on Institute of Medicine and EFSA guidance.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> National Institute on Alcohol Abuse and Alcoholism, "What Is a Standard Drink?" (NIAAA, 2021); U.S. Department of Agriculture, FoodData Central energy values for alcoholic beverages.</p>
+<p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/alcohol-calorie.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/alcohol-calorie.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

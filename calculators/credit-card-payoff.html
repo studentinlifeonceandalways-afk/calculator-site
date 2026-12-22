@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Credit Card Payoff Calculator | CalcHub</title>
-  <meta name="description" content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/credit-card-payoff.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Credit Card Payoff Calculator | CalcHub" />
-  <meta property="og:description" content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/credit-card-payoff.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Credit Card Payoff Calculator | CalcHub" />
-  <meta name="twitter:description" content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Credit Card Payoff Calculator | CalcHub</title>
+<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." name="description"/>
+<link href="https://hubcalculator.net/calculators/credit-card-payoff.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Credit Card Payoff Calculator | CalcHub" property="og:title"/>
+<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/credit-card-payoff.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Credit Card Payoff Calculator | CalcHub" name="twitter:title"/>
+<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,147 +96,134 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html" class="active">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Credit Card Payoff</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Credit Card Payoff Calculator</h1>
-      <p class="intro">Work out how long it will take to clear a credit card balance when you pay a fixed amount each month. Enter the balance, APR, and monthly payment to see the number of months to payoff, total interest paid, and total amount repaid. The tool assumes no new charges are added and the APR stays fixed. It does not model minimum-payment rules that change as the balance drops, promotional 0% periods, or balance transfers.</p>
-
-      <div class="field">
-        <label for="balance">Card balance ($)</label>
-        <input type="number" id="balance" placeholder="5000" min="0" step="10" />
-      </div>
-      <div class="field">
-        <label for="apr">Annual interest rate / APR (%)</label>
-        <input type="number" id="apr" placeholder="22.99" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="monthlyPayment">Monthly payment ($)</label>
-        <input type="number" id="monthlyPayment" placeholder="250" min="0" step="10" />
-      </div>
-
-      <button class="btn" data-calc="calcCreditCardPayoff">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: $5,000 at 22.99% APR, paying $250/month.</strong></p>
-        <ul>
-          <li>Months to payoff: <strong>27</strong></li>
-          <li>Total interest: <strong>$1,591.80</strong></li>
-          <li>Total repaid: <strong>$6,591.80</strong></li>
-        </ul>
-        <p>Raising the payment to $400 cuts payoff to 15 months and interest to about $860.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>No new charges are added to the card after the starting balance.</li>
-          <li>APR stays fixed; no promotional 0% period or penalty rate applies.</li>
-          <li>Payment is made at the end of each month and stays the same until payoff.</li>
-          <li>If the payment is less than monthly interest, the balance never reaches zero — the calculator will report that.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Months = −ln(1 − (P × r) / M) / ln(1 + r)</strong></p>
-        <p>P = balance, r = APR ÷ 12, M = monthly payment. Total interest = M × months − P.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What if my payment is lower than the monthly interest?</h3>
-        <p>Then the balance grows instead of shrinking. The calculator will show an error asking for a higher payment.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this match my statement's minimum payment?</h3>
-        <p>No. Minimum payments are usually 1–3% of the balance and decrease over time. This tool assumes a fixed payment you choose.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How much does a 0% balance transfer help?</h3>
-        <p>A 0% promo pauses interest during the promo period, but a 3–5% transfer fee applies. This calculator does not model that.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="debt-snowball.html">Debt Snowball Calculator</a></li>
-          <li><a href="debt-avalanche.html">Debt Avalanche Calculator</a></li>
-          <li><a href="personal-loan.html">Personal Loan Calculator</a></li>
-          <li><a href="student-loan.html">Student Loan Repayment Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> CFPB — Credit Cards; Federal Reserve G.19 Consumer Credit.</p>
-        <p>This calculator is for informational purposes only and is not financial advice.</p>
-      </div>
-    </section>
-
-   
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Credit Card Payoff</span>
+</div>
+<section class="calc-page">
+<h1>Credit Card Payoff Calculator</h1>
+<p class="intro">Work out how long it will take to clear a credit card balance when you pay a fixed amount each month. Enter the balance, APR, and monthly payment to see the number of months to payoff, total interest paid, and total amount repaid. The tool assumes no new charges are added and the APR stays fixed. It does not model minimum-payment rules that change as the balance drops, promotional 0% periods, or balance transfers.</p>
+<div class="field">
+<label for="balance">Card balance ($)</label>
+<input id="balance" min="0" placeholder="5000" step="10" type="number"/>
+</div>
+<div class="field">
+<label for="apr">Annual interest rate / APR (%)</label>
+<input id="apr" min="0" placeholder="22.99" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="monthlyPayment">Monthly payment ($)</label>
+<input id="monthlyPayment" min="0" placeholder="250" step="10" type="number"/>
+</div>
+<button class="btn" data-calc="calcCreditCardPayoff">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: $5,000 at 22.99% APR, paying $250/month.</strong></p>
+<ul>
+<li>Months to payoff: <strong>27</strong></li>
+<li>Total interest: <strong>$1,591.80</strong></li>
+<li>Total repaid: <strong>$6,591.80</strong></li>
+</ul>
+<p>Raising the payment to $400 cuts payoff to 15 months and interest to about $860.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>No new charges are added to the card after the starting balance.</li>
+<li>APR stays fixed; no promotional 0% period or penalty rate applies.</li>
+<li>Payment is made at the end of each month and stays the same until payoff.</li>
+<li>If the payment is less than monthly interest, the balance never reaches zero — the calculator will report that.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Months = −ln(1 − (P × r) / M) / ln(1 + r)</strong></p>
+<p>P = balance, r = APR ÷ 12, M = monthly payment. Total interest = M × months − P.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What if my payment is lower than the monthly interest?</h3>
+<p>Then the balance grows instead of shrinking. The calculator will show an error asking for a higher payment.</p>
+</div>
+<div class="faq-item">
+<h3>Does this match my statement's minimum payment?</h3>
+<p>No. Minimum payments are usually 1–3% of the balance and decrease over time. This tool assumes a fixed payment you choose.</p>
+</div>
+<div class="faq-item">
+<h3>How much does a 0% balance transfer help?</h3>
+<p>A 0% promo pauses interest during the promo period, but a 3–5% transfer fee applies. This calculator does not model that.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="debt-snowball.html">Debt Snowball Calculator</a> — Calculate payoff order, timeline, and total interest when paying debts smallest balance first. Enter up to three debts and an extra monthly payment.</li>
+<li><a href="debt-avalanche.html">Debt Avalanche Calculator</a> — Calculate payoff order, timeline, and total interest when paying highest-interest debts first. Enter up to three debts and an extra monthly payment.</li>
+<li><a href="personal-loan.html">Personal Loan Calculator</a> — Calculate monthly payment, total interest, and total cost of a fixed-rate personal loan. Enter loan amount, APR, and term to see full repayment breakdown.</li>
+<li><a href="student-loan.html">Student Loan Repayment Calculator</a> — Calculate monthly payment, total interest, and payoff timeline for a fixed-rate student loan. Enter balance, APR, and term for a full amortization summary.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> CFPB — Credit Cards; Federal Reserve G.19 Consumer Credit.</p>
+<p>This calculator is for informational purposes only and is not financial advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/credit-card-payoff.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/credit-card-payoff.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

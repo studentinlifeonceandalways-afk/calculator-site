@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weight Converter — Metric &amp; Imperial | CalcHub</title>
-  <meta name="description" content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/weight.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Weight Converter — Metric &amp; Imperial | CalcHub" />
-  <meta property="og:description" content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/weight.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Weight Converter — Metric &amp; Imperial | CalcHub" />
-  <meta name="twitter:description" content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weight Converter — Metric &amp; Imperial | CalcHub</title>
+<meta content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." name="description"/>
+<link href="https://hubcalculator.net/calculators/weight.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Weight Converter — Metric &amp; Imperial | CalcHub" property="og:title"/>
+<meta content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/weight.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Weight Converter — Metric &amp; Imperial | CalcHub" name="twitter:title"/>
+<meta content="Convert between milligrams, grams, kilograms, tonnes, ounces, pounds and stones with exact factors. Free metric and imperial weight converter." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,168 +104,155 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html" class="active">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../converter.html">Converter</a> <span>›</span>
-      <span>Weight Converter</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Weight Converter</h1>
-      <p class="intro">Weight and mass are quoted in different units depending on where you are and what you are measuring: milligrams on a supplement label, kilograms on a shipping form, pounds on a gym plate, stones on a bathroom scale in the UK. This converter moves a single value between milligrams, grams, kilograms, tonnes, ounces, pounds and stones using the exact international avoirdupois definitions, so you can compare figures from different sources without reaching for a calculator.</p>
-
-      <div class="field">
-        <label for="weightValue">Value to convert</label>
-        <input type="number" id="weightValue" placeholder="70" min="0" step="any" />
-      </div>
-
-      <div class="field">
-        <label for="fromUnit">From unit</label>
-        <select id="fromUnit">
-          <option value="mg">Milligram (mg)</option>
-          <option value="g">Gram (g)</option>
-          <option value="kg" selected>Kilogram (kg)</option>
-          <option value="t">Metric tonne (t)</option>
-          <option value="oz">Ounce (oz)</option>
-          <option value="lb">Pound (lb)</option>
-          <option value="st">Stone (st)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="toUnit">To unit</label>
-        <select id="toUnit">
-          <option value="mg">Milligram (mg)</option>
-          <option value="g">Gram (g)</option>
-          <option value="kg">Kilogram (kg)</option>
-          <option value="t">Metric tonne (t)</option>
-          <option value="oz">Ounce (oz)</option>
-          <option value="lb" selected>Pound (lb)</option>
-          <option value="st">Stone (st)</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcWeight">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Converting 70 kilograms to pounds and stones:</strong></p>
-        <ul>
-          <li>Kilograms to pounds factor: <strong>1 kg = 2.2046226 lb</strong></li>
-          <li>Result: <strong>70 kg = 154.323584 lb</strong></li>
-          <li>Same value in stones: <strong>11.023113 st</strong></li>
-        </ul>
-        <p>Seventy kilograms is about 11 stone, the figure a UK bathroom scale would show.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Conversions use exact avoirdupois definitions: 1 oz = 28.349523125 g, 1 lb = 453.59237 g, 1 st = 14 lb = 6.35029318 kg.</li>
-          <li>The tonne used here is the metric tonne (1000 kg), not the US short ton or the UK long ton.</li>
-          <li>Results are shown to six decimal places; no rounding is applied to the underlying arithmetic.</li>
-          <li>Very large or very small values may lose precision because JavaScript uses IEEE 754 double-precision floats.</li>
-          <li>Mass and weight are treated as interchangeable, which is correct for everyday use but not for physics contexts where gravity differs.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
-        <p>Every unit is converted to kilograms first, then divided by the target unit's kilogram factor. Factors: mg 0.000001, g 0.001, kg 1, t 1000, oz 0.028349523125, lb 0.45359237, st 6.35029318.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How many pounds are in a kilogram?</h3>
-        <p>One kilogram equals 2.20462262 pounds, because one pound is defined as exactly 0.45359237 kilograms.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Is a stone always 14 pounds?</h3>
-        <p>Yes. The stone is defined as exactly 14 avoirdupois pounds, or 6.35029318 kilograms.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this handle troy ounces?</h3>
-        <p>No. The ounce here is the avoirdupois ounce used for everyday goods. Troy ounces used for precious metals are a different unit and are not included.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why does my shipping label disagree?</h3>
-        <p>Carriers often round up to the next whole pound or kilogram, which this converter does not do.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="length.html">Length Converter</a></li>
-          <li><a href="cooking-measurement.html">Cooking Measurement Converter</a></li>
-          <li><a href="luggage-size.html">Luggage Size Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> NIST Handbook 44; BIPM SI Brochure (9th edition) unit definitions.</p>
-        <p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a class="active" href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../converter.html">Converter</a> <span>›</span>
+<span>Weight Converter</span>
+</div>
+<section class="calc-page">
+<h1>Weight Converter</h1>
+<p class="intro">Weight and mass are quoted in different units depending on where you are and what you are measuring: milligrams on a supplement label, kilograms on a shipping form, pounds on a gym plate, stones on a bathroom scale in the UK. This converter moves a single value between milligrams, grams, kilograms, tonnes, ounces, pounds and stones using the exact international avoirdupois definitions, so you can compare figures from different sources without reaching for a calculator.</p>
+<div class="field">
+<label for="weightValue">Value to convert</label>
+<input id="weightValue" min="0" placeholder="70" step="any" type="number"/>
+</div>
+<div class="field">
+<label for="fromUnit">From unit</label>
+<select id="fromUnit">
+<option value="mg">Milligram (mg)</option>
+<option value="g">Gram (g)</option>
+<option selected="" value="kg">Kilogram (kg)</option>
+<option value="t">Metric tonne (t)</option>
+<option value="oz">Ounce (oz)</option>
+<option value="lb">Pound (lb)</option>
+<option value="st">Stone (st)</option>
+</select>
+</div>
+<div class="field">
+<label for="toUnit">To unit</label>
+<select id="toUnit">
+<option value="mg">Milligram (mg)</option>
+<option value="g">Gram (g)</option>
+<option value="kg">Kilogram (kg)</option>
+<option value="t">Metric tonne (t)</option>
+<option value="oz">Ounce (oz)</option>
+<option selected="" value="lb">Pound (lb)</option>
+<option value="st">Stone (st)</option>
+</select>
+</div>
+<button class="btn" data-calc="calcWeight">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Converting 70 kilograms to pounds and stones:</strong></p>
+<ul>
+<li>Kilograms to pounds factor: <strong>1 kg = 2.2046226 lb</strong></li>
+<li>Result: <strong>70 kg = 154.323584 lb</strong></li>
+<li>Same value in stones: <strong>11.023113 st</strong></li>
+</ul>
+<p>Seventy kilograms is about 11 stone, the figure a UK bathroom scale would show.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Conversions use exact avoirdupois definitions: 1 oz = 28.349523125 g, 1 lb = 453.59237 g, 1 st = 14 lb = 6.35029318 kg.</li>
+<li>The tonne used here is the metric tonne (1000 kg), not the US short ton or the UK long ton.</li>
+<li>Results are shown to six decimal places; no rounding is applied to the underlying arithmetic.</li>
+<li>Very large or very small values may lose precision because JavaScript uses IEEE 754 double-precision floats.</li>
+<li>Mass and weight are treated as interchangeable, which is correct for everyday use but not for physics contexts where gravity differs.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>result = value × factor<sub>from</sub> ÷ factor<sub>to</sub></strong></p>
+<p>Every unit is converted to kilograms first, then divided by the target unit's kilogram factor. Factors: mg 0.000001, g 0.001, kg 1, t 1000, oz 0.028349523125, lb 0.45359237, st 6.35029318.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How many pounds are in a kilogram?</h3>
+<p>One kilogram equals 2.20462262 pounds, because one pound is defined as exactly 0.45359237 kilograms.</p>
+</div>
+<div class="faq-item">
+<h3>Is a stone always 14 pounds?</h3>
+<p>Yes. The stone is defined as exactly 14 avoirdupois pounds, or 6.35029318 kilograms.</p>
+</div>
+<div class="faq-item">
+<h3>Does this handle troy ounces?</h3>
+<p>No. The ounce here is the avoirdupois ounce used for everyday goods. Troy ounces used for precious metals are a different unit and are not included.</p>
+</div>
+<div class="faq-item">
+<h3>Why does my shipping label disagree?</h3>
+<p>Carriers often round up to the next whole pound or kilogram, which this converter does not do.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="length.html">Length Converter</a> — Convert between millimetres, centimetres, metres, kilometres, inches, feet, yards and miles using exact international definitions. Fast, free length converter.</li>
+<li><a href="cooking-measurement.html">Cooking Measurement Converter</a> — Convert cups, tablespoons, teaspoons, fluid ounces, millilitres and litres, or ounces, pounds, grams and kilograms. Density for volume to weight.</li>
+<li><a href="luggage-size.html">Luggage Size Calculator</a> — Check whether a bag fits a carry-on linear size limit. Enter length, width and height in cm or inches and compare against your airline's limit.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> NIST Handbook 44; BIPM SI Brochure (9th edition) unit definitions.</p>
+<p>This calculator is for informational and educational purposes only. It is not financial, travel, or vehicle-maintenance advice. Verify conversion factors, fuel prices, electricity rates, and travel costs with current authoritative sources before relying on the result.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/weight.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/weight.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

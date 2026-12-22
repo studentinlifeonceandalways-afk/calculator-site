@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Customer Acquisition Cost Calculator | CalcHub</title>
-  <meta name="description" content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/cac.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Customer Acquisition Cost Calculator | CalcHub" />
-  <meta property="og:description" content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/cac.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Customer Acquisition Cost Calculator | CalcHub" />
-  <meta name="twitter:description" content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Acquisition Cost Calculator | CalcHub</title>
+<meta content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." name="description"/>
+<link href="https://hubcalculator.net/calculators/cac.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Customer Acquisition Cost Calculator | CalcHub" property="og:title"/>
+<meta content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/cac.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Customer Acquisition Cost Calculator | CalcHub" name="twitter:title"/>
+<meta content="Calculate customer acquisition cost (CAC) from total sales and marketing spend divided by new customers acquired. Blended and paid CAC for SaaS and e-commerce." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,140 +96,129 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html" class="active">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../business.html">Business</a> <span>›</span>
-      <span>Customer Acquisition Cost Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Customer Acquisition Cost Calculator</h1>
-      <p class="intro">Customer acquisition cost (CAC) is the average amount you spend to win one new customer. This calculator divides your total sales and marketing spend over a period by the number of new customers acquired in that same period. It produces blended CAC — which includes all spend, not just paid ads — and works for SaaS, e-commerce, and service businesses. It does not split organic vs. paid customers or attribute spend to specific channels.</p>
-
-      <div class="field">
-        <label for="spend">Total sales &amp; marketing spend ($)</label>
-        <input type="number" id="spend" placeholder="50000" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="newCustomers">New customers acquired</label>
-        <input type="number" id="newCustomers" placeholder="250" min="1" step="1" />
-      </div>
-
-      <button class="btn" data-calc="calcCac">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>$50,000 in spend and 250 new customers:</strong></p>
-        <ul>
-          <li>Blended CAC: <strong>$200.00</strong></li>
-        </ul>
-        <p>If the average customer is worth $600 in gross profit, the LTV:CAC ratio is 3:1 — generally considered healthy.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>This is blended CAC: it includes organic and paid customers together. For paid-only CAC, enter only paid ad spend and paid-attributed customers.</li>
-          <li>Spend should include salaries, tools, <a href="agency-hourly-rate.html">agency</a> fees, and ad spend — not just media budget.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Period alignment matters: use spend and customer counts from the same month or quarter.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>CAC = Total sales &amp; marketing spend ÷ New customers acquired</strong></p>
-        <p>Both inputs should cover the same measurement period. CAC is usually reported per month, quarter, or year.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What counts as a new customer?</h3>
-        <p>A first-time purchaser or first-time paying subscriber in the period. Reactivated customers and upsells should not be counted as new.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why is blended CAC usually higher than paid CAC?</h3>
-        <p>Because it includes salaries, tools, brand spend, and organic team costs in the numerator. Paid CAC isolates media spend only.</p>
-      </div>
-      <div class="faq-item">
-        <h3>What's a good CAC?</h3>
-        <p>There's no universal number — it depends on LTV. A common SaaS benchmark is LTV:CAC of 3:1 or higher, with payback under 12 months.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="ltv.html">Customer Lifetime Value Calculator</a></li>
-          <li><a href="churn.html">Churn Rate Calculator</a></li>
-          <li><a href="mrr-arr.html">MRR / ARR Calculator</a></li>
-          <li><a href="saas-quick-ratio.html">SaaS Quick Ratio Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> SaaS Capital; David Skok, "SaaS Metrics 2.0."</p>
-        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a class="active" href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../business.html">Business</a> <span>›</span>
+<span>Customer Acquisition Cost Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Customer Acquisition Cost Calculator</h1>
+<p class="intro">Customer acquisition cost (CAC) is the average amount you spend to win one new customer. This calculator divides your total sales and marketing spend over a period by the number of new customers acquired in that same period. It produces blended CAC — which includes all spend, not just paid ads — and works for SaaS, e-commerce, and service businesses. It does not split organic vs. paid customers or attribute spend to specific channels.</p>
+<div class="field">
+<label for="spend">Total sales &amp; marketing spend ($)</label>
+<input id="spend" min="0" placeholder="50000" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="newCustomers">New customers acquired</label>
+<input id="newCustomers" min="1" placeholder="250" step="1" type="number"/>
+</div>
+<button class="btn" data-calc="calcCac">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>$50,000 in spend and 250 new customers:</strong></p>
+<ul>
+<li>Blended CAC: <strong>$200.00</strong></li>
+</ul>
+<p>If the average customer is worth $600 in gross profit, the LTV:CAC ratio is 3:1 — generally considered healthy.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>This is blended CAC: it includes organic and paid customers together. For paid-only CAC, enter only paid ad spend and paid-attributed customers.</li>
+<li>Spend should include salaries, tools, <a href="agency-hourly-rate.html">agency</a> fees, and ad spend — not just media budget.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Period alignment matters: use spend and customer counts from the same month or quarter.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>CAC = Total sales &amp; marketing spend ÷ New customers acquired</strong></p>
+<p>Both inputs should cover the same measurement period. CAC is usually reported per month, quarter, or year.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What counts as a new customer?</h3>
+<p>A first-time purchaser or first-time paying subscriber in the period. Reactivated customers and upsells should not be counted as new.</p>
+</div>
+<div class="faq-item">
+<h3>Why is blended CAC usually higher than paid CAC?</h3>
+<p>Because it includes salaries, tools, brand spend, and organic team costs in the numerator. Paid CAC isolates media spend only.</p>
+</div>
+<div class="faq-item">
+<h3>What's a good CAC?</h3>
+<p>There's no universal number — it depends on LTV. A common SaaS benchmark is LTV:CAC of 3:1 or higher, with payback under 12 months.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="ltv.html">Customer Lifetime Value Calculator</a> — Calculate customer lifetime value (LTV) from average order value, purchase frequency, customer lifespan, and gross margin. Revenue LTV and net LTV for SaaS and retail.</li>
+<li><a href="churn.html">Churn Rate Calculator</a> — Calculate monthly and annual customer churn rate from customers at the start of the period and customers lost. Customer churn, not revenue churn.</li>
+<li><a href="mrr-arr.html">MRR / ARR Calculator</a> — Calculate monthly recurring revenue (MRR) and annual recurring revenue (ARR) from subscriber count and average revenue per account. Supports monthly or annual ARPA input.</li>
+<li><a href="saas-quick-ratio.html">SaaS Quick Ratio Calculator</a> — Calculate the SaaS Quick Ratio from new and expansion MRR versus churned and contraction MRR. A growth-efficiency benchmark for subscription businesses.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> SaaS Capital; David Skok, "SaaS Metrics 2.0."</p>
+<p>This calculator is for informational purposes only and is not financial or business advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/cac.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/cac.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

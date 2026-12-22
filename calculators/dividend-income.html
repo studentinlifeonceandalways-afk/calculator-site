@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dividend Income Calculator | CalcHub</title>
-  <meta name="description" content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/dividend-income.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Dividend Income Calculator | CalcHub" />
-  <meta property="og:description" content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/dividend-income.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Dividend Income Calculator | CalcHub" />
-  <meta name="twitter:description" content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dividend Income Calculator | CalcHub</title>
+<meta content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." name="description"/>
+<link href="https://hubcalculator.net/calculators/dividend-income.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Dividend Income Calculator | CalcHub" property="og:title"/>
+<meta content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/dividend-income.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Dividend Income Calculator | CalcHub" name="twitter:title"/>
+<meta content="Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,125 +96,115 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="container">
-    <a href="../index.html" class="logo">CalcHub</a>
-    <nav>
-      <a href="../finance.html" class="active">Finance</a>
-      <a href="../health.html">Health</a>
-      <a href="../business.html">Business</a>
-      <a href="../realestate.html">Real Estate</a>
-      <a href="../construction.html">Construction</a>
-      <a href="../math.html">Math</a>
-      <a href="../date.html">Date</a>
-      <a href="../converter.html">Converter</a>
-      <a href="../food.html">Food</a>
-    </nav>
-  </div></header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Dividend Income</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Dividend Income Calculator</h1>
-      <p class="intro">Estimate the cash flow from a dividend-paying stock position. Enter your share count, the annual dividend per share, and the current share price to see annual income, quarterly and monthly equivalents, and the dividend yield. The calculator assumes the dividend stays flat — it does not model dividend growth, DRIP reinvestment, special dividends, or taxes. Use it as a planning tool for income-focused portfolios.</p>
-
-      <div class="field"><label for="shares">Number of shares</label>
-        <input type="number" id="shares" placeholder="500" min="0" step="1" /></div>
-      <div class="field"><label for="dividendPerShare">Annual dividend per share ($)</label>
-        <input type="number" id="dividendPerShare" placeholder="2.40" min="0" step="0.01" /></div>
-      <div class="field"><label for="pricePerShare">Current price per share ($)</label>
-        <input type="number" id="pricePerShare" placeholder="60" min="0" step="0.01" /></div>
-
-      <button class="btn" data-calc="calcDividendIncome">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: 500 shares, $2.40 annual dividend, $60 price.</strong></p>
-        <ul>
-          <li>Annual dividend income: <strong>$1,200</strong></li>
-          <li>Quarterly / monthly: <strong>$300 / $100</strong></li>
-          <li>Dividend yield: <strong>4.00%</strong></li>
-        </ul>
-        <p>Position value is $30,000 — the yield is what makes income comparable across stocks.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box"><ul>
-        <li>Dividend per share stays flat; no growth, cuts, or special dividends.</li>
-        <li>No reinvestment (DRIP) — the model shows cash in hand, not total return.</li>
-        <li>Taxes on qualified vs ordinary dividends are not modeled.</li>
-        <li>Quarterly/monthly figures assume an even spread of a stable annual dividend.</li>
-      </ul></div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Annual income = shares × annual dividend per share</strong></p>
-        <p><strong>Yield = annual dividend per share ÷ price per share × 100%</strong></p>
-        <p>Quarterly = annual ÷ 4, monthly = annual ÷ 12.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item"><h3>What's a good dividend yield?</h3>
-        <p>2–4% is typical for stable large-caps. Above 6% often signals risk or an unsustainable payout ratio. Compare yield against the company's sector, not just the market.</p></div>
-      <div class="faq-item"><h3>Should I reinvest dividends?</h3>
-        <p>Reinvesting (DRIP) compounds returns and is standard for growth. Reinvesting is not modeled here — this tool shows cash flow, not total return.</p></div>
-      <div class="faq-item"><h3>Are dividends taxed?</h3>
-        <p>Yes. Qualified dividends are taxed at long-term capital gains rates; ordinary dividends at <a href="income-tax.html">income tax</a> rates. Foreign dividends may face withholding tax.</p></div>
-
-      <div class="related"><h2>Related calculators</h2><ul>
-        <li><a href="investment-return.html">Investment Return Calculator</a></li>
-        <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
-        <li><a href="crypto-profit.html">Crypto Profit Calculator</a></li>
-        <li><a href="retirement-savings.html">Retirement Savings Calculator</a></li>
-      </ul></div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> SEC Investor.gov — Dividends; FINRA — Dividend Investing.</p>
-        <p>This calculator is for informational purposes only and is not investment advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header"><div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Dividend Income</span>
+</div>
+<section class="calc-page">
+<h1>Dividend Income Calculator</h1>
+<p class="intro">Estimate the cash flow from a dividend-paying stock position. Enter your share count, the annual dividend per share, and the current share price to see annual income, quarterly and monthly equivalents, and the dividend yield. The calculator assumes the dividend stays flat — it does not model dividend growth, DRIP reinvestment, special dividends, or taxes. Use it as a planning tool for income-focused portfolios.</p>
+<div class="field"><label for="shares">Number of shares</label>
+<input id="shares" min="0" placeholder="500" step="1" type="number"/></div>
+<div class="field"><label for="dividendPerShare">Annual dividend per share ($)</label>
+<input id="dividendPerShare" min="0" placeholder="2.40" step="0.01" type="number"/></div>
+<div class="field"><label for="pricePerShare">Current price per share ($)</label>
+<input id="pricePerShare" min="0" placeholder="60" step="0.01" type="number"/></div>
+<button class="btn" data-calc="calcDividendIncome">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: 500 shares, $2.40 annual dividend, $60 price.</strong></p>
+<ul>
+<li>Annual dividend income: <strong>$1,200</strong></li>
+<li>Quarterly / monthly: <strong>$300 / $100</strong></li>
+<li>Dividend yield: <strong>4.00%</strong></li>
+</ul>
+<p>Position value is $30,000 — the yield is what makes income comparable across stocks.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box"><ul>
+<li>Dividend per share stays flat; no growth, cuts, or special dividends.</li>
+<li>No reinvestment (DRIP) — the model shows cash in hand, not total return.</li>
+<li>Taxes on qualified vs ordinary dividends are not modeled.</li>
+<li>Quarterly/monthly figures assume an even spread of a stable annual dividend.</li>
+</ul></div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Annual income = shares × annual dividend per share</strong></p>
+<p><strong>Yield = annual dividend per share ÷ price per share × 100%</strong></p>
+<p>Quarterly = annual ÷ 4, monthly = annual ÷ 12.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>What's a good dividend yield?</h3>
+<p>2–4% is typical for stable large-caps. Above 6% often signals risk or an unsustainable payout ratio. Compare yield against the company's sector, not just the market.</p></div>
+<div class="faq-item"><h3>Should I reinvest dividends?</h3>
+<p>Reinvesting (DRIP) compounds returns and is standard for growth. Reinvesting is not modeled here — this tool shows cash flow, not total return.</p></div>
+<div class="faq-item"><h3>Are dividends taxed?</h3>
+<p>Yes. Qualified dividends are taxed at long-term capital gains rates; ordinary dividends at <a href="income-tax.html">income tax</a> rates. Foreign dividends may face withholding tax.</p></div>
+<div class="related"><h2>Related calculators</h2><ul>
+<li><a href="investment-return.html">Investment Return Calculator</a> — Calculate total and annualized return on an investment from its initial and final value. Enter the holding period in years to see CAGR and percentage gain.</li>
+<li><a href="compound-interest.html">Compound Interest Calculator</a> — Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs.</li>
+<li><a href="crypto-profit.html">Crypto Profit Calculator</a> — Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live.</li>
+<li><a href="retirement-savings.html">Retirement Savings Calculator</a> — Project your retirement nest egg from current savings, monthly contributions, expected return, and years to retirement. See total contributions vs growth.</li>
+</ul></div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> SEC Investor.gov — Dividends; FINRA — Dividend Investing.</p>
+<p>This calculator is for informational purposes only and is not investment advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div></footer>
-  <script src="../js/common.js"></script>
-  <script src="../js/dividend-income.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div></footer>
+<script src="../js/common.js"></script>
+<script src="../js/dividend-income.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

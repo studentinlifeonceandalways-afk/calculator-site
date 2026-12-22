@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hourly to Salary Calculator | CalcHub</title>
-  <meta name="description" content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/hourly-to-salary.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Hourly to Salary Calculator | CalcHub" />
-  <meta property="og:description" content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/hourly-to-salary.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Hourly to Salary Calculator | CalcHub" />
-  <meta name="twitter:description" content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hourly to Salary Calculator | CalcHub</title>
+<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." name="description"/>
+<link href="https://hubcalculator.net/calculators/hourly-to-salary.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Hourly to Salary Calculator | CalcHub" property="og:title"/>
+<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/hourly-to-salary.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Hourly to Salary Calculator | CalcHub" name="twitter:title"/>
+<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,124 +96,114 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="container">
-    <a href="../index.html" class="logo">CalcHub</a>
-    <nav>
-      <a href="../finance.html" class="active">Finance</a>
-      <a href="../health.html">Health</a>
-      <a href="../business.html">Business</a>
-      <a href="../realestate.html">Real Estate</a>
-      <a href="../construction.html">Construction</a>
-      <a href="../math.html">Math</a>
-      <a href="../date.html">Date</a>
-      <a href="../converter.html">Converter</a>
-      <a href="../food.html">Food</a>
-    </nav>
-  </div></header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Hourly to Salary</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Hourly to Salary Calculator</h1>
-      <p class="intro">Convert an hourly wage into annual, monthly, and weekly salary. Enter your hourly rate, average hours per week, and weeks worked per year (default 52). The result is gross pay before taxes and benefits. Use it to compare an hourly offer against a salaried one, or to estimate annual income from gig work. It does not include overtime, bonuses, or unpaid time off unless you lower the weeks-per-year input to reflect them.</p>
-
-      <div class="field"><label for="hourly">Hourly rate ($)</label>
-        <input type="number" id="hourly" placeholder="25" min="0" step="0.01" /></div>
-      <div class="field"><label for="hours">Hours per week</label>
-        <input type="number" id="hours" placeholder="40" min="0" step="0.5" /></div>
-      <div class="field"><label for="weeks">Weeks per year</label>
-        <input type="number" id="weeks" placeholder="52" min="1" max="52" step="1" /></div>
-
-      <button class="btn" data-calc="calcHourlyToSalary">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: $25/hour, 40 hours/week, 52 weeks.</strong></p>
-        <ul>
-          <li>Annual salary: <strong>$52,000</strong></li>
-          <li>Monthly: <strong>$4,333.33</strong></li>
-          <li>Weekly: <strong>$1,000</strong></li>
-        </ul>
-        <p>At 50 weeks (2 unpaid weeks off), annual drops to $50,000.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box"><ul>
-        <li>Gross pay only — taxes and deductions not applied.</li>
-        <li>Assumes steady hours every week; real hourly work often varies.</li>
-        <li>No overtime premium, bonuses, or tips included.</li>
-        <li>Uses 52 as default; lower it for unpaid vacation or holiday gaps.</li>
-      </ul></div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Annual = hourly × hours per week × weeks per year</strong></p>
-        <p><strong>Monthly = annual ÷ 12</strong></p>
-        <p><strong>Weekly = hourly × hours per week</strong></p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item"><h3>Is 2,080 hours the standard work year?</h3>
-        <p>Yes — 40 × 52 = 2,080. Many payroll systems use this figure. If you take unpaid time off, use actual weeks to get a realistic number.</p></div>
-      <div class="faq-item"><h3>Should I use 52 or 50 weeks?</h3>
-        <p>52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right.</p></div>
-      <div class="faq-item"><h3>Does this include overtime?</h3>
-        <p>No. Add overtime hours to your weekly hours only if they're predictable, or use the Overtime Pay Calculator for a more precise picture.</p></div>
-
-      <div class="related"><h2>Related calculators</h2><ul>
-        <li><a href="salary-to-hourly.html">Salary to Hourly Calculator</a></li>
-        <li><a href="overtime-pay.html">Overtime Pay Calculator</a></li>
-        <li><a href="paycheck.html">Paycheck Calculator</a></li>
-        <li><a href="freelance-rate.html">Freelance Rate Calculator</a></li>
-      </ul></div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> U.S. Department of Labor — Wage and Hour Division; IRS — Payroll.</p>
-        <p>This calculator is for informational purposes only and is not financial advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header"><div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Hourly to Salary</span>
+</div>
+<section class="calc-page">
+<h1>Hourly to Salary Calculator</h1>
+<p class="intro">Convert an hourly wage into annual, monthly, and weekly salary. Enter your hourly rate, average hours per week, and weeks worked per year (default 52). The result is gross pay before taxes and benefits. Use it to compare an hourly offer against a salaried one, or to estimate annual income from gig work. It does not include overtime, bonuses, or unpaid time off unless you lower the weeks-per-year input to reflect them.</p>
+<div class="field"><label for="hourly">Hourly rate ($)</label>
+<input id="hourly" min="0" placeholder="25" step="0.01" type="number"/></div>
+<div class="field"><label for="hours">Hours per week</label>
+<input id="hours" min="0" placeholder="40" step="0.5" type="number"/></div>
+<div class="field"><label for="weeks">Weeks per year</label>
+<input id="weeks" max="52" min="1" placeholder="52" step="1" type="number"/></div>
+<button class="btn" data-calc="calcHourlyToSalary">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: $25/hour, 40 hours/week, 52 weeks.</strong></p>
+<ul>
+<li>Annual salary: <strong>$52,000</strong></li>
+<li>Monthly: <strong>$4,333.33</strong></li>
+<li>Weekly: <strong>$1,000</strong></li>
+</ul>
+<p>At 50 weeks (2 unpaid weeks off), annual drops to $50,000.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box"><ul>
+<li>Gross pay only — taxes and deductions not applied.</li>
+<li>Assumes steady hours every week; real hourly work often varies.</li>
+<li>No overtime premium, bonuses, or tips included.</li>
+<li>Uses 52 as default; lower it for unpaid vacation or holiday gaps.</li>
+</ul></div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Annual = hourly × hours per week × weeks per year</strong></p>
+<p><strong>Monthly = annual ÷ 12</strong></p>
+<p><strong>Weekly = hourly × hours per week</strong></p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>Is 2,080 hours the standard work year?</h3>
+<p>Yes — 40 × 52 = 2,080. Many payroll systems use this figure. If you take unpaid time off, use actual weeks to get a realistic number.</p></div>
+<div class="faq-item"><h3>Should I use 52 or 50 weeks?</h3>
+<p>52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right.</p></div>
+<div class="faq-item"><h3>Does this include overtime?</h3>
+<p>No. Add overtime hours to your weekly hours only if they're predictable, or use the Overtime Pay Calculator for a more precise picture.</p></div>
+<div class="related"><h2>Related calculators</h2><ul>
+<li><a href="salary-to-hourly.html">Salary to Hourly Calculator</a> — Convert an annual salary to an equivalent hourly rate based on hours per week and weeks worked per year. Compare salaried vs hourly pay quickly.</li>
+<li><a href="overtime-pay.html">Overtime Pay Calculator</a> — Calculate weekly and annual pay including overtime at 1.5×, 2×, or a custom multiplier. Enter hourly rate, regular hours, and overtime hours.</li>
+<li><a href="paycheck.html">Paycheck Calculator</a> — Estimate take-home pay from gross salary after federal, state, and FICA taxes plus pre-tax deductions. See net pay per paycheck, monthly, and annually.</li>
+<li><a href="freelance-rate.html">Freelance Rate Calculator</a> — Calculate the hourly rate a freelancer needs to earn a target take-home income. Accounts for billable hours, business expenses, and self-employment taxes.</li>
+</ul></div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> U.S. Department of Labor — Wage and Hour Division; IRS — Payroll.</p>
+<p>This calculator is for informational purposes only and is not financial advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div></footer>
-  <script src="../js/common.js"></script>
-  <script src="../js/hourly-to-salary.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div></footer>
+<script src="../js/common.js"></script>
+<script src="../js/hourly-to-salary.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub</title>
-  <meta name="description" content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/sleep.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub" />
-  <meta property="og:description" content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/sleep.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub" />
-  <meta name="twitter:description" content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub</title>
+<meta content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." name="description"/>
+<link href="https://hubcalculator.net/calculators/sleep.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub" property="og:title"/>
+<meta content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/sleep.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Sleep Calculator — Bedtime and Wake Time by Sleep Cycle | CalcHub" name="twitter:title"/>
+<meta content="Find recommended bedtimes or wake times based on 90-minute sleep cycles plus 15 minutes to fall asleep. Align your alarm with the end of a cycle." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -104,151 +104,139 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Sleep Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Sleep Calculator</h1>
-      <p class="intro">This calculator suggests bedtimes or wake times that line up with the end of a 90-minute sleep cycle, so your alarm is less likely to interrupt deep sleep. If you know what time you need to wake up, it works backwards; if you know when you are going to bed, it works forwards. It adds 15 minutes to fall asleep. The 90-minute cycle is a useful convention, not a measured property of your own sleep.</p>
-
-      <div class="field">
-        <label for="mode">I want to calculate</label>
-        <select id="mode">
-          <option value="wake">Bedtimes, given a wake-up time</option>
-          <option value="bed">Wake times, given a bedtime</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="sleepTime">Time</label>
-        <input type="time" id="sleepTime" />
-      </div>
-
-      <button class="btn" data-calc="calcSleep">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>You need to wake at 06:30:</strong></p>
-        <ul>
-          <li>6 cycles (9 h sleep): bedtime <strong>21:15</strong></li>
-          <li>5 cycles (7.5 h sleep): bedtime <strong>22:45</strong></li>
-          <li>4 cycles (6 h sleep): bedtime <strong>00:15</strong></li>
-        </ul>
-        <p>Five cycles is the usual recommendation for adults, matching the 7–9 hour range most sleep guidelines recommend.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>The 90-minute cycle is a heuristic average. Individual cycles range from about 70 to 110 minutes and lengthen across the night.</li>
-          <li>Assumes 15 minutes to fall asleep. If you usually take longer, add the difference to every suggested bedtime.</li>
-          <li>Does not account for sleep disorders. Persistent insomnia, snoring with pauses, or daytime sleepiness warrant a clinical assessment.</li>
-          <li>Timing is only one part of sleep health. Consistency, light exposure, and caffeine intake matter as much as the clock.</li>
-          <li>Only the time you enter is used. Nothing is stored or transmitted.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Bedtime mode: Wake time − (cycles × 90 min) − 15 min</strong></p>
-        <p><strong>Wake mode: Bedtime + 15 min + (cycles × 90 min)</strong></p>
-        <p>Four, five, and six cycles are shown, corresponding to 6, 7.5, and 9 hours of actual sleep. The 15-minute offset represents average sleep-onset latency and is added in the direction of sleep.</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>How many sleep cycles do I need?</h3>
-        <p>Most adults need five to six cycles per night, roughly 7.5 to 9 hours. Consistently getting fewer than five is associated with worse health outcomes.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Why do I feel groggy even after 8 hours?</h3>
-        <p>Waking in the middle of deep sleep causes sleep inertia. Aligning the alarm with the end of a cycle reduces, but does not eliminate, that effect.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does the calculator account for naps?</h3>
-        <p>No. Naps of 20 minutes or 90 minutes are useful for different reasons, but this tool is designed around a single overnight sleep period.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should I use this if I have insomnia?</h3>
-        <p>No. Sleep timing calculators can reinforce anxiety about sleep in people with insomnia. Cognitive behavioural therapy for insomnia (CBT-I) is the first-line treatment.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="heart-rate-zone.html">Heart Rate Zone Calculator</a></li>
-          <li><a href="bmr.html">BMR Calculator</a></li>
-          <li><a href="calorie-deficit.html">Calorie Deficit Calculator</a></li>
-          <li><a href="alcohol-calorie.html">Alcohol Calorie Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> 90-minute sleep-cycle convention as described in the American Academy of Sleep Medicine's patient education materials; National Sleep Foundation sleep duration recommendations (Hirshkowitz et al., 2015). The cycle length used here is a heuristic, not a measured value.</p>
-        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Sleep Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Sleep Calculator</h1>
+<p class="intro">This calculator suggests bedtimes or wake times that line up with the end of a 90-minute sleep cycle, so your alarm is less likely to interrupt deep sleep. If you know what time you need to wake up, it works backwards; if you know when you are going to bed, it works forwards. It adds 15 minutes to fall asleep. The 90-minute cycle is a useful convention, not a measured property of your own sleep.</p>
+<div class="field">
+<label for="mode">I want to calculate</label>
+<select id="mode">
+<option value="wake">Bedtimes, given a wake-up time</option>
+<option value="bed">Wake times, given a bedtime</option>
+</select>
+</div>
+<div class="field">
+<label for="sleepTime">Time</label>
+<input id="sleepTime" type="time"/>
+</div>
+<button class="btn" data-calc="calcSleep">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>You need to wake at 06:30:</strong></p>
+<ul>
+<li>6 cycles (9 h sleep): bedtime <strong>21:15</strong></li>
+<li>5 cycles (7.5 h sleep): bedtime <strong>22:45</strong></li>
+<li>4 cycles (6 h sleep): bedtime <strong>00:15</strong></li>
+</ul>
+<p>Five cycles is the usual recommendation for adults, matching the 7–9 hour range most sleep guidelines recommend.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>The 90-minute cycle is a heuristic average. Individual cycles range from about 70 to 110 minutes and lengthen across the night.</li>
+<li>Assumes 15 minutes to fall asleep. If you usually take longer, add the difference to every suggested bedtime.</li>
+<li>Does not account for sleep disorders. Persistent insomnia, snoring with pauses, or daytime sleepiness warrant a clinical assessment.</li>
+<li>Timing is only one part of sleep health. Consistency, light exposure, and caffeine intake matter as much as the clock.</li>
+<li>Only the time you enter is used. Nothing is stored or transmitted.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Bedtime mode: Wake time − (cycles × 90 min) − 15 min</strong></p>
+<p><strong>Wake mode: Bedtime + 15 min + (cycles × 90 min)</strong></p>
+<p>Four, five, and six cycles are shown, corresponding to 6, 7.5, and 9 hours of actual sleep. The 15-minute offset represents average sleep-onset latency and is added in the direction of sleep.</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>How many sleep cycles do I need?</h3>
+<p>Most adults need five to six cycles per night, roughly 7.5 to 9 hours. Consistently getting fewer than five is associated with worse health outcomes.</p>
+</div>
+<div class="faq-item">
+<h3>Why do I feel groggy even after 8 hours?</h3>
+<p>Waking in the middle of deep sleep causes sleep inertia. Aligning the alarm with the end of a cycle reduces, but does not eliminate, that effect.</p>
+</div>
+<div class="faq-item">
+<h3>Does the calculator account for naps?</h3>
+<p>No. Naps of 20 minutes or 90 minutes are useful for different reasons, but this tool is designed around a single overnight sleep period.</p>
+</div>
+<div class="faq-item">
+<h3>Should I use this if I have insomnia?</h3>
+<p>No. Sleep timing calculators can reinforce anxiety about sleep in people with insomnia. Cognitive behavioural therapy for insomnia (CBT-I) is the first-line treatment.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="heart-rate-zone.html">Heart Rate Zone Calculator</a> — Calculate training zones Z1 through Z5 in beats per minute from your age, using either the 220-minus-age estimate or the Tanaka formula.</li>
+<li><a href="bmr.html">BMR Calculator</a> — Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest.</li>
+<li><a href="calorie-deficit.html">Calorie Deficit Calculator</a> — Find the daily calorie target that matches your chosen weekly weight-loss or weight-gain rate, based on your BMR, activity level, and a safe rate of change.</li>
+<li><a href="alcohol-calorie.html">Alcohol Calorie Calculator</a> — Work out the calories and US standard drinks in a beer, wine, or spirit from its volume and ABV, using the NIAAA standard drink definition.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> 90-minute sleep-cycle convention as described in the American Academy of Sleep Medicine's patient education materials; National Sleep Foundation sleep duration recommendations (Hirshkowitz et al., 2015). The cycle length used here is a heuristic, not a measured value.</p>
+<p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/sleep.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/sleep.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

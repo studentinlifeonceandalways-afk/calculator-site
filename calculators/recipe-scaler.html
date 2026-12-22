@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Recipe Scaler — Scale Ingredient Quantities | CalcHub</title>
-  <meta name="description" content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/recipe-scaler.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Recipe Scaler — Scale Ingredient Quantities | CalcHub" />
-  <meta property="og:description" content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/recipe-scaler.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Recipe Scaler — Scale Ingredient Quantities | CalcHub" />
-  <meta name="twitter:description" content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recipe Scaler — Scale Ingredient Quantities | CalcHub</title>
+<meta content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." name="description"/>
+<link href="https://hubcalculator.net/calculators/recipe-scaler.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Recipe Scaler — Scale Ingredient Quantities | CalcHub" property="og:title"/>
+<meta content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/recipe-scaler.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Recipe Scaler — Scale Ingredient Quantities | CalcHub" name="twitter:title"/>
+<meta content="Free recipe scaler. Scale ingredient quantities up or down based on original and new serving sizes." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,146 +96,135 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html" class="active">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../food.html">Food</a> <span>›</span>
-      <span>Recipe Scaler</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Recipe Scaler</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a class="active" href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../food.html">Food</a> <span>›</span>
+<span>Recipe Scaler</span>
+</div>
+<section class="calc-page">
+<h1>Recipe Scaler</h1>
+<p class="intro">
         Use this recipe scaler to adjust an ingredient quantity when you change the number of servings
         a recipe makes. Enter the original quantity, the original serving count, and the new serving
         count. The calculator returns the scaled quantity and the scale factor.
       </p>
-
-      <div class="field">
-        <label for="qty">Original quantity</label>
-        <input type="number" id="qty" placeholder="2" step="0.01" min="0" />
-      </div>
-      <div class="field">
-        <label for="origServ">Original servings</label>
-        <input type="number" id="origServ" placeholder="4" step="0.1" min="0" />
-      </div>
-      <div class="field">
-        <label for="newServ">New servings</label>
-        <input type="number" id="newServ" placeholder="6" step="0.1" min="0" />
-      </div>
-
-      <button class="btn" data-calc="calcRecipe">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>2 cups for 4 servings, scaled to 6 servings:</strong></p>
-        <ul>
-          <li>Scale factor: <strong>1.5×</strong></li>
-          <li>New quantity: <strong>3 cups</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Assumes the recipe scales linearly</li>
-          <li>Does not adjust for evaporation, pan size, or leavening</li>
-          <li>Does not handle unit conversion</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Scale factor</strong> = New servings ÷ Original servings</p>
-        <p><strong>New quantity</strong> = Original quantity × Scale factor</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>Do all ingredients scale the same way?</h3>
-        <p>No. Salt, spices, leavening agents, and alcohol often need less than a linear scale-up.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Can I scale a recipe down?</h3>
-        <p>Yes. Enter a new serving count smaller than the original and the scale factor will be below 1.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does this convert cups to grams?</h3>
-        <p>No. This scales the number only. Use the Unit Converter for unit conversion.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-          <li><a href="profit-margin.html">Profit Margin Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Standard culinary scaling ratios.</p>
-        <p>This calculator is for informational purposes only.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<div class="field">
+<label for="qty">Original quantity</label>
+<input id="qty" min="0" placeholder="2" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="origServ">Original servings</label>
+<input id="origServ" min="0" placeholder="4" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="newServ">New servings</label>
+<input id="newServ" min="0" placeholder="6" step="0.1" type="number"/>
+</div>
+<button class="btn" data-calc="calcRecipe">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>2 cups for 4 servings, scaled to 6 servings:</strong></p>
+<ul>
+<li>Scale factor: <strong>1.5×</strong></li>
+<li>New quantity: <strong>3 cups</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Assumes the recipe scales linearly</li>
+<li>Does not adjust for evaporation, pan size, or leavening</li>
+<li>Does not handle unit conversion</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Scale factor</strong> = New servings ÷ Original servings</p>
+<p><strong>New quantity</strong> = Original quantity × Scale factor</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>Do all ingredients scale the same way?</h3>
+<p>No. Salt, spices, leavening agents, and alcohol often need less than a linear scale-up.</p>
+</div>
+<div class="faq-item">
+<h3>Can I scale a recipe down?</h3>
+<p>Yes. Enter a new serving count smaller than the original and the scale factor will be below 1.</p>
+</div>
+<div class="faq-item">
+<h3>Does this convert cups to grams?</h3>
+<p>No. This scales the number only. Use the Unit Converter for unit conversion.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="unit-converter.html">Unit Converter</a> — Free unit converter for length, weight, and temperature. Meters, feet, miles, kilograms, pounds, Celsius, Fahrenheit.</li>
+<li><a href="bmi.html">BMI Calculator</a> — Free BMI calculator. Calculate body mass index from height and weight, see category, and understand BMI limitations.</li>
+<li><a href="percentage.html">Percentage Calculator</a> — Free percentage calculator. Find what X% of Y is, with percent change formula.</li>
+<li><a href="profit-margin.html">Profit Margin Calculator</a> — Free profit margin calculator. Find profit, profit margin, and markup from cost and selling price.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Standard culinary scaling ratios.</p>
+<p>This calculator is for informational purposes only.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/recipe.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/recipe.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

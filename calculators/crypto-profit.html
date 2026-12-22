@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crypto Profit Calculator | CalcHub</title>
-  <meta name="description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/crypto-profit.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Crypto Profit Calculator | CalcHub" />
-  <meta property="og:description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/crypto-profit.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Crypto Profit Calculator | CalcHub" />
-  <meta name="twitter:description" content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Crypto Profit Calculator | CalcHub</title>
+<meta content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." name="description"/>
+<link href="https://hubcalculator.net/calculators/crypto-profit.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Crypto Profit Calculator | CalcHub" property="og:title"/>
+<meta content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/crypto-profit.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Crypto Profit Calculator | CalcHub" name="twitter:title"/>
+<meta content="Calculate profit, ROI, and net proceeds from a crypto trade given buy price, sell price, quantity, and fees. Prices are entered manually — not live." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,131 +96,121 @@
   </script>
 </head>
 <body>
-  <header class="site-header"><div class="container">
-    <a href="../index.html" class="logo">CalcHub</a>
-    <nav>
-      <a href="../finance.html" class="active">Finance</a>
-      <a href="../health.html">Health</a>
-      <a href="../business.html">Business</a>
-      <a href="../realestate.html">Real Estate</a>
-      <a href="../construction.html">Construction</a>
-      <a href="../math.html">Math</a>
-      <a href="../date.html">Date</a>
-      <a href="../converter.html">Converter</a>
-      <a href="../food.html">Food</a>
-    </nav>
-  </div></header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../finance.html">Finance</a> <span>›</span>
-      <span>Crypto Profit</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Crypto Profit Calculator</h1>
-      <p class="intro">Calculate profit, ROI, and net proceeds from a crypto trade or holding. Enter the quantity, your buy price, sell price, and any fees (as a percentage of each transaction). The calculator returns total cost basis, net proceeds after fees, profit or loss, and return on investment. Crypto prices are highly volatile — this tool does not fetch live prices, and the sell price you enter may be minutes or hours stale by the time you execute. Use it for planning and record-keeping, not real-time decisions.</p>
-
-      <div class="field"><label for="quantity">Quantity (coins/tokens)</label>
-        <input type="number" id="quantity" placeholder="0.5" min="0" step="0.00000001" /></div>
-      <div class="field"><label for="buyPrice">Buy price per unit ($)</label>
-        <input type="number" id="buyPrice" placeholder="30000" min="0" step="0.01" /></div>
-      <div class="field"><label for="sellPrice">Sell price per unit ($)</label>
-        <input type="number" id="sellPrice" placeholder="45000" min="0" step="0.01" /></div>
-      <div class="field"><label for="buyFee">Buy fee (%)</label>
-        <input type="number" id="buyFee" placeholder="0.5" min="0" max="20" step="0.01" /></div>
-      <div class="field"><label for="sellFee">Sell fee (%)</label>
-        <input type="number" id="sellFee" placeholder="0.5" min="0" max="20" step="0.01" /></div>
-
-      <button class="btn" data-calc="calcCryptoProfit">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>Scenario: 0.5 BTC bought at $30,000, sold at $45,000, 0.5% fees each side.</strong></p>
-        <ul>
-          <li>Total cost basis (incl. buy fee): <strong>$15,075</strong></li>
-          <li>Net proceeds (after sell fee): <strong>$22,387.50</strong></li>
-          <li>Profit: <strong>$7,312.50</strong></li>
-          <li>ROI: <strong>48.51%</strong></li>
-        </ul>
-        <p>Without fees, profit would be $7,500 — fees ate about $187.50.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box"><ul>
-        <li>Prices are manually entered — NOT fetched live. Crypto moves fast; re-check before trading.</li>
-        <li>Taxes are not modeled. In the US, crypto is property; gains are capital gains (short-term if held &lt; 1 year, long-term if longer).</li>
-        <li>Fees are assumed to apply to the total transaction value on each side.</li>
-        <li>Not suitable for staking rewards, airdrops, DeFi yield, or gas fees separately.</li>
-        <li>Crypto is extremely volatile and speculative. Past prices do not predict future prices.</li>
-      </ul></div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Cost basis = quantity × buy price × (1 + buy fee%)</strong></p>
-        <p><strong>Net proceeds = quantity × sell price × (1 − sell fee%)</strong></p>
-        <p><strong>Profit = net proceeds − cost basis</strong></p>
-        <p><strong>ROI = profit ÷ cost basis × 100%</strong></p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item"><h3>How are crypto taxes calculated?</h3>
-        <p>In the US, crypto is treated as property. Sales trigger capital gains or losses. Held ≤ 1 year = short-term (ordinary income rates); &gt; 1 year = long-term (0/15/20%). Mining and staking are ordinary income. Track every transaction.</p></div>
-      <div class="faq-item"><h3>Why doesn't this show live prices?</h3>
-        <p>Live prices require an API. GitHub Pages is static. You enter your buy and sell prices directly, which also lets you model hypothetical scenarios ("what if BTC hits $80k?").</p></div>
-      <div class="faq-item"><h3>Does this include gas fees?</h3>
-        <p>Only if you roll them into the buy or sell fee percentage. For on-chain trades, add gas to the fee input, or track gas separately and reduce your cost basis manually.</p></div>
-
-      <div class="related"><h2>Related calculators</h2><ul>
-        <li><a href="investment-return.html">Investment Return Calculator</a></li>
-        <li><a href="dividend-income.html">Dividend Income Calculator</a></li>
-        <li><a href="compound-interest.html">Compound Interest Calculator</a></li>
-        <li><a href="income-tax.html">Income Tax Estimator</a></li>
-      </ul></div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> IRS Notice 2014-21; IRS FAQ on Virtual Currency; SEC Investor Bulletin on Crypto Assets.</p>
-        <p>This calculator is for informational purposes only and is not financial or tax advice. Crypto assets are volatile and speculative — you can lose your entire investment.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer"><div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header"><div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a class="active" href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div></header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../finance.html">Finance</a> <span>›</span>
+<span>Crypto Profit</span>
+</div>
+<section class="calc-page">
+<h1>Crypto Profit Calculator</h1>
+<p class="intro">Calculate profit, ROI, and net proceeds from a crypto trade or holding. Enter the quantity, your buy price, sell price, and any fees (as a percentage of each transaction). The calculator returns total cost basis, net proceeds after fees, profit or loss, and return on investment. Crypto prices are highly volatile — this tool does not fetch live prices, and the sell price you enter may be minutes or hours stale by the time you execute. Use it for planning and record-keeping, not real-time decisions.</p>
+<div class="field"><label for="quantity">Quantity (coins/tokens)</label>
+<input id="quantity" min="0" placeholder="0.5" step="0.00000001" type="number"/></div>
+<div class="field"><label for="buyPrice">Buy price per unit ($)</label>
+<input id="buyPrice" min="0" placeholder="30000" step="0.01" type="number"/></div>
+<div class="field"><label for="sellPrice">Sell price per unit ($)</label>
+<input id="sellPrice" min="0" placeholder="45000" step="0.01" type="number"/></div>
+<div class="field"><label for="buyFee">Buy fee (%)</label>
+<input id="buyFee" max="20" min="0" placeholder="0.5" step="0.01" type="number"/></div>
+<div class="field"><label for="sellFee">Sell fee (%)</label>
+<input id="sellFee" max="20" min="0" placeholder="0.5" step="0.01" type="number"/></div>
+<button class="btn" data-calc="calcCryptoProfit">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>Scenario: 0.5 BTC bought at $30,000, sold at $45,000, 0.5% fees each side.</strong></p>
+<ul>
+<li>Total cost basis (incl. buy fee): <strong>$15,075</strong></li>
+<li>Net proceeds (after sell fee): <strong>$22,387.50</strong></li>
+<li>Profit: <strong>$7,312.50</strong></li>
+<li>ROI: <strong>48.51%</strong></li>
+</ul>
+<p>Without fees, profit would be $7,500 — fees ate about $187.50.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box"><ul>
+<li>Prices are manually entered — NOT fetched live. Crypto moves fast; re-check before trading.</li>
+<li>Taxes are not modeled. In the US, crypto is property; gains are capital gains (short-term if held &lt; 1 year, long-term if longer).</li>
+<li>Fees are assumed to apply to the total transaction value on each side.</li>
+<li>Not suitable for staking rewards, airdrops, DeFi yield, or gas fees separately.</li>
+<li>Crypto is extremely volatile and speculative. Past prices do not predict future prices.</li>
+</ul></div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Cost basis = quantity × buy price × (1 + buy fee%)</strong></p>
+<p><strong>Net proceeds = quantity × sell price × (1 − sell fee%)</strong></p>
+<p><strong>Profit = net proceeds − cost basis</strong></p>
+<p><strong>ROI = profit ÷ cost basis × 100%</strong></p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item"><h3>How are crypto taxes calculated?</h3>
+<p>In the US, crypto is treated as property. Sales trigger capital gains or losses. Held ≤ 1 year = short-term (ordinary income rates); &gt; 1 year = long-term (0/15/20%). Mining and staking are ordinary income. Track every transaction.</p></div>
+<div class="faq-item"><h3>Why doesn't this show live prices?</h3>
+<p>Live prices require an API. GitHub Pages is static. You enter your buy and sell prices directly, which also lets you model hypothetical scenarios ("what if BTC hits $80k?").</p></div>
+<div class="faq-item"><h3>Does this include gas fees?</h3>
+<p>Only if you roll them into the buy or sell fee percentage. For on-chain trades, add gas to the fee input, or track gas separately and reduce your cost basis manually.</p></div>
+<div class="related"><h2>Related calculators</h2><ul>
+<li><a href="investment-return.html">Investment Return Calculator</a> — Calculate total and annualized return on an investment from its initial and final value. Enter the holding period in years to see CAGR and percentage gain.</li>
+<li><a href="dividend-income.html">Dividend Income Calculator</a> — Calculate annual, quarterly, and monthly dividend income from shares, dividend per share, and current price. See dividend yield and per-payment cash flow.</li>
+<li><a href="compound-interest.html">Compound Interest Calculator</a> — Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs.</li>
+<li><a href="income-tax.html">Income Tax Estimator</a> — Estimate 2024 US federal income tax and effective rate using standard deduction and current brackets. Enter gross income and filing status.</li>
+</ul></div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> IRS Notice 2014-21; IRS FAQ on Virtual Currency; SEC Investor Bulletin on Crypto Assets.</p>
+<p>This calculator is for informational purposes only and is not financial or tax advice. Crypto assets are volatile and speculative — you can lose your entire investment.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div></footer>
-  <script src="../js/common.js"></script>
-  <script src="../js/crypto-profit.js"></script>
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div></footer>
+<script src="../js/common.js"></script>
+<script src="../js/crypto-profit.js"></script>
+  <!-- related-descriptions:v1 -->
 </body>
 </html>

@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Etsy / Amazon Fee Calculator — Net Payout | CalcHub</title>
-  <meta name="description" content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/etsy-amazon-fee.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Etsy / Amazon Fee Calculator — Net Payout | CalcHub" />
-  <meta property="og:description" content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/etsy-amazon-fee.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Etsy / Amazon Fee Calculator — Net Payout | CalcHub" />
-  <meta name="twitter:description" content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Etsy / Amazon Fee Calculator — Net Payout | CalcHub</title>
+<meta content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." name="description"/>
+<link href="https://hubcalculator.net/calculators/etsy-amazon-fee.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Etsy / Amazon Fee Calculator — Net Payout | CalcHub" property="og:title"/>
+<meta content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/etsy-amazon-fee.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Etsy / Amazon Fee Calculator — Net Payout | CalcHub" name="twitter:title"/>
+<meta content="Calculate net payout from a sale price after listing fee, referral/commission fee, and payment processing fee. User-editable rates for Etsy, Amazon, and similar platforms." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,152 +96,141 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html">Health</a>
-        <a href="../business.html" class="active">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../business.html">Business</a> <span>›</span>
-      <span>Etsy / Amazon Fee Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Etsy / Amazon Fee Calculator</h1>
-      <p class="intro">This calculator estimates the net payout from a marketplace sale after three typical fee components: a flat listing fee, a percentage-based referral or <a href="commission.html">commission</a> fee, and a percentage-based payment processing fee. Because fee structures differ by category, plan, and seller status, all rates are user inputs — nothing is hardcoded. Enter the current rates from your platform's fee schedule. It does not include shipping-label costs, advertising, returns, or sales tax withheld by the platform.</p>
-
-      <div class="field">
-        <label for="salePrice">Sale price ($)</label>
-        <input type="number" id="salePrice" placeholder="40" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="listingFee">Listing fee ($ per sale)</label>
-        <input type="number" id="listingFee" placeholder="0.20" min="0" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="referralFee">Referral / commission fee (%)</label>
-        <input type="number" id="referralFee" placeholder="6.5" min="0" max="100" step="0.01" />
-      </div>
-      <div class="field">
-        <label for="processingFee">Payment processing fee (%)</label>
-        <input type="number" id="processingFee" placeholder="3" min="0" max="100" step="0.01" />
-      </div>
-
-      <button class="btn" data-calc="calcEtsyAmazonFee">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>$40 sale, $0.20 listing, 6.5% referral, 3% processing:</strong></p>
-        <ul>
-          <li>Total fees: <strong>$4.00</strong></li>
-          <li>Net payout: <strong>$36.00</strong></li>
-          <li>Net margin: <strong>90.00%</strong></li>
-        </ul>
-        <p>That's before product cost — factor in COGS separately to see true profit per sale.</p>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
-          <li>Fee structures differ by category and plan — Etsy and Amazon in particular have offsite-ads fees and category-specific referral rates not modeled here.</li>
-          <li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
-          <li>Does not include shipping-label cost, advertising, returns, or tax remitted by the platform.</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Referral fee = Sale price × (Referral % ÷ 100)</strong></p>
-        <p><strong>Processing fee = Sale price × (Processing % ÷ 100)</strong></p>
-        <p><strong>Total fees = Listing fee + Referral fee + Processing fee</strong></p>
-        <p><strong>Net payout = Sale price − Total fees</strong></p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What rates should I use for Etsy vs Amazon?</h3>
-        <p>Check the current fee pages — they change. Etsy referral is typically 6.5% plus processing; Amazon referral varies by category (often 8–15%) plus a per-item fee. Use current published rates.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Should I include shipping revenue?</h3>
-        <p>If the customer pays shipping and it's included in your sale price, yes — but the platform may charge referral fees on shipping too. If shipping is separate, add it to sale price for fee purposes.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where does product cost fit in?</h3>
-        <p>It doesn't — this is a fee calculator, not a profit calculator. Subtract product cost from net payout to get gross profit per sale.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="dropshipping-profit.html">Dropshipping Profit Calculator</a></li>
-          <li><a href="shipping-cost.html">Shipping Cost Calculator</a></li>
-          <li><a href="pricing.html">Pricing Calculator</a></li>
-          <li><a href="discount.html">Discount Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Etsy Seller Handbook fee page; Amazon Seller Central referral fee schedule.</p>
-        <p>This calculator is for informational purposes only and is not financial or business advice. Platform fees and ad performance change frequently — verify current numbers with the platform.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a href="../health.html">Health</a>
+<a class="active" href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../business.html">Business</a> <span>›</span>
+<span>Etsy / Amazon Fee Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Etsy / Amazon Fee Calculator</h1>
+<p class="intro">This calculator estimates the net payout from a marketplace sale after three typical fee components: a flat listing fee, a percentage-based referral or <a href="commission.html">commission</a> fee, and a percentage-based payment processing fee. Because fee structures differ by category, plan, and seller status, all rates are user inputs — nothing is hardcoded. Enter the current rates from your platform's fee schedule. It does not include shipping-label costs, advertising, returns, or sales tax withheld by the platform.</p>
+<div class="field">
+<label for="salePrice">Sale price ($)</label>
+<input id="salePrice" min="0" placeholder="40" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="listingFee">Listing fee ($ per sale)</label>
+<input id="listingFee" min="0" placeholder="0.20" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="referralFee">Referral / commission fee (%)</label>
+<input id="referralFee" max="100" min="0" placeholder="6.5" step="0.01" type="number"/>
+</div>
+<div class="field">
+<label for="processingFee">Payment processing fee (%)</label>
+<input id="processingFee" max="100" min="0" placeholder="3" step="0.01" type="number"/>
+</div>
+<button class="btn" data-calc="calcEtsyAmazonFee">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>$40 sale, $0.20 listing, 6.5% referral, 3% processing:</strong></p>
+<ul>
+<li>Total fees: <strong>$4.00</strong></li>
+<li>Net payout: <strong>$36.00</strong></li>
+<li>Net margin: <strong>90.00%</strong></li>
+</ul>
+<p>That's before product cost — factor in COGS separately to see true profit per sale.</p>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Placeholder rates shown above are for illustration only and vary by jurisdiction, platform category, and plan. Verify the current rate with the relevant tax authority or platform fee schedule before relying on the result.</li>
+<li>Fee structures differ by category and plan — Etsy and Amazon in particular have offsite-ads fees and category-specific referral rates not modeled here.</li>
+<li>All currency values use $ as a display symbol. The math works in any currency as long as inputs and outputs use the same one.</li>
+<li>Does not include shipping-label cost, advertising, returns, or tax remitted by the platform.</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Referral fee = Sale price × (Referral % ÷ 100)</strong></p>
+<p><strong>Processing fee = Sale price × (Processing % ÷ 100)</strong></p>
+<p><strong>Total fees = Listing fee + Referral fee + Processing fee</strong></p>
+<p><strong>Net payout = Sale price − Total fees</strong></p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What rates should I use for Etsy vs Amazon?</h3>
+<p>Check the current fee pages — they change. Etsy referral is typically 6.5% plus processing; Amazon referral varies by category (often 8–15%) plus a per-item fee. Use current published rates.</p>
+</div>
+<div class="faq-item">
+<h3>Should I include shipping revenue?</h3>
+<p>If the customer pays shipping and it's included in your sale price, yes — but the platform may charge referral fees on shipping too. If shipping is separate, add it to sale price for fee purposes.</p>
+</div>
+<div class="faq-item">
+<h3>Where does product cost fit in?</h3>
+<p>It doesn't — this is a fee calculator, not a profit calculator. Subtract product cost from net payout to get gross profit per sale.</p>
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="dropshipping-profit.html">Dropshipping Profit Calculator</a> — Calculate net profit per unit from selling price, product cost, shipping, platform fees, and ad cost. Essential dropshipping unit-economics calculator.</li>
+<li><a href="shipping-cost.html">Shipping Cost Calculator</a> — Calculate total shipping cost from a base rate, per-package rate, units shipped, and a fuel surcharge percentage. Useful for e-commerce and fulfillment quotes.</li>
+<li><a href="pricing.html">Pricing Calculator</a> — Calculate a recommended selling price from unit cost, target profit margin, expected volume, and fixed costs. Includes break-even units and total profit at volume.</li>
+<li><a href="discount.html">Discount Calculator</a> — Calculate final price, amount saved, and gross margin impact from an original price, discount percentage, and unit cost. Business discount and margin calculator.</li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Etsy Seller Handbook fee page; Amazon Seller Central referral fee schedule.</p>
+<p>This calculator is for informational purposes only and is not financial or business advice. Platform fees and ad performance change frequently — verify current numbers with the platform.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/etsy-amazon-fee.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/etsy-amazon-fee.js"></script>
+<!-- internal-links-auto -->
+  <!-- related-descriptions:v1 -->
 </body>
 </html>
