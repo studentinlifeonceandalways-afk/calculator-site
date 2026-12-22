@@ -1,21 +1,21 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub</title>
-  <meta name="description" content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." />
-  <link rel="canonical" href="https://hubcalculator.net/calculators/calorie.html" />
-  <link rel="stylesheet" href="../css/style.css" />
-  <meta property="og:title" content="Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub" />
-  <meta property="og:description" content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://hubcalculator.net/calculators/calorie.html" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub" />
-  <meta name="twitter:description" content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." />
-
-  <script type="application/ld+json">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub</title>
+<meta content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." name="description"/>
+<link href="https://hubcalculator.net/calculators/calorie.html" rel="canonical"/>
+<link href="../css/style.css" rel="stylesheet"/>
+<meta content="Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub" property="og:title"/>
+<meta content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://hubcalculator.net/calculators/calorie.html" property="og:url"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Calorie (TDEE) Calculator — Daily Calorie Needs | CalcHub" name="twitter:title"/>
+<meta content="Free TDEE calculator. Estimate daily calories burned using Mifflin-St Jeor with activity multiplier." name="twitter:description"/>
+<script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
@@ -96,172 +96,160 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container">
-      <a href="../index.html" class="logo">CalcHub</a>
-      <nav>
-        <a href="../finance.html">Finance</a>
-        <a href="../health.html" class="active">Health</a>
-        <a href="../business.html">Business</a>
-        <a href="../realestate.html">Real Estate</a>
-        <a href="../construction.html">Construction</a>
-        <a href="../math.html">Math</a>
-        <a href="../date.html">Date</a>
-        <a href="../converter.html">Converter</a>
-        <a href="../food.html">Food</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../index.html">Home</a> <span>›</span>
-      <a href="../health.html">Health</a> <span>›</span>
-      <span>Calorie (TDEE) Calculator</span>
-    </div>
-
-    <section class="calc-page">
-      <h1>Calorie (TDEE) Calculator</h1>
-      <p class="intro">
+<header class="site-header">
+<div class="container">
+<a class="logo" href="../index.html">CalcHub</a>
+<nav>
+<a href="../finance.html">Finance</a>
+<a class="active" href="../health.html">Health</a>
+<a href="../business.html">Business</a>
+<a href="../realestate.html">Real Estate</a>
+<a href="../construction.html">Construction</a>
+<a href="../math.html">Math</a>
+<a href="../date.html">Date</a>
+<a href="../converter.html">Converter</a>
+<a href="../food.html">Food</a>
+</nav>
+</div>
+</header>
+<main class="container">
+<div class="breadcrumb">
+<a href="../index.html">Home</a> <span>›</span>
+<a href="../health.html">Health</a> <span>›</span>
+<span>Calorie (TDEE) Calculator</span>
+</div>
+<section class="calc-page">
+<h1>Calorie (TDEE) Calculator</h1>
+<p class="intro">
         Use this TDEE calculator to estimate your Total Daily Energy Expenditure — the calories your
         body burns per day at your activity level. It uses the Mifflin-St Jeor equation to estimate
         basal metabolic rate (<a href="bmr.html">BMR</a>), then multiplies by an activity factor. TDEE is the calorie intake
         that would keep your weight stable; eat below it to lose weight, above it to gain. Individual
         metabolism varies, so treat the result as a starting point.
       </p>
-
-      <div class="field">
-        <label for="sex">Sex</label>
-        <select id="sex">
-          <option value="male">Male</option>
-          <option value="female">Female</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="age">Age (years)</label>
-        <input type="number" id="age" placeholder="30" min="15" max="100" />
-      </div>
-      <div class="field">
-        <label for="weight">Weight (kg)</label>
-        <input type="number" id="weight" placeholder="70" step="0.1" min="0" />
-      </div>
-      <div class="field">
-        <label for="height">Height (cm)</label>
-        <input type="number" id="height" placeholder="175" step="0.1" min="0" />
-      </div>
-      <div class="field">
-        <label for="activity">Activity level</label>
-        <select id="activity">
-          <option value="1.2">Sedentary (little or no exercise)</option>
-          <option value="1.375">Lightly active (1–3 days/week)</option>
-          <option value="1.55" selected>Moderately active (3–5 days/week)</option>
-          <option value="1.725">Very active (6–7 days/week)</option>
-          <option value="1.9">Extra active</option>
-        </select>
-      </div>
-
-      <button class="btn" data-calc="calcCalorie">Calculate</button>
-      <button class="btn btn-secondary" data-reset>Reset</button>
-
-      <h2>Worked example</h2>
-      <div class="example-box">
-        <p><strong>30-year-old male, 70 kg, 175 cm, moderately active:</strong></p>
-        <ul>
-          <li>BMR: <strong>1,649 kcal/day</strong></li>
-          <li>TDEE: <strong>2,556 kcal/day</strong></li>
-          <li>Mild weight loss (−15%): <strong>~2,173 kcal/day</strong></li>
-          <li>Mild weight gain (+15%): <strong>~2,939 kcal/day</strong></li>
-        </ul>
-      </div>
-
-      <h2>Assumptions and limitations</h2>
-      <div class="assumptions-box">
-        <ul>
-          <li>Mifflin-St Jeor equation; not valid during pregnancy</li>
-          <li>Activity multiplier is a self-reported average</li>
-          <li>Not a substitute for individual clinical assessment</li>
-        </ul>
-      </div>
-
-      <h2>How the calculation works</h2>
-      <div class="formula-box">
-        <p><strong>Male BMR</strong> = 10×weight + 6.25×height − 5×age + 5</p>
-        <p><strong>Female BMR</strong> = 10×weight + 6.25×height − 5×age − 161</p>
-        <p><strong>TDEE</strong> = BMR × activity factor (1.2 to 1.9)</p>
-      </div>
-
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3>What's the difference between BMR and TDEE?</h3>
-        <p>BMR is calories burned at complete rest. TDEE includes BMR plus all activity. TDEE is the
+<div class="field">
+<label for="sex">Sex</label>
+<select id="sex">
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="field">
+<label for="age">Age (years)</label>
+<input id="age" max="100" min="15" placeholder="30" type="number"/>
+</div>
+<div class="field">
+<label for="weight">Weight (kg)</label>
+<input id="weight" min="0" placeholder="70" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="height">Height (cm)</label>
+<input id="height" min="0" placeholder="175" step="0.1" type="number"/>
+</div>
+<div class="field">
+<label for="activity">Activity level</label>
+<select id="activity">
+<option value="1.2">Sedentary (little or no exercise)</option>
+<option value="1.375">Lightly active (1–3 days/week)</option>
+<option selected="" value="1.55">Moderately active (3–5 days/week)</option>
+<option value="1.725">Very active (6–7 days/week)</option>
+<option value="1.9">Extra active</option>
+</select>
+</div>
+<button class="btn" data-calc="calcCalorie">Calculate</button>
+<button class="btn btn-secondary" data-reset="">Reset</button>
+<h2>Worked example</h2>
+<div class="example-box">
+<p><strong>30-year-old male, 70 kg, 175 cm, moderately active:</strong></p>
+<ul>
+<li>BMR: <strong>1,649 kcal/day</strong></li>
+<li>TDEE: <strong>2,556 kcal/day</strong></li>
+<li>Mild <a href="calorie-deficit.html">weight loss</a> (−15%): <strong>~2,173 kcal/day</strong></li>
+<li>Mild weight gain (+15%): <strong>~2,939 kcal/day</strong></li>
+</ul>
+</div>
+<h2>Assumptions and limitations</h2>
+<div class="assumptions-box">
+<ul>
+<li>Mifflin-St Jeor equation; not valid during pregnancy</li>
+<li>Activity multiplier is a self-reported average</li>
+<li>Not a substitute for individual clinical assessment</li>
+</ul>
+</div>
+<h2>How the calculation works</h2>
+<div class="formula-box">
+<p><strong>Male BMR</strong> = 10×weight + 6.25×height − 5×age + 5</p>
+<p><strong>Female BMR</strong> = 10×weight + 6.25×height − 5×age − 161</p>
+<p><strong>TDEE</strong> = BMR × activity factor (1.2 to 1.9)</p>
+</div>
+<h2>Frequently asked questions</h2>
+<div class="faq-item">
+<h3>What's the difference between BMR and TDEE?</h3>
+<p>BMR is calories burned at complete rest. TDEE includes BMR plus all activity. TDEE is the
         number you eat against for weight management.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How accurate is this calculator?</h3>
-        <p>Mifflin-St Jeor is typically accurate within ±10% for most people. Track weight for 2–3
+</div>
+<div class="faq-item">
+<h3>How accurate is this calculator?</h3>
+<p>Mifflin-St Jeor is typically accurate within ±10% for most people. Track weight for 2–3
         weeks and adjust intake by 100–200 calories based on actual results.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How many calories should I cut to lose weight?</h3>
-        <p>A common starting point is 15–20% below TDEE, which typically produces 0.5–1 kg per week
+</div>
+<div class="faq-item">
+<h3>How many calories should I cut to lose weight?</h3>
+<p>A common starting point is 15–20% below TDEE, which typically produces 0.5–1 kg per week
         of loss.</p>
-      </div>
-
-      <div class="related">
-        <h2>Related calculators</h2>
-        <ul>
-          <li><a href="bmi.html">BMI Calculator</a></li>
-          <li><a href="recipe-scaler.html">Recipe Scaler</a></li>
-          <li><a href="unit-converter.html">Unit Converter</a></li>
-          <li><a href="percentage.html">Percentage Calculator</a></li>
-        </ul>
-      </div>
-
-      <div class="meta">
-        <p><strong>Last updated:</strong> November 2026</p>
-        <p><strong>Sources:</strong> Mifflin MD, St Jeor ST, et al. (1990), American Journal of Clinical Nutrition.</p>
-        <p>This calculator is for informational purposes only and is not medical advice.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container" style="text-align:left;">
-      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
-        <div style="flex:1 1 240px; min-width:220px;">
-          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
-        </div>
-        <div style="flex:1 1 200px; min-width:180px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+</div>
+<div class="related">
+<h2>Related calculators</h2>
+<ul>
+<li><a href="bmi.html">BMI Calculator</a></li>
+<li><a href="recipe-scaler.html">Recipe Scaler</a></li>
+<li><a href="unit-converter.html">Unit Converter</a></li>
+<li><a href="percentage.html">Percentage Calculator</a></li>
+</ul>
+</div>
+<div class="meta">
+<p><strong>Last updated:</strong> November 2026</p>
+<p><strong>Sources:</strong> Mifflin MD, St Jeor ST, et al. (1990), American Journal of Clinical Nutrition.</p>
+<p>This calculator is for informational purposes only and is not medical advice.</p>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container" style="text-align:left;">
+<div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+<div style="flex:1 1 240px; min-width:220px;">
+<p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+<p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+</div>
+<div style="flex:1 1 200px; min-width:180px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
             <a href="https://hubcalculator.net/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
-            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
-            <a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
-            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
-            <a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="https://hubcalculator.net/business.html" style="color:inherit;text-decoration:underline;">Business</a><br/>
+<a href="https://hubcalculator.net/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="https://hubcalculator.net/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br/>
+<a href="https://hubcalculator.net/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
             <a href="https://hubcalculator.net/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
             <a href="https://hubcalculator.net/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
             <a href="https://hubcalculator.net/food.html" style="color:inherit;text-decoration:underline;">Food</a>
-          </p>
-        </div>
-        <div style="flex:1 1 150px; min-width:150px;">
-          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
-          <p style="margin:0; font-size:.88rem; line-height:1.9;">
-            <a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br>
-            <a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
-            <a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
-            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
-          </p>
-        </div>
-      </div>
-      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
-    </div>
-  </footer>
-
-  <script src="../js/common.js"></script>
-  <script src="../js/calorie.js"></script>
-  <!-- internal-links-auto -->
+</p>
+</div>
+<div style="flex:1 1 150px; min-width:150px;">
+<p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+<p style="margin:0; font-size:.88rem; line-height:1.9;">
+<a href="https://hubcalculator.net/" style="color:inherit;text-decoration:underline;">Home</a><br/>
+<a href="https://hubcalculator.net/about.html" style="color:inherit;text-decoration:underline;">About</a><br/>
+<a href="https://hubcalculator.net/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br/>
+<a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+</p>
+</div>
+</div>
+<p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+</div>
+</footer>
+<script src="../js/common.js"></script>
+<script src="../js/calorie.js"></script>
+  <!-- internal-links-auto:v2 -->
 </body>
 </html>
