@@ -1,0 +1,49 @@
+name: Convert related descriptions to hover tooltips
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Beautiful Soup
+        run: pip install beautifulsoup4
+
+      - name: Run converter
+        run: python3 .github/scripts/convert_related_to_tooltips.py
+
+      - name: Sanity check HTML
+        run: |
+          python3 - <<'PY'
+          import re, glob
+          broken = 0
+          for f in glob.glob("calculators/*.html"):
+              s = open(f, encoding="utf-8").read()
+              if len(re.findall(r'<a\b', s)) != s.count('</a>'):
+                  print(f"anchor mismatch {f}"); broken += 1
+              if len(re.findall(r'<li\b', s)) != s.count('</li>'):
+                  print(f"li mismatch {f}"); broken += 1
+              if len(re.findall(r'<span\b', s)) != s.count('</span>'):
+                  print(f"span mismatch {f}"); broken += 1
+          print(f"Broken: {broken}")
+          exit(1 if broken else 0)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add -A
+            git commit -m "Move related descriptions to hover tooltips (title attr + sr-only)"
+            git push
+          fi
