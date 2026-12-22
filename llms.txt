@@ -1,0 +1,209 @@
+# CalcHub
+
+> Free online calculators for finance, health, business, real estate,
+> construction, math, date, converter and food. Every calculator runs
+> entirely in the browser — no signup, no tracking, no data collection.
+
+CalcHub is a static site hosted on GitHub Pages. All calculations are
+client-side arithmetic performed on numbers the user enters; nothing is
+uploaded, stored, or shared. Results are for informational purposes only
+and are not financial, medical, legal, tax, or professional advice.
+Each calculator page states its assumptions, shows the formula, and
+carries a category-specific disclaimer.
+
+Canonical URL: https://hubcalculator.net/
+Sitemap: https://hubcalculator.net/sitemap.xml
+
+## Finance
+
+- [Mortgage Calculator](https://hubcalculator.net/calculators/mortgage.html): Monthly payment, total interest, and amortization schedule for a fixed-rate mortgage.
+- [Mortgage Affordability Calculator](https://hubcalculator.net/calculators/mortgage-affordability.html): Estimate how much house you can afford from income, debts, and down payment.
+- [Refinance Break-Even Calculator](https://hubcalculator.net/calculators/refinance-breakeven.html): Months to break even after refinancing, comparing payment savings against closing costs.
+- [Down Payment Calculator](https://hubcalculator.net/calculators/down-payment.html): Down payment amount and resulting loan, plus PMI if under 20%.
+- [Auto Loan Calculator](https://hubcalculator.net/calculators/auto-loan.html): Monthly car payment from price, trade-in, down payment, APR, and term.
+- [Personal Loan Calculator](https://hubcalculator.net/calculators/personal-loan.html): Monthly payment and total cost for a fixed-rate personal loan.
+- [Lease vs Buy Car Calculator](https://hubcalculator.net/calculators/lease-vs-buy-car.html): Total cost comparison of leasing versus buying a vehicle over a set term.
+- [Student Loan Calculator](https://hubcalculator.net/calculators/student-loan.html): Monthly payment, total interest, and payoff timeline for a student loan.
+- [Credit Card Payoff Calculator](https://hubcalculator.net/calculators/credit-card-payoff.html): Months to clear a credit card balance at a given APR and monthly payment.
+- [Debt Snowball Calculator](https://hubcalculator.net/calculators/debt-snowball.html): Payoff order and timeline when paying smallest balances first.
+- [Debt Avalanche Calculator](https://hubcalculator.net/calculators/debt-avalanche.html): Payoff order and timeline when paying highest interest rates first.
+- [Compound Interest Calculator](https://hubcalculator.net/calculators/compound-interest.html): Future value of a sum with regular contributions and compounding.
+- [Savings Goal Calculator](https://hubcalculator.net/calculators/savings-goal.html): Monthly amount needed to hit a savings target by a date, or time to reach it.
+- [Emergency Fund Calculator](https://hubcalculator.net/calculators/emergency-fund.html): Target emergency fund size and time to build it from monthly savings.
+- [Retirement Savings Calculator](https://hubcalculator.net/calculators/retirement-savings.html): Nest egg projection from current savings, contributions, and expected return.
+- [401(k) Calculator](https://hubcalculator.net/calculators/401k.html): Balance projection with employer match and annual contribution limits.
+- [Roth vs Traditional IRA Calculator](https://hubcalculator.net/calculators/roth-vs-traditional-ira.html): After-tax comparison of Roth versus traditional IRA contributions.
+- [Investment Return Calculator](https://hubcalculator.net/calculators/investment-return.html): Annualized return (CAGR) and total gain for an investment.
+- [Hourly to Salary Calculator](https://hubcalculator.net/calculators/hourly-to-salary.html): Annual, monthly, and weekly pay from an hourly wage.
+- [Salary to Hourly Calculator](https://hubcalculator.net/calculators/salary-to-hourly.html): Effective hourly rate from an annual salary.
+- [Paycheck Calculator](https://hubcalculator.net/calculators/paycheck.html): Net pay after federal tax, FICA, and state deductions.
+- [Overtime Pay Calculator](https://hubcalculator.net/calculators/overtime-pay.html): Overtime pay at 1.5x for hours over the weekly threshold.
+- [Freelance Rate Calculator](https://hubcalculator.net/calculators/freelance-rate.html): Hourly rate needed to hit a target annual income including overhead.
+- [Budget Calculator](https://hubcalculator.net/calculators/budget.html): Monthly budget split across needs, wants, and savings.
+- [Net Worth Calculator](https://hubcalculator.net/calculators/net-worth.html): Total assets minus liabilities.
+- [Inflation Calculator](https://hubcalculator.net/calculators/inflation.html): Future cost of money or purchasing power at a given inflation rate.
+- [Tip Calculator](https://hubcalculator.net/calculators/tip.html): Tip amount and total bill from a chosen percentage.
+- [Bill Split Calculator](https://hubcalculator.net/calculators/bill-split.html): Per-person share of a bill with an optional tip.
+- [Sales Tax Calculator](https://hubcalculator.net/calculators/sales-tax.html): Total price including sales tax, or reverse to get the pre-tax price.
+- [Income Tax Calculator](https://hubcalculator.net/calculators/income-tax.html): Estimated federal income tax from taxable income and filing status.
+- [Currency Converter](https://hubcalculator.net/calculators/currency-converter.html): Convert between currencies using a user-supplied exchange rate.
+- [Dividend Income Calculator](https://hubcalculator.net/calculators/dividend-income.html): Annual dividend income from share count, price, and yield.
+- [Crypto Profit Calculator](https://hubcalculator.net/calculators/crypto-profit.html): Profit or loss from a crypto buy and sell, including fees.
+- [Finance hub](https://hubcalculator.net/finance.html): All 33 finance calculators grouped by topic.
+
+## Health
+
+- [BMI Calculator](https://hubcalculator.net/calculators/bmi.html): Body mass index from height and weight.
+- [Body Fat Calculator](https://hubcalculator.net/calculators/body-fat.html): Estimated body fat percentage using the US Navy method.
+- [Ideal Weight Calculator](https://hubcalculator.net/calculators/ideal-weight.html): Ideal body weight from height using the Devine formula.
+- [BMR Calculator](https://hubcalculator.net/calculators/bmr.html): Basal metabolic rate using the Mifflin-St Jeor equation.
+- [Calorie Calculator](https://hubcalculator.net/calculators/calorie.html): Daily calorie needs from BMR and activity level.
+- [Calorie Deficit Calculator](https://hubcalculator.net/calculators/calorie-deficit.html): Daily calorie target for a chosen weight-loss rate.
+- [Macro Calculator](https://hubcalculator.net/calculators/macro.html): Daily protein, carb, and fat targets from a calorie goal and split.
+- [Protein Intake Calculator](https://hubcalculator.net/calculators/protein-intake.html): Daily protein target from body weight and activity level.
+- [Water Intake Calculator](https://hubcalculator.net/calculators/water-intake.html): Daily water target from body weight and activity.
+- [Alcohol Calorie Calculator](https://hubcalculator.net/calculators/alcohol-calorie.html): Calories and standard drinks from alcohol quantity and ABV.
+- [Pace Calculator](https://hubcalculator.net/calculators/pace.html): Running pace per km or mile from distance and time.
+- [One-Rep Max Calculator](https://hubcalculator.net/calculators/one-rep-max.html): Estimated 1RM from a set using the Epley or Brzycki formula.
+- [Heart Rate Zone Calculator](https://hubcalculator.net/calculators/heart-rate-zone.html): Training zones from an age-based maximum heart rate.
+- [Pregnancy Due Date Calculator](https://hubcalculator.net/calculators/pregnancy-due-date.html): Due date from the last menstrual period using Naegele's rule.
+- [Ovulation Calculator](https://hubcalculator.net/calculators/ovulation.html): Estimated ovulation window from cycle length and last period.
+- [Sleep Calculator](https://hubcalculator.net/calculators/sleep.html): Recommended sleep duration by age and a wake-up time calculation.
+- [Health hub](https://hubcalculator.net/health.html): All 16 health calculators grouped by topic.
+
+## Business
+
+- [Profit Margin Calculator](https://hubcalculator.net/calculators/profit-margin.html): Gross, operating, and net margin from revenue and cost.
+- [Markup Calculator](https://hubcalculator.net/calculators/markup.html): Markup percentage from cost and price, or price from cost and markup.
+- [Pricing Calculator](https://hubcalculator.net/calculators/pricing.html): Price from unit cost, target margin, and overhead allocation.
+- [Discount Calculator](https://hubcalculator.net/calculators/discount.html): Sale price and savings from an original price and discount percentage.
+- [Commission Calculator](https://hubcalculator.net/calculators/commission.html): Sales commission from deal value and rate, or a flat amount.
+- [VAT/GST Calculator](https://hubcalculator.net/calculators/vat-gst.html): Add or extract VAT/GST from a price at a user-supplied rate.
+- [Etsy / Amazon Fee Calculator](https://hubcalculator.net/calculators/etsy-amazon-fee.html): Net payout after platform fees, payment processing, and shipping.
+- [Dropshipping Profit Calculator](https://hubcalculator.net/calculators/dropshipping-profit.html): Per-order profit after product cost, shipping, ads, and fees.
+- [Customer Acquisition Cost (CAC) Calculator](https://hubcalculator.net/calculators/cac.html): CAC from sales and marketing spend over new customers acquired.
+- [Customer Lifetime Value (LTV) Calculator](https://hubcalculator.net/calculators/ltv.html): LTV from ARPU, gross margin, and churn.
+- [Churn Rate Calculator](https://hubcalculator.net/calculators/churn.html): Monthly or annual churn rate from lost customers or revenue.
+- [MRR / ARR Calculator](https://hubcalculator.net/calculators/mrr-arr.html): Monthly or annual recurring revenue from customer count and price.
+- [SaaS Quick Ratio Calculator](https://hubcalculator.net/calculators/saas-quick-ratio.html): Net new ARR over sales and marketing spend, with benchmark.
+- [Conversion Rate Calculator](https://hubcalculator.net/calculators/conversion-rate.html): Percentage of visitors or leads that convert.
+- [ROAS Calculator](https://hubcalculator.net/calculators/roas.html): Return on ad spend from revenue and ad spend, plus break-even ROAS.
+- [Email List Growth Calculator](https://hubcalculator.net/calculators/email-list-growth.html): List size projection from monthly signups and churn.
+- [Payroll Cost Calculator](https://hubcalculator.net/calculators/payroll-cost.html): Total employer cost including the FICA match and benefits.
+- [Shipping Cost Calculator](https://hubcalculator.net/calculators/shipping-cost.html): Per-package shipping from weight, dimensions, and rate.
+- [Invoice Total Calculator](https://hubcalculator.net/calculators/invoice-total.html): Invoice total from line items, tax, and discount.
+- [Inventory Turnover Calculator](https://hubcalculator.net/calculators/inventory-turnover.html): Turns per year from COGS and average inventory.
+- [Break-Even Calculator](https://hubcalculator.net/calculators/breakeven.html): Units or revenue needed to cover fixed costs.
+- [ROI Calculator](https://hubcalculator.net/calculators/roi.html): Return on investment percentage from gain and cost.
+- [Freelance Project Quote Calculator](https://hubcalculator.net/calculators/freelance-project-quote.html): Project quote from estimated hours, rate, and expenses.
+- [Agency Hourly Rate Calculator](https://hubcalculator.net/calculators/agency-hourly-rate.html): Blended hourly rate from salaries, overhead, and billable hours.
+- [Business hub](https://hubcalculator.net/business.html): All 24 business calculators grouped by topic.
+
+## Real Estate
+
+- [Closing Costs Calculator](https://hubcalculator.net/calculators/closing-costs.html): Estimated closing costs from purchase price and lender fees.
+- [Property Tax Calculator](https://hubcalculator.net/calculators/property-tax.html): Annual property tax from assessed value and mill rate.
+- [Home Equity Calculator](https://hubcalculator.net/calculators/home-equity.html): Home equity and loan-to-value from home value and mortgage balance.
+- [Down Payment Assistance Calculator](https://hubcalculator.net/calculators/down-payment-assistance.html): Grant or loan amount needed to reach a down payment target.
+- [Rental Yield Calculator](https://hubcalculator.net/calculators/rental-yield.html): Gross and net rental yield from rent and property price.
+- [Rent vs Buy Calculator](https://hubcalculator.net/calculators/rent-vs-buy.html): Total cost comparison of renting versus buying over a set horizon.
+- [Cap Rate Calculator](https://hubcalculator.net/calculators/cap-rate.html): Cap rate from net operating income and property price.
+- [Cash-on-Cash Return Calculator](https://hubcalculator.net/calculators/cash-on-cash-return.html): Pre-tax cash-on-cash return from annual cash flow and invested cash.
+- [Airbnb Income Calculator](https://hubcalculator.net/calculators/airbnb-income.html): Gross and net short-term rental income after fees and vacancy.
+- [Landlord Cash Flow Calculator](https://hubcalculator.net/calculators/landlord-cash-flow.html): Monthly net cash flow from rent, mortgage, and operating expenses.
+- [Home Renovation Budget Calculator](https://hubcalculator.net/calculators/home-renovation-budget.html): Renovation budget with a contingency allowance.
+- [Security Deposit Calculator](https://hubcalculator.net/calculators/security-deposit.html): Maximum security deposit by state rule and interest owed.
+- [Move Cost Calculator](https://hubcalculator.net/calculators/move-cost.html): Estimated moving cost from distance, weight, and mover rates.
+- [Real Estate hub](https://hubcalculator.net/realestate.html): All 13 real estate calculators grouped by topic.
+
+## Construction
+
+- [Square Footage Calculator](https://hubcalculator.net/calculators/square-footage.html): Area from room dimensions, including multiple rooms.
+- [Flooring Calculator](https://hubcalculator.net/calculators/flooring.html): Boxes or square feet of flooring from room area and waste factor.
+- [Tile Calculator](https://hubcalculator.net/calculators/tile.html): Number of tiles and grout from area and tile size.
+- [Wallpaper Calculator](https://hubcalculator.net/calculators/wallpaper.html): Rolls of wallpaper from wall area and roll coverage.
+- [Paint Calculator](https://hubcalculator.net/calculators/paint.html): Gallons of paint from wall area and number of coats.
+- [Drywall Calculator](https://hubcalculator.net/calculators/drywall.html): Sheets of drywall from wall and ceiling area.
+- [Insulation Calculator](https://hubcalculator.net/calculators/insulation.html): Batts or bags from area and target R-value.
+- [Concrete Calculator](https://hubcalculator.net/calculators/concrete.html): Cubic yards of concrete from slab dimensions.
+- [Gravel Calculator](https://hubcalculator.net/calculators/gravel.html): Tons or cubic yards of gravel from area and depth.
+- [Mulch Calculator](https://hubcalculator.net/calculators/mulch.html): Cubic yards of mulch from bed area and depth.
+- [Topsoil Calculator](https://hubcalculator.net/calculators/topsoil.html): Cubic yards of topsoil from area and depth.
+- [Asphalt Calculator](https://hubcalculator.net/calculators/asphalt.html): Tons of asphalt from area and depth.
+- [Lumber Calculator](https://hubcalculator.net/calculators/lumber.html): Board feet from dimensions and quantity.
+- [Decking Calculator](https://hubcalculator.net/calculators/decking.html): Decking boards and joists from deck size and spacing.
+- [Fence Calculator](https://hubcalculator.net/calculators/fence.html): Fence posts, rails, and panels from length and height.
+- [Roofing Calculator](https://hubcalculator.net/calculators/roofing.html): Roof squares and bundles from roof area and pitch.
+- [HVAC BTU Load Calculator](https://hubcalculator.net/calculators/hvac-btu-load.html): Simplified heating and cooling BTU load from area and climate.
+- [Electrical Load Calculator](https://hubcalculator.net/calculators/electrical-load.html): NEC Article 220 optional-method service load in amps.
+- [Solar Panel Savings Calculator](https://hubcalculator.net/calculators/solar-panel-savings.html): Annual savings and payback from production and rate.
+- [Home Improvement ROI Calculator](https://hubcalculator.net/calculators/home-improvement-roi.html): Resale ROI from project cost and value added.
+- [Construction hub](https://hubcalculator.net/construction.html): All 20 construction calculators grouped by topic.
+
+## Math
+
+- [Percentage Calculator](https://hubcalculator.net/calculators/percentage.html): Percent of a number, percent change, and reverse percent.
+- [Fraction Calculator](https://hubcalculator.net/calculators/fraction.html): Add, subtract, multiply, or divide fractions.
+- [Average Calculator](https://hubcalculator.net/calculators/average.html): Mean, median, and mode of a list of numbers.
+- [Ratio Calculator](https://hubcalculator.net/calculators/ratio.html): Simplify a ratio or solve for a missing term.
+- [Triangle Calculator](https://hubcalculator.net/calculators/triangle.html): Area, perimeter, and sides using Heron's formula.
+- [Circle Calculator](https://hubcalculator.net/calculators/circle.html): Area, circumference, and diameter from radius.
+- [Area Calculator](https://hubcalculator.net/calculators/area.html): Area of a rectangle, triangle, circle, or trapezoid.
+- [Volume Calculator](https://hubcalculator.net/calculators/volume.html): Volume of a prism, cylinder, sphere, or cone.
+- [Quadratic Equation Calculator](https://hubcalculator.net/calculators/quadratic.html): Roots, discriminant, and vertex of a quadratic equation.
+- [Scientific Notation Calculator](https://hubcalculator.net/calculators/scientific-notation.html): Convert, multiply, or divide numbers in scientific notation.
+- [Standard Deviation Calculator](https://hubcalculator.net/calculators/standard-deviation.html): Population and sample standard deviation of a list.
+- [Probability Calculator](https://hubcalculator.net/calculators/probability.html): Single, both, and either probabilities from event odds.
+- [GPA Calculator](https://hubcalculator.net/calculators/gpa.html): Weighted GPA on a 4.0 scale from course grades and credits.
+- [Grade Calculator](https://hubcalculator.net/calculators/grade.html): Course grade from weighted assignment scores.
+- [Test Score Calculator](https://hubcalculator.net/calculators/test-score.html): Percentage score and letter grade from correct and total questions.
+- [Final Grade Needed Calculator](https://hubcalculator.net/calculators/final-grade-needed.html): Score needed on the final to hit a target course grade.
+- [Math hub](https://hubcalculator.net/math.html): All 16 math calculators grouped by topic.
+
+## Date
+
+- [Age Calculator](https://hubcalculator.net/calculators/age.html): Exact age in years, months, and days from a birth date.
+- [Date Difference Calculator](https://hubcalculator.net/calculators/date-difference.html): Days, weeks, and months between two dates.
+- [Countdown Calculator](https://hubcalculator.net/calculators/countdown.html): Days remaining until a target date.
+- [Hours Calculator](https://hubcalculator.net/calculators/hours.html): Duration between two clock times, including overnight.
+- [Timesheet Calculator](https://hubcalculator.net/calculators/timesheet.html): Total hours from multiple clock-in/out rows and breaks.
+- [Overtime Calculator](https://hubcalculator.net/calculators/overtime.html): Overtime hours and pay from regular and overtime rates.
+- [Business Days Calculator](https://hubcalculator.net/calculators/business-days.html): Business days between two dates, excluding weekends and holidays.
+- [Time Zone Converter](https://hubcalculator.net/calculators/time-zone-converter.html): Convert a time between two manual UTC offsets.
+- [Meeting Cost Calculator](https://hubcalculator.net/calculators/meeting-cost.html): Cost of a meeting from attendee count, blended rate, and duration.
+- [Pomodoro Calculator](https://hubcalculator.net/calculators/pomodoro.html): Pomodoro cycle length and break schedule from work and break settings.
+- [Date hub](https://hubcalculator.net/date.html): All 10 date, time and productivity calculators.
+
+## Converter
+
+- [Unit Converter](https://hubcalculator.net/calculators/unit-converter.html): General-purpose length, weight, volume, and temperature conversion.
+- [Temperature Converter](https://hubcalculator.net/calculators/temperature.html): Celsius, Fahrenheit, and Kelvin conversion.
+- [Length Converter](https://hubcalculator.net/calculators/length.html): Convert between mm, cm, m, km, in, ft, yd, and mi.
+- [Weight Converter](https://hubcalculator.net/calculators/weight.html): Convert between mg, g, kg, t, oz, lb, and st.
+- [Cooking Measurement Converter](https://hubcalculator.net/calculators/cooking-measurement.html): Convert recipe volumes and weights, with density for cross-type.
+- [Recipe Scaling Converter](https://hubcalculator.net/calculators/recipe-scaling.html): Scale a mixed-unit ingredient list by a factor, preserving units.
+- [Fuel Economy Converter](https://hubcalculator.net/calculators/fuel-economy.html): Convert between MPG (US), MPG (UK), L/100km, and km/L.
+- [Fuel Cost Calculator](https://hubcalculator.net/calculators/fuel-cost.html): Trip fuel cost from distance, efficiency, and price.
+- [EV Charging Cost Calculator](https://hubcalculator.net/calculators/ev-charging-cost.html): Cost to charge an EV from battery size, rate, and efficiency.
+- [Road Trip Cost Calculator](https://hubcalculator.net/calculators/road-trip-cost.html): Total fuel and toll cost for a road trip.
+- [Travel Budget Calculator](https://hubcalculator.net/calculators/travel-budget.html): Total trip budget from flights, lodging, food, and activities.
+- [Luggage Size Calculator](https://hubcalculator.net/calculators/luggage-size.html): Check bag dimensions against an airline linear limit.
+- [Converter hub](https://hubcalculator.net/converter.html): All 12 converter calculators grouped by topic.
+
+## Food
+
+- [Recipe Scaler](https://hubcalculator.net/calculators/recipe-scaler.html): Scale a recipe's ingredient quantities by serving count.
+- [Serving Size Calculator](https://hubcalculator.net/calculators/serving-size.html): Calories and macros actually eaten from a nutrition label.
+- [Macros for Recipes Calculator](https://hubcalculator.net/calculators/macros-for-recipes.html): Total and per-serving macros from per-ingredient per-100 g data.
+- [Pizza Dough Calculator](https://hubcalculator.net/calculators/pizza-dough.html): Dough quantities for pizza by size and number of pizzas.
+- [Bread Hydration Calculator](https://hubcalculator.net/calculators/bread-hydration.html): Baker's percentage hydration from flour and water.
+- [Coffee Ratio Calculator](https://hubcalculator.net/calculators/coffee-ratio.html): Coffee dose and water weight for any 1:N brew ratio.
+- [Cooking Time Converter](https://hubcalculator.net/calculators/cooking-time-converter.html): Cooking time between conventional and convection ovens, or scale by factor.
+- [Food hub](https://hubcalculator.net/food.html): All 7 food calculators grouped by topic.
+
+## Optional
+
+- [Home](https://hubcalculator.net/): Homepage listing all 9 categories and 151 calculators.
+- [About](https://hubcalculator.net/about.html): What CalcHub is, how calculators are built, and how to get in touch.
+- [Privacy Policy](https://hubcalculator.net/privacy.html): No accounts, no cookies, no analytics, no data collection.
+- [Sitemap](https://hubcalculator.net/sitemap.xml): Machine-readable list of every canonical URL.
