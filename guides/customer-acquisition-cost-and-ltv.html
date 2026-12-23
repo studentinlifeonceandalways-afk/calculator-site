@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Calculate Customer Acquisition Cost (CAC) and LTV | CalcHub</title>
+  <meta name="description" content="CAC from sales and marketing spend, LTV from ARPU, margin, and churn, and why the LTV:CAC ratio is the number that tells you if growth is healthy." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How to Calculate Customer Acquisition Cost (CAC) and LTV | CalcHub" />
+  <meta property="og:description" content="CAC from sales and marketing spend, LTV from ARPU, margin, and churn, and why the LTV:CAC ratio is the number that tells you if growth is healthy." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Calculate Customer Acquisition Cost (CAC) and LTV | CalcHub" />
+  <meta name="twitter:description" content="CAC from sales and marketing spend, LTV from ARPU, margin, and churn, and why the LTV:CAC ratio is the number that tells you if growth is healthy." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html#article",
+        "headline": "How to Calculate Customer Acquisition Cost (CAC) and LTV",
+        "description": "CAC from sales and marketing spend, LTV from ARPU, margin, and churn, and why the LTV:CAC ratio is the number that tells you if growth is healthy.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How to Calculate Customer Acquisition Cost (CAC) and LTV", "item": "https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is the CAC formula?", "acceptedAnswer": { "@type": "Answer", "text": "CAC = total sales and marketing spend in a period divided by the number of new customers acquired in that period. Count fully-loaded spend — salaries, tools, ad budget, agency fees — over the same window as the new-customer count." } },
+          { "@type": "Question", "name": "What is a good LTV to CAC ratio?", "acceptedAnswer": { "@type": "Answer", "text": "A common benchmark is 3:1 — the lifetime value of a customer is about three times what it cost to acquire them. Below 1:1 means you lose money on every customer; above 5:1 often suggests you are underinvesting in growth." } },
+          { "@type": "Question", "name": "How do I calculate LTV?", "acceptedAnswer": { "@type": "Answer", "text": "A simple version is LTV = ARPU × gross margin ÷ churn rate. ARPU is average revenue per user per period, margin is the share of revenue left after serving costs, and churn is the share of customers lost per period." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How to Calculate Customer Acquisition Cost (CAC) and LTV</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How to Calculate Customer Acquisition Cost (CAC) and LTV</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">CAC and LTV answer two questions every growth-minded business needs: what does a new customer cost to acquire, and how much profit will that customer produce over their lifetime? The ratio between them — LTV:CAC — is one of the clearest signals of whether growth is healthy or burning cash. This guide shows both formulas, explains what counts as "fully-loaded" spend, works through an example at $50,000 of S&amp;M spend and 100 new customers, and covers the ratio benchmarks that keep showing up in SaaS metrics writing. The <a href="../calculators/cac.html">CAC calculator</a> and <a href="../calculators/ltv.html">LTV calculator</a> do the arithmetic.</p>
+
+      <p><a class="btn" href="../calculators/cac.html">Try the CAC Calculator →</a></p>
+
+      <h2>The CAC formula</h2>
+      <p><strong>CAC = total sales and marketing spend ÷ new customers acquired</strong></p>
+      <p>The definition sounds simple, but the two inputs are where most reporting goes wrong. On the spend side, count fully-loaded cost: salaries and commissions for sales and marketing staff, ad budget, tools and subscriptions, agency and contractor fees, events, content production. On the customer side, count only new customers in the same window — not reactivations, not upgrades.</p>
+      <p>The window matters too. If you spent $50,000 on a campaign in March and those leads take 90 days to close, comparing March spend to March closes will overstate CAC. Align the periods to the sales cycle.</p>
+
+      <h2>The LTV formula</h2>
+      <p><strong>LTV = ARPU × gross margin ÷ churn rate</strong></p>
+      <p>ARPU is average revenue per user per period (monthly is common). Gross margin is the share of revenue left after the direct costs of serving the customer — hosting, support, payment fees. Churn is the fraction of customers who leave per period.</p>
+      <p>A simple check: if ARPU is $50/month, gross margin is 80%, and monthly churn is 4%, LTV = 50 × 0.80 ÷ 0.04 = <strong>$1,000</strong>. That is the cumulative gross profit you expect from a customer over their remaining lifetime.</p>
+      <p>This version uses gross margin rather than revenue because acquiring customers with a low-margin product and a high-margin one are fundamentally different businesses. It also assumes churn is stable — if churn is trending up, the LTV is overstated.</p>
+
+      <h2>Worked example</h2>
+      <p>Suppose a SaaS company spends $50,000 in sales and marketing in a quarter and closes 100 new customers. CAC = 50,000 ÷ 100 = <strong>$500</strong>.</p>
+      <p>Those customers have $50/month ARPU, 80% gross margin, and 4% monthly churn, so LTV = <strong>$1,000</strong> as above.</p>
+      <p>LTV:CAC = 1,000 ÷ 500 = <strong>2:1</strong>. That is below the commonly cited 3:1 healthy target. It does not mean the business is failing — it means growth is closer to break-even than to compound. Either LTV needs to rise (lower churn, higher ARPU, better margin) or CAC needs to fall (better conversion, lower ad costs, more efficient channels).</p>
+
+      <table>
+        <thead>
+          <tr><th>Metric</th><th>Value</th><th>Note</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>S&amp;M spend (quarter)</td><td>$50,000</td><td>Fully loaded</td></tr>
+          <tr><td>New customers</td><td>100</td><td>Same window</td></tr>
+          <tr><td>CAC</td><td>$500</td><td>50,000 ÷ 100</td></tr>
+          <tr><td>ARPU (monthly)</td><td>$50</td><td>Average</td></tr>
+          <tr><td>Gross margin</td><td>80%</td><td>After serving costs</td></tr>
+          <tr><td>Monthly churn</td><td>4%</td><td>Share lost per month</td></tr>
+          <tr><td>LTV</td><td>$1,000</td><td>50 × 0.80 ÷ 0.04</td></tr>
+          <tr><td>LTV:CAC</td><td>2:1</td><td>Below 3:1 target</td></tr>
+        </tbody>
+      </table>
+
+      <h2>The LTV:CAC ratio and payback</h2>
+      <p>A ratio of 3:1 is the most-cited benchmark; it appears in David Skok's widely referenced "SaaS Metrics 2.0" and in most investor decks. The logic is that 1× returns your acquisition cost, another 1× covers overhead and operations, and the third 1× is real profit. Below 1:1 you lose money on every customer. Above roughly 5:1, the common interpretation is that you are underinvesting in growth — if every $1 of CAC produces $5 of LTV, you should be spending more.</p>
+      <p>The companion metric is <strong>payback period</strong> — how many months of gross profit it takes to recover CAC. At $500 CAC and $40/month gross profit per customer ($50 × 80%), payback is about 12.5 months. Payback matters because cash spent now is gone now, whatever LTV says years later.</p>
+      <p>A <a href="../calculators/churn.html">churn calculator</a> shows how sensitive LTV is to small churn changes — moving from 4% to 3% raises LTV from $1,000 to $1,333. On the recurring-revenue side, a <a href="../calculators/mrr-arr.html">MRR/ARR calculator</a> connects ARPU and customer count to total revenue, and the <a href="../calculators/saas-quick-ratio.html">SaaS Quick Ratio</a> combines new and churned revenue into a growth-efficiency signal.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>SaaS company, one quarter:</strong></p>
+        <ul>
+          <li>S&amp;M spend: <strong>$50,000</strong></li>
+          <li>New customers: <strong>100</strong></li>
+          <li>CAC: 50,000 ÷ 100 = <strong>$500</strong></li>
+          <li>LTV: 50 × 0.80 ÷ 0.04 = <strong>$1,000</strong></li>
+          <li>LTV:CAC: <strong>2:1</strong> (below the 3:1 healthy benchmark)</li>
+          <li>Payback: 500 ÷ (50 × 0.80) = <strong>12.5 months</strong></li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the CAC formula?</h3>
+        <p>CAC = total sales and marketing spend in a period divided by the number of new customers acquired in that period. Count fully-loaded spend — salaries, tools, ad budget, agency fees — over the same window as the new-customer count.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is a good LTV to CAC ratio?</h3>
+        <p>A common benchmark is 3:1 — the lifetime value of a customer is about three times what it cost to acquire them. Below 1:1 means you lose money on every customer; above 5:1 often suggests you are underinvesting in growth.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How do I calculate LTV?</h3>
+        <p>A simple version is LTV = ARPU × gross margin ÷ churn rate. ARPU is average revenue per user per period, margin is the share of revenue left after serving costs, and churn is the share of customers lost per period.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/cac.html">CAC Calculator</a> — Customer acquisition cost from sales and marketing spend.</li>
+          <li><a href="../calculators/ltv.html">LTV Calculator</a> — Customer lifetime value from ARPU, margin, and churn.</li>
+          <li><a href="../calculators/churn.html">Churn Rate Calculator</a> — Monthly or annual customer churn from starting and lost counts.</li>
+          <li><a href="../calculators/saas-quick-ratio.html">SaaS Quick Ratio</a> — Growth efficiency from new and churned MRR.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="what-is-a-good-roas.html">What Is a Good ROAS? (Return on Ad Spend Benchmarks)</a></li>
+          <li><a href="break-even-analysis.html">Break-Even Analysis: How Many Units Do You Need to Sell?</a></li>
+          <li><a href="markup-vs-profit-margin.html">Markup vs Profit Margin: What's the Difference?</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> David Skok "SaaS Metrics 2.0".</p>
+        <p>This calculator is for informational purposes only and is not financial or business advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
