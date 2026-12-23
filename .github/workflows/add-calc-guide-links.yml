@@ -1,0 +1,52 @@
+name: Add calculator-to-guide reverse links
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  add-links:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run injector
+        run: python3 .github/scripts/add_calc_guide_links.py
+
+      - name: Sanity check HTML and guide targets
+        run: |
+          python3 - <<'PY'
+          import re, glob, os
+          broken = 0
+          missing_guides = []
+          for f in glob.glob("calculators/*.html"):
+              s = open(f, encoding="utf-8").read()
+              if len(re.findall(r'<a\b', s)) != s.count('</a>'):
+                  print(f"anchor mismatch {f}"); broken += 1
+              if len(re.findall(r'<li\b', s)) != s.count('</li>'):
+                  print(f"li mismatch {f}"); broken += 1
+              for m in re.finditer(r'href="\.\./guides/([^"]+)\.html"', s):
+                  guide_slug = m.group(1)
+                  if not os.path.exists(f"guides/{guide_slug}.html"):
+                      missing_guides.append((f, guide_slug))
+          print(f"Broken tags: {broken}")
+          print(f"Missing guide files: {len(missing_guides)}")
+          for f, g in missing_guides[:10]:
+              print(f"  {f} -> guides/{g}.html")
+          exit(1 if (broken or missing_guides) else 0)
+          PY
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "No changes to commit"
+          else
+            git add -A
+            git commit -m "Add calculator-to-guide reverse links"
+            git push
+          fi
