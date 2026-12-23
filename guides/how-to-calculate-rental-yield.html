@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Calculate Rental Yield (and What's a Good One?) | CalcHub</title>
+  <meta name="description" content="Gross yield, net yield, and how they differ from cap rate and cash-on-cash return — with a worked example and illustrative reference ranges." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/how-to-calculate-rental-yield.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How to Calculate Rental Yield (and What's a Good One?) | CalcHub" />
+  <meta property="og:description" content="Gross yield, net yield, and how they differ from cap rate and cash-on-cash return — with a worked example and illustrative reference ranges." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/how-to-calculate-rental-yield.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Calculate Rental Yield (and What's a Good One?) | CalcHub" />
+  <meta name="twitter:description" content="Gross yield, net yield, and how they differ from cap rate and cash-on-cash return — with a worked example and illustrative reference ranges." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/how-to-calculate-rental-yield.html#article",
+        "headline": "How to Calculate Rental Yield (and What's a Good One?)",
+        "description": "Gross yield, net yield, and how they differ from cap rate and cash-on-cash return — with a worked example and illustrative reference ranges.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/how-to-calculate-rental-yield.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How to Calculate Rental Yield", "item": "https://hubcalculator.net/guides/how-to-calculate-rental-yield.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is a good rental yield?", "acceptedAnswer": { "@type": "Answer", "text": "There is no universal number — yield varies widely by city, property type, and financing. Common reference ranges quoted in property-writing are illustrative, not a standard. A better approach is to compare the property's yield against alternatives in the same market and against your financing cost." } },
+          { "@type": "Question", "name": "What is the difference between gross and net rental yield?", "acceptedAnswer": { "@type": "Answer", "text": "Gross yield uses annual rent divided by property price and ignores expenses. Net yield subtracts operating expenses — taxes, insurance, maintenance, vacancy, and management — before dividing by the price. Net yield is the more meaningful number when comparing properties." } },
+          { "@type": "Question", "name": "Is rental yield the same as cap rate?", "acceptedAnswer": { "@type": "Answer", "text": "They are closely related but use different denominators. Net yield typically divides net operating income by the purchase price (or total acquisition cost). Cap rate divides net operating income by current market value. The numerator is the same; the denominator is what differs." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How to Calculate Rental Yield</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How to Calculate Rental Yield (and What's a Good One?)</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">Rental yield measures the income a property produces relative to what it costs. Gross yield is annual rent divided by price; net yield subtracts operating expenses first. The two numbers can tell very different stories, which is why investors who quote only gross yield are often comparing apples to oranges. This guide shows both formulas, walks through a $400,000 property at $3,200 per month, and explains how yield differs from cap rate and cash-on-cash return — two related metrics that answer slightly different questions. The <a href="../calculators/rental-yield.html">rental yield calculator</a> handles the arithmetic.</p>
+
+      <p><a class="btn" href="../calculators/rental-yield.html">Try the Rental Yield Calculator →</a></p>
+
+      <h2>Gross yield vs net yield</h2>
+      <p><strong>Gross yield = annual rent ÷ property price × 100</strong></p>
+      <p><strong>Net yield = (annual rent − annual expenses) ÷ property price × 100</strong></p>
+      <p>Annual expenses here are operating costs: property taxes, insurance, maintenance, a vacancy allowance, property management fees, HOA dues, and any utilities the landlord pays. Mortgage payments are not operating expenses — they are financing costs, and including them would mix two different questions.</p>
+      <p>Why the distinction matters: two properties with the same gross yield can have very different net yields. A house with high property taxes and a long history of vacancy may have a lower net yield than a condo with low carrying costs, even if their gross yields look identical.</p>
+
+      <h2>Worked example: $400,000 property at $3,200/month</h2>
+      <p>Annual rent: 3,200 × 12 = $38,400. Gross yield: 38,400 ÷ 400,000 = <strong>9.6%</strong>.</p>
+      <p>Now subtract operating expenses. Suppose property taxes are $5,000, insurance is $1,800, maintenance is $2,500, a 5% vacancy allowance is $1,920, and property management at 8% of collected rent is $3,072. Total operating expenses: <strong>$14,292</strong>.</p>
+      <p>Net operating income: 38,400 − 14,292 = <strong>$24,108</strong>. Net yield: 24,108 ÷ 400,000 = <strong>6.0%</strong>.</p>
+      <p>That is a meaningful gap — 9.6% gross became 6.0% net. The 3.6-point drop is the cost of actually running the property.</p>
+
+      <table>
+        <thead>
+          <tr><th>Line item</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Annual rent</td><td>$38,400</td></tr>
+          <tr><td>Property tax</td><td>−$5,000</td></tr>
+          <tr><td>Insurance</td><td>−$1,800</td></tr>
+          <tr><td>Maintenance</td><td>−$2,500</td></tr>
+          <tr><td>Vacancy (5%)</td><td>−$1,920</td></tr>
+          <tr><td>Management (8%)</td><td>−$3,072</td></tr>
+          <tr><td><strong>Net operating income</strong></td><td><strong>$24,108</strong></td></tr>
+          <tr><td>Gross yield</td><td>9.6%</td></tr>
+          <tr><td>Net yield</td><td>6.0%</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How yield differs from cap rate and cash-on-cash</h2>
+      <p>Three metrics are commonly confused. The numerator is the same in all three (net operating income); the denominator is what changes.</p>
+      <p><strong>Net yield</strong> divides NOI by the purchase price or total acquisition cost — the number you paid to own the property. This is the metric to use when you are deciding whether to buy.</p>
+      <p><strong>Cap rate</strong> divides NOI by the current market value. This is the metric to use when you are comparing a property you already own against other properties you could sell and buy. If the property has appreciated since purchase, the cap rate will look lower than the net yield on your original purchase price — which is expected. The <a href="../calculators/cap-rate.html">cap rate calculator</a> handles this version.</p>
+      <p><strong>Cash-on-cash return</strong> divides annual pre-tax cash flow by the cash you actually invested — down payment plus closing costs. It is the only one of the three that accounts for financing. A leveraged purchase at a mortgage rate below the cap rate will produce a cash-on-cash return higher than the cap rate; at a mortgage rate above the cap rate, lower.</p>
+      <p>Using the example above: 25% down on $400,000 is $100,000, plus $8,000 in closing costs — $108,000 cash invested. A $300,000 loan at 6.5% over 30 years is about $22,752 per year in debt service. Pre-tax cash flow = 24,108 − 22,752 = $1,356. Cash-on-cash = 1,356 ÷ 108,000 = <strong>1.26%</strong>. That is much lower than the net yield, because the mortgage is consuming most of the NOI. The <a href="../calculators/cash-on-cash-return.html">cash-on-cash return calculator</a> runs this version, and the <a href="../calculators/landlord-cash-flow.html">landlord cash flow calculator</a> extends it to a monthly view with reserves.</p>
+
+      <h2>What is a "good" yield?</h2>
+      <p>There is no universal answer. Common reference ranges — for example, roughly 5–8% gross yield being quoted in some markets — are illustrative, not a standard. Yields vary dramatically by city, property type, and financing conditions. A single-family house in a high-appreciation metro may yield 4% gross while a small multi-family property in a lower-growth area may yield 9%. Neither is "better" in isolation; they reflect different bets on income versus appreciation.</p>
+      <p>A more useful test: compare the property's net yield against the mortgage rate you would pay on it. If the net yield is comfortably above the mortgage rate, the property is likely cash-flow positive from day one. If it is below, the investment is relying on appreciation to make sense. The <a href="../calculators/rental-yield.html">rental yield calculator</a> makes the comparison easy.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$400,000 property, $3,200/month rent, $14,292 in annual operating expenses:</strong></p>
+        <ul>
+          <li>Annual rent: 3,200 × 12 = <strong>$38,400</strong></li>
+          <li>Gross yield: 38,400 ÷ 400,000 = <strong>9.6%</strong></li>
+          <li>Net operating income: 38,400 − 14,292 = <strong>$24,108</strong></li>
+          <li>Net yield: 24,108 ÷ 400,000 = <strong>6.0%</strong></li>
+          <li>Pre-tax cash flow with $300,000 at 6.5%: 24,108 − 22,752 = <strong>$1,356</strong></li>
+          <li>Cash-on-cash: 1,356 ÷ 108,000 = <strong>1.26%</strong></li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is a good rental yield?</h3>
+        <p>There is no universal number — yield varies widely by city, property type, and financing. Common reference ranges quoted in property-writing are illustrative, not a standard. A better approach is to compare the property's yield against alternatives in the same market and against your financing cost.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What is the difference between gross and net rental yield?</h3>
+        <p>Gross yield uses annual rent divided by property price and ignores expenses. Net yield subtracts operating expenses — taxes, insurance, maintenance, vacancy, and management — before dividing by the price. Net yield is the more meaningful number when comparing properties.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is rental yield the same as cap rate?</h3>
+        <p>They are closely related but use different denominators. Net yield typically divides net operating income by the purchase price (or total acquisition cost). Cap rate divides net operating income by current market value. The numerator is the same; the denominator is what differs.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/rental-yield.html">Rental Yield Calculator</a> — Gross and net yield from rent, price, and operating expenses.</li>
+          <li><a href="../calculators/cap-rate.html">Cap Rate Calculator</a> — Net operating income divided by current market value.</li>
+          <li><a href="../calculators/cash-on-cash-return.html">Cash-on-Cash Return Calculator</a> — Pre-tax cash flow against the cash actually invested.</li>
+          <li><a href="../calculators/landlord-cash-flow.html">Landlord Cash Flow Calculator</a> — Monthly cash flow after debt service, reserves, and expenses.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="rent-vs-buy.html">Rent vs Buy: How to Decide Whether Buying Makes Sense</a></li>
+          <li><a href="debt-to-income-ratio-for-mortgage.html">What Is a Good Debt-to-Income Ratio for a Mortgage?</a></li>
+          <li><a href="how-to-calculate-mortgage-payment.html">How to Calculate a Mortgage Payment Yourself (With the Formula)</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Corporate Finance Institute; CCIM Institute.</p>
+        <p>This calculator is for informational purposes only and is not financial, legal, or tax advice. Consult a qualified professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
