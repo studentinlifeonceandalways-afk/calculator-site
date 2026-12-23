@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Is Overtime Pay Calculated? (US Rules, in Plain English) | CalcHub</title>
+  <meta name="description" content="How the FLSA 40-hour threshold and 1.5× rate work, who is exempt, how state rules like California daily overtime differ, and a worked example." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How Is Overtime Pay Calculated? (US Rules, in Plain English) | CalcHub" />
+  <meta property="og:description" content="How the FLSA 40-hour threshold and 1.5× rate work, who is exempt, how state rules like California daily overtime differ, and a worked example." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Is Overtime Pay Calculated? (US Rules, in Plain English) | CalcHub" />
+  <meta name="twitter:description" content="How the FLSA 40-hour threshold and 1.5× rate work, who is exempt, how state rules like California daily overtime differ, and a worked example." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html#article",
+        "headline": "How Is Overtime Pay Calculated? (US Rules, in Plain English)",
+        "description": "How the FLSA 40-hour threshold and 1.5× rate work, who is exempt, how state rules like California daily overtime differ, and a worked example.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How Is Overtime Pay Calculated?", "item": "https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is overtime always time and a half?", "acceptedAnswer": { "@type": "Answer", "text": "Under the federal FLSA, overtime is at least 1.5 times the regular rate for hours over 40 in a workweek. State law or an employment contract can require a higher rate or count more hours, but 1.5× is the federal floor." } },
+          { "@type": "Question", "name": "Who is exempt from overtime?", "acceptedAnswer": { "@type": "Answer", "text": "Exempt employees are generally salaried and meet tests for duties and pay level — executive, administrative, professional, and certain computer or outside-sales roles. Exempt status is about the job, not the job title, and the rules are fact-specific." } },
+          { "@type": "Question", "name": "Does California calculate overtime differently?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. California requires daily overtime after 8 hours in a day and double time after 12, in addition to weekly overtime after 40 hours. Several other states have their own daily-overtime rules, so check state guidance for your location." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How Is Overtime Pay Calculated?</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How Is Overtime Pay Calculated? (US Rules, in Plain English)</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">Under US federal law, most hourly workers earn 1.5 times their regular rate for hours worked beyond 40 in a workweek. That sounds simple, and for a straightforward hourly job it is. But the rules get more interesting around exemptions, bonuses, and state laws like California's daily overtime. This guide explains the FLSA threshold, how to calculate an overtime rate, who is exempt, and how state variations change the answer. The <a href="../calculators/overtime-pay.html">overtime pay calculator</a> handles the arithmetic for your hours and rate.</p>
+
+      <p><a class="btn" href="../calculators/overtime-pay.html">Try the Overtime Pay Calculator →</a></p>
+
+      <h2>The FLSA rule: 40 hours, 1.5× rate</h2>
+      <p>The federal Fair Labor Standards Act sets a floor: non-exempt employees must receive at least 1.5 times their regular rate of pay for hours worked over 40 in a single workweek. The workweek is a fixed and regularly recurring period of 168 hours — seven consecutive 24-hour periods — and it does not have to start on Monday.</p>
+      <p><strong>Overtime rate = regular hourly rate × 1.5</strong></p>
+      <p>For an employee paid $18 per hour, the overtime rate is $27. For an employee paid a salary but classified as non-exempt, the regular rate is calculated by dividing the weekly salary by the number of hours the salary is intended to cover.</p>
+      <p>One nuance: the FLSA counts hours worked in a workweek, not a day. Working 10 hours on Monday and 6 on Tuesday is 16 hours — no federal overtime, because neither day exceeded 8 and the weekly total is under 40. State law can change that.</p>
+
+      <h2>Who is exempt from overtime</h2>
+      <p>Exempt status depends on the job, not the job title. The most common exempt categories are executive, administrative, professional, and certain outside-sales and computer roles. Each has a duties test and a pay-level test — generally a salary above a threshold set by the Department of Labor, which is adjusted periodically.</p>
+      <p>An employee who is paid a salary is not automatically exempt. If the duties do not meet the test, the employee is non-exempt and is entitled to overtime for hours over 40. Misclassification is a common source of wage claims.</p>
+      <p>Independent contractors are not employees and do not receive FLSA overtime — but the classification itself is fact-specific and frequently disputed.</p>
+
+      <h2>State variations: California and others</h2>
+      <p>Federal law sets a minimum; states can require more. California is the best-known example:</p>
+
+      <table>
+        <thead>
+          <tr><th>Hours in a day</th><th>California requirement</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Over 8, up to 12</td><td>1.5× regular rate</td></tr>
+          <tr><td>Over 12</td><td>2× regular rate</td></tr>
+          <tr><td>Over 40 in a week</td><td>1.5× (in addition to daily rules)</td></tr>
+          <tr><td>7th consecutive day worked</td><td>1.5× for first 8 hours, 2× after</td></tr>
+        </tbody>
+      </table>
+
+      <p>Several other states — including Alaska, Nevada, and Colorado — have daily overtime or other variations. If you work in one of those states, state law applies when it is more generous than the federal rule. Always check your state labor agency's guidance for your specific situation.</p>
+
+      <h2>Worked example: $18/hour, 48 hours in a week</h2>
+      <p>Regular hours: 40 × $18 = $720. Overtime hours: 8 × $27 = $216. Gross pay for the week: <strong>$936</strong>.</p>
+      <p>The effective hourly rate across all 48 hours is 936 ÷ 48 = <strong>$19.50</strong>. This is useful when comparing a job with steady overtime to a salaried role — the base rate understates what you actually earn.</p>
+      <p>If you want to see how that weekly gross becomes take-home pay after taxes and withholding, the <a href="../calculators/paycheck.html">paycheck calculator</a> converts gross to net. And to compare an hourly role against a salaried offer, the <a href="../calculators/hourly-to-salary.html">hourly to salary calculator</a> and <a href="../calculators/salary-to-hourly.html">salary to hourly calculator</a> work in both directions.</p>
+
+      <table>
+        <thead>
+          <tr><th>Hours</th><th>Rate</th><th>Pay</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>40 regular</td><td>$18.00</td><td>$720.00</td></tr>
+          <tr><td>8 overtime</td><td>$27.00</td><td>$216.00</td></tr>
+          <tr><td>Total 48</td><td>—</td><td><strong>$936.00</strong></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$18/hour, 48 hours in one workweek:</strong></p>
+        <ul>
+          <li>Regular rate: <strong>$18.00/hour</strong></li>
+          <li>Overtime rate: 18 × 1.5 = <strong>$27.00/hour</strong></li>
+          <li>Regular pay: 40 × 18 = <strong>$720.00</strong></li>
+          <li>Overtime pay: 8 × 27 = <strong>$216.00</strong></li>
+          <li>Weekly gross: <strong>$936.00</strong> (effective $19.50/hour)</li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is overtime always time and a half?</h3>
+        <p>Under the federal FLSA, overtime is at least 1.5 times the regular rate for hours over 40 in a workweek. State law or an employment contract can require a higher rate or count more hours, but 1.5× is the federal floor.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Who is exempt from overtime?</h3>
+        <p>Exempt employees are generally salaried and meet tests for duties and pay level — executive, administrative, professional, and certain computer or outside-sales roles. Exempt status is about the job, not the job title, and the rules are fact-specific.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does California calculate overtime differently?</h3>
+        <p>Yes. California requires daily overtime after 8 hours in a day and double time after 12, in addition to weekly overtime after 40 hours. Several other states have their own daily-overtime rules, so check state guidance for your location.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/overtime-pay.html">Overtime Pay Calculator</a> — Regular and overtime pay from hourly rate and hours worked.</li>
+          <li><a href="../calculators/paycheck.html">Paycheck Calculator</a> — Gross-to-net pay after federal, state, and FICA withholding.</li>
+          <li><a href="../calculators/hourly-to-salary.html">Hourly to Salary Calculator</a> — Annual salary equivalent from an hourly wage.</li>
+          <li><a href="../calculators/salary-to-hourly.html">Salary to Hourly Calculator</a> — Hourly equivalent from an annual salary.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="how-much-emergency-fund.html">How Much Should I Save for an Emergency Fund?</a></li>
+          <li><a href="401k-vs-roth-ira.html">401(k) vs Roth IRA vs Traditional IRA: Where Should You Save First?</a></li>
+          <li><a href="debt-snowball-vs-avalanche.html">Debt Snowball vs Debt Avalanche: Which Pays Off Debt Faster?</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> US FLSA 40-hour weekly overtime convention.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
