@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Calculate Your One-Rep Max Safely | CalcHub</title>
+  <meta name="description" content="The Epley and Brzycki formulas for estimating 1RM, why they are estimates, why testing a true max is risky, and how to use percentages instead." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How to Calculate Your One-Rep Max Safely | CalcHub" />
+  <meta property="og:description" content="The Epley and Brzycki formulas for estimating 1RM, why they are estimates, why testing a true max is risky, and how to use percentages instead." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Calculate Your One-Rep Max Safely | CalcHub" />
+  <meta name="twitter:description" content="The Epley and Brzycki formulas for estimating 1RM, why they are estimates, why testing a true max is risky, and how to use percentages instead." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html#article",
+        "headline": "How to Calculate Your One-Rep Max Safely",
+        "description": "The Epley and Brzycki formulas for estimating 1RM, why they are estimates, why testing a true max is risky, and how to use percentages instead.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How to Calculate Your One-Rep Max Safely", "item": "https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is the Epley formula accurate?", "acceptedAnswer": { "@type": "Answer", "text": "It is a reasonable estimate for rep ranges in the roughly 1-to-10 range, and less accurate above that. Individual differences in muscle fiber type and technique cause real variation, so treat the output as a training guide, not a precise maximum." } },
+          { "@type": "Question", "name": "Should I actually test my one-rep max?", "acceptedAnswer": { "@type": "Answer", "text": "For most lifters, no — especially without a spotter and technique experience. Submaximal estimates give you enough information to set training percentages with much less injury risk. If you do test, do it fresh, warmed up, and with a spotter." } },
+          { "@type": "Question", "name": "What percentage of 1RM should I train at?", "acceptedAnswer": { "@type": "Answer", "text": "Common training zones: around 85% and up for strength work (low reps), 70–85% for hypertrophy, and 60–70% for endurance. These are starting points — individual response and exercise selection matter." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How to Calculate Your One-Rep Max Safely</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How to Calculate Your One-Rep Max Safely</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">Your one-rep max — 1RM — is the most weight you can lift once with good form. Knowing it lets you set training percentages (like "work at 75% of 1RM"), which is why most strength programs are built around it. But actually testing a true 1RM is risky and unnecessary for most people: submaximal estimates from a set of 5 or 8 reps get close enough to program from. This guide covers the two most common formulas, Epley and Brzycki, works through an example, and explains how to convert the estimate into training weights. The <a href="../calculators/one-rep-max.html">one-rep max calculator</a> runs both formulas.</p>
+
+      <p><a class="btn" href="../calculators/one-rep-max.html">Try the One-Rep Max Calculator →</a></p>
+
+      <h2>Why estimate instead of testing</h2>
+      <p>Testing a genuine 1RM means loading a bar near your absolute limit, performing one rep, and hoping your technique holds. For experienced lifters with spotters and good technique, that is a controlled stress. For everyone else, it is a recipe for back injuries, strained shoulders, and technical breakdowns that teach bad movement patterns.</p>
+      <p>Submaximal estimates ask for a set you can actually complete — typically 3 to 10 reps at a weight you can handle — and extrapolate. The estimate is usually within 5–10% of a true max for most lifters in the 1–10 rep range, which is accurate enough for programming.</p>
+
+      <h2>The two formulas: Epley and Brzycki</h2>
+      <p>Both formulas take a weight lifted for a number of reps and estimate what you could lift once.</p>
+      <p><strong>Epley (1985):</strong> 1RM = weight × (1 + reps ÷ 30)</p>
+      <p><strong>Brzycki (1993):</strong> 1RM = weight × 36 ÷ (37 − reps)</p>
+      <p>The two usually give very similar answers in the 1–10 rep range and diverge as reps climb. Above about 10 reps, both formulas lose accuracy — the estimate is too high, because muscular endurance becomes the limiting factor rather than strength.</p>
+
+      <table>
+        <thead>
+          <tr><th>Weight lifted</th><th>Reps</th><th>Epley 1RM</th><th>Brzycki 1RM</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>80 kg</td><td>5</td><td>93.3 kg</td><td>90.0 kg</td></tr>
+          <tr><td>80 kg</td><td>8</td><td>101.3 kg</td><td>98.5 kg</td></tr>
+          <tr><td>80 kg</td><td>10</td><td>106.7 kg</td><td>104.1 kg</td></tr>
+          <tr><td>80 kg</td><td>12</td><td>112.0 kg</td><td>109.6 kg</td></tr>
+        </tbody>
+      </table>
+
+      <p>Notice how both estimates climb as the rep count rises — at 12 reps, both are well above what the lifter could actually do for one rep. This is why the formulas are usually recommended for sets of 10 or fewer.</p>
+
+      <h2>Worked example</h2>
+      <p>Suppose you lift 80 kg for 5 reps. Epley: 80 × (1 + 5 ÷ 30) = 80 × 1.167 = 93.3 kg. Brzycki: 80 × 36 ÷ (37 − 5) = 2,880 ÷ 32 = 90.0 kg. The two agree within about 4%, giving an estimated 1RM in the 90–93 kg range.</p>
+      <p>Use the lower number if you are conservative about loading; the average if you want a single figure.</p>
+
+      <h2>Turning 1RM into training weights</h2>
+      <p>Most programs specify a percentage of 1RM for working sets. Common training zones:</p>
+
+      <table>
+        <thead>
+          <tr><th>% of 1RM</th><th>Typical reps</th><th>Typical focus</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>85–95%</td><td>1–3</td><td>Maximal strength</td></tr>
+          <tr><td>75–85%</td><td>4–6</td><td>Strength</td></tr>
+          <tr><td>67–75%</td><td>8–12</td><td>Hypertrophy</td></tr>
+          <tr><td>60–67%</td><td>12–15+</td><td>Endurance, technique</td></tr>
+        </tbody>
+      </table>
+
+      <p>So a 90 kg 1RM means 75% is 67.5 kg — a working weight for hypertrophy sets. These zones are conventional starting points; individual response, exercise, and fatigue all shift them.</p>
+      <p>For conditioning work alongside strength training, the <a href="../calculators/pace.html">pace calculator</a> and <a href="../calculators/heart-rate-zone.html">heart rate zone calculator</a> help target cardiovascular intensity, which is a separate axis from 1RM percentages.</p>
+
+      <h2>Safety notes</h2>
+      <p>If you do test a true 1RM, treat it as an event: warm up thoroughly, use a spotter, work up in small jumps, and stop if your form breaks. For most lifters, estimates from a 5-rep set give all the information needed with far less risk.</p>
+      <p>Re-estimate your 1RM every 6–12 weeks as your training progresses, and never use an old estimate as your working max after a break — detraining is real, and the estimate will be too high.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>80 kg for 5 reps:</strong></p>
+        <ul>
+          <li>Epley: 80 × (1 + 5 ÷ 30) = <strong>93.3 kg</strong></li>
+          <li>Brzycki: 80 × 36 ÷ (37 − 5) = <strong>90.0 kg</strong></li>
+          <li>Consensus estimate: <strong>~90–93 kg</strong></li>
+          <li>75% (hypertrophy): 90 × 0.75 = <strong>~67.5 kg</strong></li>
+          <li>85% (strength): 90 × 0.85 = <strong>~76.5 kg</strong></li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is the Epley formula accurate?</h3>
+        <p>It is a reasonable estimate for rep ranges in the roughly 1-to-10 range, and less accurate above that. Individual differences in muscle fiber type and technique cause real variation, so treat the output as a training guide, not a precise maximum.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Should I actually test my one-rep max?</h3>
+        <p>For most lifters, no — especially without a spotter and technique experience. Submaximal estimates give you enough information to set training percentages with much less injury risk. If you do test, do it fresh, warmed up, and with a spotter.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What percentage of 1RM should I train at?</h3>
+        <p>Common training zones: around 85% and up for strength work (low reps), 70–85% for hypertrophy, and 60–70% for endurance. These are starting points — individual response and exercise selection matter.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/one-rep-max.html">One-Rep Max Calculator</a> — Estimated 1RM from a weight and rep count using Epley and Brzycki.</li>
+          <li><a href="../calculators/pace.html">Pace Calculator</a> — Running or cycling pace from distance and time.</li>
+          <li><a href="../calculators/heart-rate-zone.html">Heart Rate Zone Calculator</a> — Training zones from age-based maximum heart rate.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="how-many-calories-per-day.html">How Many Calories Should You Eat Per Day? TDEE Explained</a></li>
+          <li><a href="macro-splits-explained.html">Macro Splits Explained: Protein, Carbs, and Fat Targets</a></li>
+          <li><a href="how-much-water-should-i-drink.html">How Much Water Should You Drink? A Real Formula</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Epley (1985); Brzycki (1993).</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
