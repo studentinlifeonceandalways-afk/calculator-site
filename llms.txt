@@ -203,6 +203,31 @@ Sitemap: https://hubcalculator.net/sitemap.xml
 
 ## Optional
 
+## Guides
+
+- [How to Calculate a Mortgage Payment Yourself](https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html): The amortization formula, a $300,000 example at 6.5%, and how taxes, insurance, and PMI turn it into PITI.
+- [How to Calculate Your BMI](https://hubcalculator.net/guides/how-to-calculate-bmi.html): The kg/m² formula, a worked example, WHO categories, and three limitations that make BMI a starting point.
+- [Markup vs Profit Margin](https://hubcalculator.net/guides/markup-vs-profit-margin.html): Why margin is not markup, with a $100 cost example, a conversion table, and when to use each.
+- [Debt Snowball vs Debt Avalanche](https://hubcalculator.net/guides/debt-snowball-vs-avalanche.html): A three-debt example comparing the two payoff methods and where each one wins.
+- [What Is a Good Debt-to-Income Ratio for a Mortgage?](https://hubcalculator.net/guides/debt-to-income-ratio-for-mortgage.html): Front-end and back-end DTI formulas, 28/36 and 43% thresholds, and a worked example.
+- [How Much Should I Save for an Emergency Fund?](https://hubcalculator.net/guides/how-much-emergency-fund.html): The 3/6/9-month rules, when each applies, and a $4,000/month worked example.
+- [401(k) vs Roth IRA vs Traditional IRA](https://hubcalculator.net/guides/401k-vs-roth-ira.html): The standard savings order and how traditional and Roth tax treatment differs.
+- [How Is Overtime Pay Calculated?](https://hubcalculator.net/guides/how-is-overtime-pay-calculated.html): The FLSA 40-hour threshold, 1.5× rate, exemptions, and state variations.
+- [How Many Calories Should You Eat Per Day?](https://hubcalculator.net/guides/how-many-calories-per-day.html): BMR, the Mifflin-St Jeor formula, TDEE, and realistic deficit and surplus ranges.
+- [Macro Splits Explained](https://hubcalculator.net/guides/macro-splits-explained.html): Common macro splits, protein per kg benchmarks, and fat minimums.
+- [How Much Water Should You Drink?](https://hubcalculator.net/guides/how-much-water-should-i-drink.html): The 35 ml/kg rule, exercise and food adjustments, and the hyponatremia risk.
+- [How to Calculate Your One-Rep Max Safely](https://hubcalculator.net/guides/how-to-calculate-one-rep-max.html): The Epley and Brzycki formulas and how to turn them into training percentages.
+- [How to Calculate Customer Acquisition Cost (CAC) and LTV](https://hubcalculator.net/guides/customer-acquisition-cost-and-ltv.html): Both formulas, the LTV:CAC ratio, and payback period.
+- [Break-Even Analysis](https://hubcalculator.net/guides/break-even-analysis.html): Break-even units from fixed costs and contribution margin, plus what the model leaves out.
+- [What Is a Good ROAS?](https://hubcalculator.net/guides/what-is-a-good-roas.html): ROAS, break-even ROAS from margin, and how to read benchmarks.
+- [How to Price Freelance Projects](https://hubcalculator.net/guides/how-to-price-freelance-work.html): Back into an hourly rate from target income and billable hours.
+- [Sales Tax vs VAT vs GST](https://hubcalculator.net/guides/vat-vs-gst.html): Multi-stage vs single-stage consumption tax, with a supply-chain example.
+- [How to Calculate Rental Yield](https://hubcalculator.net/guides/how-to-calculate-rental-yield.html): Gross yield, net yield, and how they differ from cap rate and cash-on-cash.
+- [Rent vs Buy](https://hubcalculator.net/guides/rent-vs-buy.html): The 5-year rule, total cost of ownership, and a worked example.
+- [How Much Concrete Do You Need?](https://hubcalculator.net/guides/how-much-concrete-do-i-need.html): Cubic yards from length, width, and thickness, plus overage guidance.
+- [How to Calculate How Much Paint You Need](https://hubcalculator.net/guides/how-much-paint-do-i-need.html): Wall area minus openings, coverage per gallon, and two-coat math.
+- [How Much Does Solar Save You?](https://hubcalculator.net/guides/solar-panel-savings-explained.html): Annual production × rate, payback period, and the assumptions behind the estimate.
+
 - [Home](https://hubcalculator.net/): Homepage listing all 9 categories and 151 calculators.
 - [About](https://hubcalculator.net/about.html): What CalcHub is, how calculators are built, and how to get in touch.
 - [Privacy Policy](https://hubcalculator.net/privacy.html): No accounts, no cookies, no analytics, no data collection.
