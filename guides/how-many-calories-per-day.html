@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Many Calories Should You Eat Per Day? TDEE Explained | CalcHub</title>
+  <meta name="description" content="How BMR and an activity multiplier combine into TDEE, the Mifflin-St Jeor formula, and realistic deficit and surplus ranges — with a worked example." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/how-many-calories-per-day.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How Many Calories Should You Eat Per Day? TDEE Explained | CalcHub" />
+  <meta property="og:description" content="How BMR and an activity multiplier combine into TDEE, the Mifflin-St Jeor formula, and realistic deficit and surplus ranges — with a worked example." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/how-many-calories-per-day.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Many Calories Should You Eat Per Day? TDEE Explained | CalcHub" />
+  <meta name="twitter:description" content="How BMR and an activity multiplier combine into TDEE, the Mifflin-St Jeor formula, and realistic deficit and surplus ranges — with a worked example." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/how-many-calories-per-day.html#article",
+        "headline": "How Many Calories Should You Eat Per Day? TDEE Explained",
+        "description": "How BMR and an activity multiplier combine into TDEE, the Mifflin-St Jeor formula, and realistic deficit and surplus ranges — with a worked example.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/how-many-calories-per-day.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How Many Calories Should You Eat Per Day?", "item": "https://hubcalculator.net/guides/how-many-calories-per-day.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is the difference between BMR and TDEE?", "acceptedAnswer": { "@type": "Answer", "text": "BMR is the calories your body burns at complete rest — breathing, circulation, and cell maintenance. TDEE is BMR multiplied by an activity factor, so it also includes movement, exercise, and digestion. TDEE is the number to compare against what you eat." } },
+          { "@type": "Question", "name": "How many calories should I cut to lose weight?", "acceptedAnswer": { "@type": "Answer", "text": "A common starting point is a deficit of about 300 to 500 calories per day, which tends to produce gradual loss. Larger deficits can work short term but are harder to sustain and risk muscle loss. Do not drop below about 1,200 kcal/day (women) or 1,500 kcal/day (men) without medical supervision." } },
+          { "@type": "Question", "name": "Is the Mifflin-St Jeor formula accurate?", "acceptedAnswer": { "@type": "Answer", "text": "It is one of the more accurate simple equations for estimating resting energy expenditure in most adults, but it is still an estimate. Individual metabolism varies, so treat the output as a starting point and adjust based on how your weight responds over several weeks." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How Many Calories Should You Eat Per Day?</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How Many Calories Should You Eat Per Day? TDEE Explained</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">Your daily calorie target comes from two numbers: your resting metabolism (BMR) and how much you move (an activity multiplier). Multiply them together and you get TDEE — total daily energy expenditure — which is the number of calories that roughly maintains your current weight. Eat a little under it to lose weight, a little over to gain, and about equal to stay the same. This guide explains the Mifflin-St Jeor formula that most calculators use, walks through an example at 70 kg, and sets realistic bounds on how large a deficit or surplus should be. The <a href="../calculators/calorie.html">calorie calculator</a> runs the math for your stats.</p>
+
+      <p><a class="btn" href="../calculators/calorie.html">Try the Calorie Calculator →</a></p>
+
+      <h2>BMR vs TDEE: the two numbers</h2>
+      <p><strong>BMR</strong> — basal metabolic rate — is the energy your body uses at complete rest to keep organs running. For most adults it accounts for roughly 60–70% of daily calorie burn. A <a href="../calculators/bmr.html">BMR calculator</a> estimates it from age, sex, height, and weight.</p>
+      <p><strong>TDEE</strong> — total daily energy expenditure — is BMR multiplied by an activity factor that accounts for exercise, non-exercise movement (walking, fidgeting, chores), and the energy cost of digesting food. This is the number that matters for weight management, because it is the calories you actually burn in a day.</p>
+      <p>People often compare their intake to BMR and conclude they are eating "way too much." They are usually comparing against the wrong number. BMR is what you would burn in a coma; TDEE is what you burn living your life.</p>
+
+      <h2>The Mifflin-St Jeor formula</h2>
+      <p>Most modern calculators use Mifflin-St Jeor (1990), which is more accurate than the older Harris-Benedict equation for most adults. It comes in two forms:</p>
+      <p><strong>Men:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) + 5</p>
+      <p><strong>Women:</strong> BMR = (10 × weight in kg) + (6.25 × height in cm) − (5 × age) − 161</p>
+      <p>Then multiply by an activity factor:</p>
+
+      <table>
+        <thead>
+          <tr><th>Activity level</th><th>Multiplier</th><th>Typical description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Sedentary</td><td>1.2</td><td>Desk job, little exercise</td></tr>
+          <tr><td>Lightly active</td><td>1.375</td><td>Light exercise 1–3 days/week</td></tr>
+          <tr><td>Moderately active</td><td>1.55</td><td>Moderate exercise 3–5 days/week</td></tr>
+          <tr><td>Very active</td><td>1.725</td><td>Hard exercise 6–7 days/week</td></tr>
+          <tr><td>Extra active</td><td>1.9</td><td>Physical job or twice-daily training</td></tr>
+        </tbody>
+      </table>
+
+      <p>The multipliers are conventional approximations, not precise measurements. They are useful for starting, and then you adjust based on real-world results.</p>
+
+      <h2>Worked example: 35-year-old woman, 70 kg, 165 cm, moderately active</h2>
+      <p>BMR = (10 × 70) + (6.25 × 165) − (5 × 35) − 161 = 700 + 1,031.25 − 175 − 161 = <strong>1,395 kcal/day</strong>.</p>
+      <p>TDEE = 1,395 × 1.55 = <strong>2,162 kcal/day</strong>. That is a rough maintenance target for her current lifestyle.</p>
+      <p>For fat loss, a deficit of about 300–500 kcal puts her at roughly 1,700–1,850 kcal/day. For a modest surplus, 2,300–2,400 kcal/day. These are ranges, not instructions — the right number depends on how her weight actually responds over several weeks.</p>
+
+      <h2>Deficit, maintenance, and surplus</h2>
+      <p>What changes with the target depends on the goal:</p>
+
+      <table>
+        <thead>
+          <tr><th>Goal</th><th>Typical daily intake</th><th>Expected pace</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Fat loss</td><td>TDEE − 300 to 500 kcal</td><td>~0.25–0.5 kg per week</td></tr>
+          <tr><td>Maintenance</td><td>≈ TDEE</td><td>Weight stays within a small range</td></tr>
+          <tr><td>Lean gain</td><td>TDEE + 200 to 300 kcal</td><td>~0.1–0.25 kg per week</td></tr>
+        </tbody>
+      </table>
+
+      <p>A <a href="../calculators/calorie-deficit.html">calorie deficit calculator</a> works backward from a weekly weight-loss target. To see how those calories split across protein, carbs, and fat, the <a href="../calculators/macro.html">macro calculator</a> does that step.</p>
+      <p>One safety note: very low intakes — below about 1,200 kcal/day for women and 1,500 kcal/day for men — are typically done only with medical supervision. They are hard to sustain, risk nutrient gaps, and can lead to muscle loss. If a target feels extreme, it probably is.</p>
+
+      <h2>Why the estimate can be off</h2>
+      <p>Mifflin-St Jeor is a population equation. It is reasonably accurate for most adults but can miss for very muscular people (who burn more than predicted), people with high body fat (whose BMR is often lower relative to total weight), and anyone whose activity level is hard to categorize. Thyroid conditions, some medications, and pregnancy also shift the numbers.</p>
+      <p>The practical answer: use the calculated TDEE as a starting point, track your weight over two to three weeks, and adjust by about 100–200 calories if the trend does not match your goal. A <a href="../calculators/calorie-deficit.html">calorie deficit calculator</a> can be re-run as your weight changes, since both BMR and TDEE drift as you gain or lose mass.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>35-year-old woman, 70 kg, 165 cm, moderately active:</strong></p>
+        <ul>
+          <li>BMR: (10×70) + (6.25×165) − (5×35) − 161 = <strong>1,395 kcal</strong></li>
+          <li>Activity multiplier: <strong>1.55</strong></li>
+          <li>TDEE: 1,395 × 1.55 = <strong>2,162 kcal</strong></li>
+          <li>Fat-loss target: <strong>~1,700–1,850 kcal</strong> (300–500 deficit)</li>
+          <li>Lean-gain target: <strong>~2,350–2,450 kcal</strong> (200–300 surplus)</li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is the difference between BMR and TDEE?</h3>
+        <p>BMR is the calories your body burns at complete rest — breathing, circulation, and cell maintenance. TDEE is BMR multiplied by an activity factor, so it also includes movement, exercise, and digestion. TDEE is the number to compare against what you eat.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How many calories should I cut to lose weight?</h3>
+        <p>A common starting point is a deficit of about 300 to 500 calories per day, which tends to produce gradual loss. Larger deficits can work short term but are harder to sustain and risk muscle loss. Do not drop below about 1,200 kcal/day (women) or 1,500 kcal/day (men) without medical supervision.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is the Mifflin-St Jeor formula accurate?</h3>
+        <p>It is one of the more accurate simple equations for estimating resting energy expenditure in most adults, but it is still an estimate. Individual metabolism varies, so treat the output as a starting point and adjust based on how your weight responds over several weeks.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/calorie.html">Calorie Calculator</a> — Daily calorie target from BMR, activity level, and goal.</li>
+          <li><a href="../calculators/bmr.html">BMR Calculator</a> — Basal metabolic rate from age, sex, height, and weight.</li>
+          <li><a href="../calculators/calorie-deficit.html">Calorie Deficit Calculator</a> — Daily intake needed to hit a weekly weight-loss target.</li>
+          <li><a href="../calculators/macro.html">Macro Calculator</a> — Protein, carbs, and fat grams from calories and a split.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="how-to-calculate-bmi.html">How to Calculate Your BMI (and Why It's Not the Whole Story)</a></li>
+          <li><a href="macro-splits-explained.html">Macro Splits Explained: Protein, Carbs, and Fat Targets</a></li>
+          <li><a href="how-much-water-should-i-drink.html">How Much Water Should You Drink? A Real Formula</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> Mifflin-St Jeor (1990); NIH dietary guidance.</p>
+        <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
