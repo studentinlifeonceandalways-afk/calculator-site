@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Tax vs VAT vs GST: How Each Actually Works | CalcHub</title>
+  <meta name="description" content="How multi-stage VAT and GST differ from single-stage US sales tax, with a simple supply-chain example and why the collection point matters." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/vat-vs-gst.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="Sales Tax vs VAT vs GST: How Each Actually Works | CalcHub" />
+  <meta property="og:description" content="How multi-stage VAT and GST differ from single-stage US sales tax, with a simple supply-chain example and why the collection point matters." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/vat-vs-gst.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sales Tax vs VAT vs GST: How Each Actually Works | CalcHub" />
+  <meta name="twitter:description" content="How multi-stage VAT and GST differ from single-stage US sales tax, with a simple supply-chain example and why the collection point matters." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/vat-vs-gst.html#article",
+        "headline": "Sales Tax vs VAT vs GST: How Each Actually Works",
+        "description": "How multi-stage VAT and GST differ from single-stage US sales tax, with a simple supply-chain example and why the collection point matters.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/vat-vs-gst.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "Sales Tax vs VAT vs GST", "item": "https://hubcalculator.net/guides/vat-vs-gst.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is VAT the same as GST?", "acceptedAnswer": { "@type": "Answer", "text": "They are closely related — both are multi-stage consumption taxes collected at each stage of the supply chain with credits for tax already paid. The main differences are naming convention and country-specific rules: GST is used in countries like Canada, Australia, India, and Singapore; VAT is the term more common in the EU and UK." } },
+          { "@type": "Question", "name": "How does VAT work at each stage?", "acceptedAnswer": { "@type": "Answer", "text": "Each business charges VAT on its sale and reclaims VAT paid on its purchases. The net amount — VAT collected minus VAT paid — goes to the tax authority. Because each stage only remits the tax on the value it added, the consumer ends up paying tax once on the final price." } },
+          { "@type": "Question", "name": "Why does the US use sales tax instead of VAT?", "acceptedAnswer": { "@type": "Answer", "text": "The US relies primarily on state and local sales taxes, which are collected once at the final point of sale. Sales tax is a matter of longstanding policy and constitutional structure; VAT proposals in the US have been raised but not adopted federally. Rates and rules vary by state." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>Sales Tax vs VAT vs GST</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>Sales Tax vs VAT vs GST: How Each Actually Works</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">Sales tax, VAT, and GST all tax consumption, but they collect it at different points in the supply chain. US sales tax is collected once, at the final sale to the end consumer. VAT (value-added tax) and GST (goods and services tax) are collected at each stage, with businesses reclaiming tax paid on purchases so the tax ultimately falls on the consumer. This guide explains the difference, walks through a simple three-stage supply chain, and explains why the mechanism matters — especially for businesses selling across borders. It deliberately does not hardcode any country's rate; rates change and vary by jurisdiction. The <a href="../calculators/vat-gst.html">VAT/GST calculator</a> and <a href="../calculators/sales-tax.html">sales tax calculator</a> handle the arithmetic.</p>
+
+      <p><a class="btn" href="../calculators/vat-gst.html">Try the VAT/GST Calculator →</a></p>
+
+      <h2>The basic difference</h2>
+      <p><strong>US sales tax</strong> is a single-stage tax. It is charged once, at the point of sale to the end consumer, by the seller, and remitted to the state or local authority. Businesses buying goods for resale typically present a resale certificate and do not pay sales tax on those purchases.</p>
+      <p><strong>VAT and GST</strong> are multi-stage taxes. Every business in the chain charges tax on its sale, and every business can reclaim tax paid on its purchases. The net amount — tax collected minus tax paid — is what gets remitted. The end consumer, who cannot reclaim anything, bears the full tax.</p>
+      <p>VAT and GST are functionally the same mechanism. The difference is largely terminology — different countries adopted different names. The EU and UK use VAT; Canada, Australia, New Zealand, Singapore, and India use GST.</p>
+
+      <h2>A three-stage supply chain example</h2>
+      <p>Follow a simple product — say, a wooden chair — through three businesses and a consumer. Rates are illustrative; use any number here.</p>
+      <p>Suppose the VAT/GST rate is 10%. The manufacturer buys raw materials for $100, makes the chair, and sells it to a wholesaler for $200. The wholesaler sells it to a retailer for $300. The retailer sells it to the consumer for $500.</p>
+
+      <table>
+        <thead>
+          <tr><th>Stage</th><th>Sale price</th><th>Tax charged</th><th>Tax reclaimed</th><th>Net remitted</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Manufacturer</td><td>$200</td><td>$20</td><td>$10 (on inputs)</td><td>$10</td></tr>
+          <tr><td>Wholesaler</td><td>$300</td><td>$30</td><td>$20</td><td>$10</td></tr>
+          <tr><td>Retailer</td><td>$500</td><td>$50</td><td>$30</td><td>$20</td></tr>
+          <tr><td><strong>Total</strong></td><td>—</td><td>—</td><td>—</td><td><strong>$40</strong></td></tr>
+        </tbody>
+      </table>
+
+      <p>The consumer pays $550 — $500 for the chair plus $50 in tax. The total remitted to the government is $40, which is 10% of the final $500 price minus the 10% already embedded in the raw materials that were taxed at the start. (The $10 on inputs came from the raw-material supplier in the first stage; if we extend the chain further back, the math still nets to 10% of the final sale to the consumer.)</p>
+      <p>The important thing to notice: the tax was charged at three points, but the consumer only paid it once. Each business reclaimed what it had paid, so no stage was double-taxed.</p>
+
+      <h2>Compare with a single-stage sales tax</h2>
+      <p>Under US-style sales tax, only the retailer charges tax on the final sale. The manufacturer, wholesaler, and retailer do not charge sales tax on intermediate sales if they have the appropriate resale documentation. The consumer pays the tax — say 8% of the $500 = $40 — and the retailer remits it. Same total to the consumer, different collection chain.</p>
+      <p>The practical consequences differ in a few important ways. A <a href="../calculators/sales-tax.html">sales tax calculator</a> handles the single-stage version and a <a href="../calculators/vat-gst.html">VAT/GST calculator</a> handles the multi-stage version; each makes sense in its own context.</p>
+
+      <h2>Why the mechanism matters</h2>
+      <p><strong>Cross-border sales.</strong> A business selling into the EU or the UK has to register for VAT in many cases and charge the destination country's rate. Selling into the US means understanding state economic nexus rules — a completely different compliance structure.</p>
+      <p><strong>Business customers vs consumers.</strong> Under VAT and GST, businesses are usually price-insensitive to tax rate changes because they reclaim the tax. Consumers are not. This is one reason VAT changes are sometimes described as pro-business.</p>
+      <p><strong>Fraud and enforcement.</strong> The multi-stage VAT/GST structure is more self-enforcing — the credit mechanism means each business has an incentive to document its purchases correctly. The OECD's International VAT/GST Guidelines describe the principles behind cross-border VAT treatment, including the destination principle for international trade.</p>
+      <p>For a business calculating income or profit, neither VAT/GST nor sales tax is a cost — it is collected from customers and remitted to the government. The tax that does affect profit is income tax. The <a href="../calculators/income-tax.html">income tax calculator</a> handles that separately.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>10% VAT on a $200 manufacturer sale to a wholesaler:</strong></p>
+        <ul>
+          <li>Manufacturer charges VAT: 200 × 0.10 = <strong>$20</strong></li>
+          <li>Manufacturer paid $10 VAT on inputs (raw materials)</li>
+          <li>Net VAT remitted: 20 − 10 = <strong>$10</strong></li>
+          <li>Wholesaler's later sale at $300: VAT 30, reclaims 20, remits <strong>$10</strong></li>
+          <li>Retailer's sale at $500 to consumer: VAT 50, reclaims 30, remits <strong>$20</strong></li>
+          <li>Consumer pays: $500 + $50 VAT = <strong>$550 total</strong></li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>Is VAT the same as GST?</h3>
+        <p>They are closely related — both are multi-stage consumption taxes collected at each stage of the supply chain with credits for tax already paid. The main differences are naming convention and country-specific rules: GST is used in countries like Canada, Australia, India, and Singapore; VAT is the term more common in the EU and UK.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does VAT work at each stage?</h3>
+        <p>Each business charges VAT on its sale and reclaims VAT paid on its purchases. The net amount — VAT collected minus VAT paid — goes to the tax authority. Because each stage only remits the tax on the value it added, the consumer ends up paying tax once on the final price.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why does the US use sales tax instead of VAT?</h3>
+        <p>The US relies primarily on state and local sales taxes, which are collected once at the final point of sale. Sales tax is a matter of longstanding policy and constitutional structure; VAT proposals in the US have been raised but not adopted federally. Rates and rules vary by state.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/vat-gst.html">VAT/GST Calculator</a> — Add or remove VAT/GST from a net or gross price.</li>
+          <li><a href="../calculators/sales-tax.html">Sales Tax Calculator</a> — Sales tax from price and a local rate.</li>
+          <li><a href="../calculators/income-tax.html">Income Tax Calculator</a> — Federal income tax estimate from taxable income and filing status.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="how-to-price-freelance-work.html">How to Price Freelance Projects (and Set an Hourly Rate)</a></li>
+          <li><a href="markup-vs-profit-margin.html">Markup vs Profit Margin: What's the Difference?</a></li>
+          <li><a href="break-even-analysis.html">Break-Even Analysis: How Many Units Do You Need to Sell?</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> OECD International VAT/GST Guidelines.</p>
+        <p>This calculator is for informational purposes only. It is not tax, legal, or accounting advice. Consult a qualified tax professional for your situation.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
