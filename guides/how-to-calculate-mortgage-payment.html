@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Calculate a Mortgage Payment Yourself (With the Formula) | CalcHub</title>
+  <meta name="description" content="The amortization formula behind a mortgage payment, a $300,000 example at 6.5%, and how taxes, insurance, and PMI turn it into PITI." />
+  <link rel="canonical" href="https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <meta property="og:title" content="How to Calculate a Mortgage Payment Yourself (With the Formula) | CalcHub" />
+  <meta property="og:description" content="The amortization formula behind a mortgage payment, a $300,000 example at 6.5%, and how taxes, insurance, and PMI turn it into PITI." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html" />
+  <meta property="og:image" content="https://hubcalculator.net/og-image.svg" />
+  <meta property="og:image:alt" content="CalcHub" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Calculate a Mortgage Payment Yourself (With the Formula) | CalcHub" />
+  <meta name="twitter:description" content="The amortization formula behind a mortgage payment, a $300,000 example at 6.5%, and how taxes, insurance, and PMI turn it into PITI." />
+  <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html#article",
+        "headline": "How to Calculate a Mortgage Payment Yourself (With the Formula)",
+        "description": "The amortization formula behind a mortgage payment, a $300,000 example at 6.5%, and how taxes, insurance, and PMI turn it into PITI.",
+        "image": "https://hubcalculator.net/og-image.svg",
+        "author": { "@id": "https://hubcalculator.net/#person" },
+        "publisher": { "@id": "https://hubcalculator.net/#organization" },
+        "datePublished": "2026-11-01",
+        "dateModified": "2026-11-01",
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://hubcalculator.net/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://hubcalculator.net/guides.html" },
+          { "@type": "ListItem", "position": 3, "name": "How to Calculate a Mortgage Payment Yourself", "item": "https://hubcalculator.net/guides/how-to-calculate-mortgage-payment.html" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "What is PITI?", "acceptedAnswer": { "@type": "Answer", "text": "PITI stands for principal, interest, taxes, and insurance — the four parts of a typical monthly mortgage payment. Principal and interest come from the amortization formula; taxes and insurance are collected in escrow and can change each year." } },
+          { "@type": "Question", "name": "How much does PMI add to a mortgage payment?", "acceptedAnswer": { "@type": "Answer", "text": "PMI is typically charged as an annual percentage of the loan, commonly 0.3% to 1.5% depending on credit and down payment, split into monthly amounts. On a $300,000 loan, 0.5% works out to about $125 per month. It usually ends once you reach roughly 20% equity." } },
+          { "@type": "Question", "name": "Does the mortgage formula include property taxes?", "acceptedAnswer": { "@type": "Answer", "text": "No. The formula calculates principal and interest only. Taxes and insurance are estimated separately and added to get the full PITI payment." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="logo">CalcHub</a>
+      <nav>
+        <a href="../finance.html">Finance</a>
+        <a href="../health.html">Health</a>
+        <a href="../business.html">Business</a>
+        <a href="../realestate.html">Real Estate</a>
+        <a href="../construction.html">Construction</a>
+        <a href="../math.html">Math</a>
+        <a href="../date.html">Date</a>
+        <a href="../converter.html">Converter</a>
+        <a href="../food.html">Food</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a> <span>›</span>
+      <a href="../guides.html">Guides</a> <span>›</span>
+      <span>How to Calculate a Mortgage Payment Yourself</span>
+    </div>
+
+    <section class="calc-page">
+      <h1>How to Calculate a Mortgage Payment Yourself (With the Formula)</h1>
+      <p style="font-size:0.9em; color:#666; margin-top:-0.5em;">By <a href="../about.html">Siddhartha Kwatra</a> · Last updated: November 2026</p>
+
+      <p class="intro">A mortgage payment is rarely just principal and interest. Lenders calculate the loan payment with a fixed amortization formula, then add property taxes, homeowners insurance, and sometimes private mortgage insurance to reach the number you actually pay each month. This guide shows that formula, walks through a $300,000 loan at 6.5% over 30 years, and explains what changes when you shorten the term or put less money down. The <a href="../calculators/mortgage.html">mortgage calculator</a> runs the same math with your numbers.</p>
+
+      <p><a class="btn" href="../calculators/mortgage.html">Try the Mortgage Calculator →</a></p>
+
+      <h2>The mortgage payment formula</h2>
+      <p>The monthly payment on a fixed-rate, fully amortizing loan is:</p>
+      <p><strong>M = P × r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1)</strong></p>
+      <p>Here <strong>P</strong> is the loan principal — the amount you borrow, not the home price. <strong>r</strong> is the monthly interest rate: the annual rate divided by 12. <strong>n</strong> is the total number of payments: the term in years multiplied by 12. The formula returns principal and interest only. It does not include taxes, insurance, HOA dues, or PMI, and it assumes the rate never changes.</p>
+      <p>The exponent is what makes the formula look intimidating, but it is doing something simple: it compounds the monthly rate across every payment, then spreads the total so the loan reaches exactly zero on the last payment. That is why early payments are mostly interest and late payments are mostly principal.</p>
+
+      <h2>A $300,000 loan at 6.5% for 30 years</h2>
+      <p>Plug in the numbers: P = 300,000, the annual rate is 6.5% so r = 0.065 ÷ 12 = 0.0054167, and n = 30 × 12 = 360. The factor (1+r)<sup>360</sup> comes out to about 6.9918, so the numerator is roughly 300,000 × 0.0054167 × 6.9918 ≈ 11,361, and the denominator is 6.9918 − 1 = 5.9918. Dividing gives a monthly principal-and-interest payment of about <strong>$1,896</strong>.</p>
+      <p>Of that first payment, $1,625 goes to interest (300,000 × 0.0054167) and only about $271 reduces the balance. By the final payment the split has reversed: roughly $10 of interest and $1,886 of principal. Over the full term you pay about $382,600 in interest — more than the amount borrowed.</p>
+
+      <table>
+        <thead>
+          <tr><th>Payment</th><th>Interest</th><th>Principal</th><th>Remaining balance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>$1,625</td><td>$271</td><td>$299,729</td></tr>
+          <tr><td>180</td><td>$1,179</td><td>$717</td><td>$217,700</td></tr>
+          <tr><td>360</td><td>$10</td><td>$1,886</td><td>$0</td></tr>
+        </tbody>
+      </table>
+
+      <h2>What PITI adds: taxes, insurance, and PMI</h2>
+      <p>Lenders qualify you on the full payment, usually called <strong>PITI</strong>: principal, interest, taxes, and insurance. Property taxes and homeowners insurance are typically collected monthly into an escrow account, then paid on your behalf when the bills come due. If your down payment is below 20%, private mortgage insurance (PMI) is usually added too.</p>
+      <p>Taxes and insurance vary widely by location and property, so any figure here is illustrative. The table below uses a $375,000 home with 20% down — a $300,000 loan — and a 1.2% annual property tax rate.</p>
+
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Monthly</th><th>Assumption (illustrative)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Principal + interest</td><td>$1,896</td><td>$300,000 at 6.5%, 30 years</td></tr>
+          <tr><td>Property tax</td><td>$375</td><td>1.2% of $375,000 home value</td></tr>
+          <tr><td>Homeowners insurance</td><td>$150</td><td>$1,800 per year</td></tr>
+          <tr><td>PMI</td><td>$125</td><td>0.5% of loan per year, under 20% down</td></tr>
+          <tr><td>Total (PITI + PMI)</td><td>$2,546</td><td>Illustrative only</td></tr>
+        </tbody>
+      </table>
+
+      <h2>15-year vs 30-year at the same rate</h2>
+      <p>Keep the same $300,000 and the same 6.5% rate but shorten the term to 15 years, and n drops to 180. The payment rises to about $2,614, but the total interest falls from roughly $382,600 to about $170,500.</p>
+
+      <table>
+        <thead>
+          <tr><th>Term</th><th>Payment (P&amp;I)</th><th>Total paid</th><th>Total interest</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>30 years</td><td>$1,896</td><td>~$682,600</td><td>~$382,600</td></tr>
+          <tr><td>15 years</td><td>$2,614</td><td>~$470,500</td><td>~$170,500</td></tr>
+        </tbody>
+      </table>
+      <p>The 15-year payment is about $718 higher each month, but it saves roughly $212,000 in interest and retires the debt 15 years sooner. Whether that trade is worth it depends on how the extra $718 would otherwise be used.</p>
+
+      <h2>Before you shop: affordability and down payment</h2>
+      <p>A lender approving you for $300,000 does not mean the payment fits comfortably in your budget. The <a href="../calculators/mortgage-affordability.html">mortgage affordability calculator</a> works backward from income and existing debts to estimate a sensible price range, and the <a href="../calculators/down-payment.html">down payment calculator</a> shows how different down payments change the loan amount, PMI, and monthly payment. If you already own and are considering a refinance, the <a href="../calculators/refinance-breakeven.html">refinance break-even calculator</a> shows how many months it takes for the closing costs to pay for themselves.</p>
+
+      <h2>Worked example</h2>
+      <div class="example-box">
+        <p><strong>$300,000 loan at 6.5% for 30 years:</strong></p>
+        <ul>
+          <li>Monthly rate: 6.5% ÷ 12 = <strong>0.0054167</strong> (0.54167%)</li>
+          <li>Number of payments: 30 × 12 = <strong>360</strong></li>
+          <li>Compounding factor: (1 + r)<sup>360</sup> ≈ <strong>6.9918</strong></li>
+          <li>Payment: 300,000 × 0.0054167 × 6.9918 ÷ 5.9918 ≈ <strong>$1,896</strong></li>
+          <li>First payment split: <strong>$1,625 interest, $271 principal</strong></li>
+        </ul>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      <div class="faq-item">
+        <h3>What is PITI?</h3>
+        <p>PITI stands for principal, interest, taxes, and insurance — the four parts of a typical monthly mortgage payment. Principal and interest come from the amortization formula; taxes and insurance are collected in escrow and can change each year.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How much does PMI add to a mortgage payment?</h3>
+        <p>PMI is typically charged as an annual percentage of the loan, commonly 0.3% to 1.5% depending on credit and down payment, split into monthly amounts. On a $300,000 loan, 0.5% works out to about $125 per month. It usually ends once you reach roughly 20% equity.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does the mortgage formula include property taxes?</h3>
+        <p>No. The formula calculates principal and interest only. Taxes and insurance are estimated separately and added to get the full PITI payment.</p>
+      </div>
+
+      <div class="related">
+        <h2>Related calculators</h2>
+        <ul>
+          <li><a href="../calculators/mortgage.html">Mortgage Calculator</a> — Monthly payment, total interest, and amortization schedule for a fixed-rate loan.</li>
+          <li><a href="../calculators/mortgage-affordability.html">Mortgage Affordability Calculator</a> — Estimate how much house you can afford from income, debts, and a target DTI.</li>
+          <li><a href="../calculators/down-payment.html">Down Payment Calculator</a> — See how different down payments change your loan amount, PMI, and monthly payment.</li>
+          <li><a href="../calculators/refinance-breakeven.html">Refinance Break-Even Calculator</a> — Find how many months a refinance takes to pay for its closing costs.</li>
+        </ul>
+      </div>
+
+      <div class="related">
+        <h2>Related guides</h2>
+        <ul>
+          <li><a href="debt-to-income-ratio-for-mortgage.html">What Is a Good Debt-to-Income Ratio for a Mortgage?</a></li>
+          <li><a href="how-much-emergency-fund.html">How Much Should I Save for an Emergency Fund?</a></li>
+          <li><a href="rent-vs-buy.html">Rent vs Buy: How to Decide Whether Buying Makes Sense</a></li>
+        </ul>
+      </div>
+
+      <div class="meta">
+        <p><strong>Last updated:</strong> November 2026</p>
+        <p><strong>Sources:</strong> CFPB Closing Disclosure guidance; standard amortization formula.</p>
+        <p>This calculator is for informational purposes only and is not financial advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container" style="text-align:left;">
+      <div style="display:flex; flex-wrap:wrap; gap:1.5rem 2.5rem; justify-content:flex-start; padding-bottom:1rem; margin-bottom:.8rem; border-bottom:1px solid rgba(128,128,128,0.35);">
+        <div style="flex:1 1 240px; min-width:220px;">
+          <p style="font-weight:700; font-size:1.05rem; margin:0 0 .35rem;">CalcHub</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.6; opacity:.9;">Free online calculators for finance, health, business, home projects, and everyday math. No signup, no tracking — everything runs in your browser.</p>
+        </div>
+        <div style="flex:1 1 200px; min-width:180px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Categories</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/finance.html" style="color:inherit;text-decoration:underline;">Finance</a> ·
+            <a href="/health.html" style="color:inherit;text-decoration:underline;">Health</a> ·
+            <a href="/business.html" style="color:inherit;text-decoration:underline;">Business</a><br>
+            <a href="/realestate.html" style="color:inherit;text-decoration:underline;">Real Estate</a> ·
+            <a href="/construction.html" style="color:inherit;text-decoration:underline;">Construction</a><br>
+            <a href="/math.html" style="color:inherit;text-decoration:underline;">Math</a> ·
+            <a href="/date.html" style="color:inherit;text-decoration:underline;">Date</a> ·
+            <a href="/converter.html" style="color:inherit;text-decoration:underline;">Converter</a> ·
+            <a href="/food.html" style="color:inherit;text-decoration:underline;">Food</a>
+          </p>
+        </div>
+        <div style="flex:1 1 150px; min-width:150px;">
+          <p style="font-weight:700; font-size:.9rem; margin:0 0 .35rem;">Site</p>
+          <p style="margin:0; font-size:.88rem; line-height:1.9;">
+            <a href="/" style="color:inherit;text-decoration:underline;">Home</a><br>
+            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>
+            <a href="/about.html" style="color:inherit;text-decoration:underline;">About</a><br>
+            <a href="/privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a><br>
+            <a href="mailto:contact@hubcalculator.net" style="color:inherit;text-decoration:underline;">Contact</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
+    </div>
+  </footer>
+
+  <script src="../js/common.js"></script>
+</body>
+</html>
