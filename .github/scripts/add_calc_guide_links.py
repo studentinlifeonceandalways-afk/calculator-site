@@ -1,4 +1,4 @@
-import os, glob
+import re, os, glob
 
 MARKER = "<!-- calculator-guide-links:v1 -->"
 
@@ -103,42 +103,54 @@ GUIDE_TITLES = {
 def process_file(path):
     s = open(path, encoding="utf-8").read()
     if MARKER in s:
-        return 0
+        return ('marker', 0)
+
     slug = os.path.basename(path).replace(".html", "")
     guides = CALC_TO_GUIDES.get(slug, [])
     if not guides:
-        return 0
+        return ('no-map', 0)
 
-    insert_marker = '      <div class="related">'
-    insert_pos = s.find(insert_marker)
-    if insert_pos == -1:
-        return 0
+    # Match <div class="related"> with ANY indentation or quote style
+    m = re.search(r'<div\s+class=["\']related["\']', s)
+    if not m:
+        return ('no-related', 0)
 
-    items_lines = []
+    insert_pos = m.start()
+    line_start = s.rfind('\n', 0, insert_pos) + 1
+    indent = s[line_start:insert_pos]
+
+    items = []
     for g in guides:
         title = GUIDE_TITLES.get(g, g.replace("-", " ").title())
-        items_lines.append(f'          <li><a href="../guides/{g}.html">{title}</a></li>')
+        items.append(f'{indent}    <li><a href="../guides/{g}.html">{title}</a></li>')
 
-    block = '      <div class="related">\n'
-    block += '        <h2>Full guide</h2>\n'
-    block += '        <ul>\n'
-    block += '\n'.join(items_lines) + '\n'
-    block += '        </ul>\n'
-    block += '      </div>\n\n'
+    block = f'{indent}<div class="related">\n'
+    block += f'{indent}  <h2>Full guide</h2>\n'
+    block += f'{indent}  <ul>\n'
+    block += '\n'.join(items) + '\n'
+    block += f'{indent}  </ul>\n'
+    block += f'{indent}</div>\n\n'
 
     new_s = s[:insert_pos] + block + s[insert_pos:]
     new_s = new_s.replace('</body>', '  ' + MARKER + '\n</body>', 1)
     open(path, "w", encoding="utf-8").write(new_s)
-    return len(guides)
+    return ('ok', len(guides))
 
-total = files_updated = links_added = 0
+counts = {'ok': 0, 'marker': 0, 'no-map': 0, 'no-related': 0}
+links_total = 0
+files_updated = 0
+
 for path in sorted(glob.glob("calculators/*.html")):
-    total += 1
-    n = process_file(path)
-    if n > 0:
+    status, n = process_file(path)
+    counts[status] += 1
+    if status == 'ok':
         files_updated += 1
-        links_added += n
+        links_total += n
 
-print(f"Total files: {total}")
+print(f"Total files: {sum(counts.values())}")
 print(f"Files updated: {files_updated}")
-print(f"Guide links added: {links_added}")
+print(f"Links added: {links_total}")
+print(f"  ok: {counts['ok']}")
+print(f"  skipped (already had marker): {counts['marker']}")
+print(f"  skipped (not in map): {counts['no-map']}")
+print(f"  skipped (no related block found): {counts['no-related']}")
