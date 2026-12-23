@@ -1,41 +1,46 @@
 import re, glob
 
 def fix_footer(s):
-    """Add Guides link to the Site column of the footer if missing."""
+    """Add Guides link to footer Site column. Handles BS4 re-serialized HTML."""
     footer_idx = s.find('<footer class="site-footer">')
     if footer_idx == -1:
         return s, False
 
     footer = s[footer_idx:]
-    # Already has Guides in footer?
-    if 'href="/guides.html"' in footer or "href='/guides.html'" in footer:
+
+    # Already has Guides in footer? Skip.
+    if re.search(r'href=["\']/guides\.html["\']', footer):
         return s, False
 
-    # Find the Site column heading
-    site_idx = footer.find('>Site</p>')
-    if site_idx == -1:
+    # Find "Site" heading - matches <p>Site</p> or <p style="...">Site</p>
+    site_match = re.search(r'>Site</p>', footer)
+    if not site_match:
         return s, False
 
-    after_site = footer[site_idx:]
-    home_idx = after_site.find('<a href="/"')
-    if home_idx == -1:
+    # Find the first <a after Site heading - any anchor, any attribute order
+    after_site = footer[site_match.end():]
+    first_a = re.search(r'<a\s', after_site)
+    if not first_a:
         return s, False
 
-    home_end = after_site.find('</a><br>', home_idx)
-    if home_end == -1:
-        return s, False
-    home_end += len('</a><br>')
+    # Absolute position of that anchor in the full string
+    insert_pos = footer_idx + site_match.end() + first_a.start()
 
-    new_after_site = (
-        after_site[:home_end]
-        + '\n            <a href="/guides.html" style="color:inherit;text-decoration:underline;">Guides</a><br>'
-        + after_site[home_end:]
+    # Find indentation on the line containing the anchor
+    line_start = s.rfind('\n', 0, insert_pos) + 1
+    indent = s[line_start:insert_pos]
+
+    # Insert Guides line BEFORE the first anchor, with same indent
+    guides_line = (
+        f'<a href="/guides.html" '
+        f'style="color:inherit;text-decoration:underline;">Guides</a><br>\n{indent}'
     )
-    new_footer = footer[:site_idx] + new_after_site
-    return s[:footer_idx] + new_footer, True
+    new_s = s[:insert_pos] + guides_line + s[insert_pos:]
+    return new_s, True
+
 
 def fix_nav(s):
-    """Add Guides button as the last item in the nav, styled as a button."""
+    """Add Guides button as last item in nav. Idempotent."""
     nav_open = s.find('<nav>')
     if nav_open == -1:
         return s, False
@@ -47,7 +52,6 @@ def fix_nav(s):
     if 'guides.html' in nav_content:
         return s, False
 
-    # Detect indentation of nav items
     after_nav_open = s[nav_open + len('<nav>'):nav_close]
     indent = '        '
     for line in after_nav_open.split('\n'):
@@ -66,9 +70,11 @@ def fix_nav(s):
     new_s = s[:nav_close] + button + '\n      ' + s[nav_close:]
     return new_s, True
 
+
 total = 0
 footer_fixed = 0
 nav_fixed = 0
+fixed_footer_files = []
 
 for path in sorted(glob.glob("**/*.html", recursive=True)):
     if 'node_modules' in path or '.git' in path:
@@ -81,9 +87,15 @@ for path in sorted(glob.glob("**/*.html", recursive=True)):
         open(path, "w", encoding="utf-8").write(s)
     if ff:
         footer_fixed += 1
+        fixed_footer_files.append(path)
     if nf:
         nav_fixed += 1
 
 print(f"Total files: {total}")
 print(f"Footer fixed: {footer_fixed}   (expected 164)")
-print(f"Nav fixed: {nav_fixed}   (expected 187)")
+print(f"Nav fixed: {nav_fixed}   (expected 0 now - all already had button)")
+print(f"Files that got Guides footer link:")
+for f in fixed_footer_files[:20]:
+    print(f"  {f}")
+if len(fixed_footer_files) > 20:
+    print(f"  ... and {len(fixed_footer_files) - 20} more")
