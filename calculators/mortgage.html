@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -64,7 +63,7 @@
             "name": "Does this include property taxes and insurance?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The payment shown is principal and interest only. Property taxes, homeowners insurance, and PMI must be added separately."
+              "text": "Use the With Taxes & Insurance mode to include annual property tax, homeowners insurance, and PMI in the monthly payment. The Basic Payment mode shows principal and interest only."
             }
           }
         ]
@@ -78,6 +77,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -109,21 +114,44 @@
 <p class="intro">
         Use this mortgage payment calculator to estimate your monthly principal and interest payment,
         the total interest paid over the life of the loan, and the total cost of the mortgage.
-        Enter your loan amount, annual interest rate, and loan term in years. The calculator assumes
-        a fixed-rate mortgage with monthly payments and does not include property taxes, homeowners
-        insurance, HOA fees, or PMI — add those separately for a full monthly housing cost picture.
+        Enter your loan amount, annual interest rate, and loan term in years. Three modes are available:
+        Basic Payment (principal and interest only), With Taxes &amp; Insurance (adds annual property
+        tax, homeowners insurance, and PMI to get the full PITI payment), and Extra Payments (shows
+        how an additional monthly payment reduces total interest and shortens the loan term).
+        The calculator assumes a fixed-rate mortgage with monthly payments. HOA fees are not included.
       </p>
-<div class="field">
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-tab="basic" type="button">Basic Payment</button>
+        <button class="mode-tab" data-tab="with-taxes" type="button">With Taxes &amp; Insurance</button>
+        <button class="mode-tab" data-tab="extra-payments" type="button">Extra Payments</button>
+      </div>
+<div class="field" data-mode="all">
 <label for="loan">Loan amount ($)</label>
 <input id="loan" min="0" placeholder="300000" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="rate">Annual interest rate (%)</label>
 <input id="rate" min="0" placeholder="6.5" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="years">Loan term (years)</label>
 <input id="years" min="1" placeholder="30" type="number"/>
+</div>
+<div class="field" data-mode="with-taxes">
+<label for="propertyTax">Annual property tax ($)</label>
+<input id="propertyTax" min="0" placeholder="3600" step="100" type="number"/>
+</div>
+<div class="field" data-mode="with-taxes">
+<label for="insurance">Annual homeowners insurance ($)</label>
+<input id="insurance" min="0" placeholder="1800" step="100" type="number"/>
+</div>
+<div class="field" data-mode="with-taxes">
+<label for="pmiRate">PMI (% of loan annually)</label>
+<input id="pmiRate" min="0" placeholder="0.5" step="0.1" type="number"/>
+</div>
+<div class="field" data-mode="extra-payments">
+<label for="extraPayment">Extra monthly payment ($)</label>
+<input id="extraPayment" min="0" placeholder="200" step="25" type="number"/>
 </div>
 <button class="btn" data-calc="calcMortgage">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
@@ -142,8 +170,9 @@
 <ul>
 <li>Fixed interest rate for the entire loan term</li>
 <li>Monthly compounding; payments made at the end of each month</li>
-<li>Does not include property tax, homeowners insurance, PMI, HOA, or closing costs</li>
-<li>Does not account for extra payments, biweekly payments, or <a href="refinance-breakeven.html">refinancing</a></li>
+<li>Basic Payment mode does not include property tax, homeowners insurance, PMI, HOA, or closing costs — switch to With Taxes &amp; Insurance for tax, insurance, and PMI</li>
+<li>Extra Payments mode assumes the extra amount is paid every month for the life of the loan</li>
+<li>Does not account for biweekly payments, lump-sum extra payments, or <a href="refinance-breakeven.html">refinancing</a></li>
 <li>Results are estimates for planning, not a lender quote</li>
 </ul>
 </div>
@@ -152,12 +181,13 @@
 <p><strong>Formula:</strong> M = P × r(1+r)<sup>n</sup> / ((1+r)<sup>n</sup> − 1)</p>
 <p>Where <strong>P</strong> is the loan principal, <strong>r</strong> is the monthly interest rate
         (annual rate ÷ 12), and <strong>n</strong> is the total number of monthly payments (years × 12).</p>
+<p><strong>With Taxes &amp; Insurance mode:</strong> PITI = M + (property tax ÷ 12) + (insurance ÷ 12) + (PMI ÷ 12). PMI is calculated as a percentage of the loan principal on an annual basis.</p>
+<p><strong>Extra Payments mode:</strong> the extra amount is added to M and the loan balance is amortized month by month until it reaches zero. Total interest saved is the difference between the original amortization and the accelerated one.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
 <h3>Does this include property taxes and insurance?</h3>
-<p>No. This calculator shows principal and interest only. To estimate your full monthly payment,
-        add your annual property tax and homeowners insurance, divide by 12, and add that to the result.</p>
+<p>Use the <strong>With Taxes &amp; Insurance</strong> mode. Enter your annual property tax, annual homeowners insurance, and PMI percentage — the calculator returns the full PITI (principal, interest, taxes, and insurance) monthly payment with a breakdown of each component. The Basic Payment mode shows principal and interest only.</p>
 </div>
 <div class="faq-item">
 <h3>What is the difference between interest rate and APR?</h3>
@@ -168,6 +198,10 @@
 <h3>How does a 15-year term compare to 30 years?</h3>
 <p>A 15-year loan has a higher monthly payment but roughly half the total interest of a 30-year
         loan at the same rate. Change the loan term above to compare both scenarios.</p>
+</div>
+<div class="faq-item">
+<h3>How much does an extra payment save?</h3>
+<p>Switch to <strong>Extra Payments</strong> mode and enter an additional monthly amount — even $100–$200 makes a large difference over 30 years. The calculator returns the new payoff time, total interest saved, and years saved compared to the original term.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
