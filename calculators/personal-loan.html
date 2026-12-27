@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Personal Loan Calculator | CalcHub</title>
-<meta content="Calculate monthly payment, total interest, and total cost of a fixed-rate personal loan. Enter loan amount, APR, and term to see full repayment breakdown." name="description"/>
+<title>Personal Loan Calculator — Origination Fee &amp; Extra | CalcHub</title>
+<meta content="Personal loan calculator with three modes: standard, origination fee net proceeds, and extra payments. See monthly payment, total interest, and total cost." name="description"/>
 <link href="https://hubcalculator.net/calculators/personal-loan.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Personal Loan Calculator | CalcHub" property="og:title"/>
-<meta content="Calculate monthly payment, total interest, and total cost of a fixed-rate personal loan. Enter loan amount, APR, and term to see full repayment breakdown." property="og:description"/>
+<meta content="Personal Loan Calculator — Origination Fee &amp; Extra | CalcHub" property="og:title"/>
+<meta content="Personal loan calculator with three modes: standard, origination fee net proceeds, and extra payments. See monthly payment, total interest, and total cost." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/personal-loan.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Personal Loan Calculator | CalcHub" name="twitter:title"/>
-<meta content="Calculate monthly payment, total interest, and total cost of a fixed-rate personal loan. Enter loan amount, APR, and term to see full repayment breakdown." name="twitter:description"/>
+<meta content="Personal Loan Calculator — Origination Fee &amp; Extra | CalcHub" name="twitter:title"/>
+<meta content="Personal loan calculator with three modes: standard, origination fee net proceeds, and extra payments. See monthly payment, total interest, and total cost." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -86,7 +85,23 @@
             "name": "How do origination fees affect my loan?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Fees are often deducted from the loan proceeds, so you receive less than you borrow while repaying the full amount — raising the effective APR."
+              "text": "Fees are often deducted from the loan proceeds, so you receive less than you borrow while repaying the full amount — raising the effective APR. Switch to the With Origination Fee mode to see the fee amount and your net proceeds."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the origination fee mode work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Enter the loan amount you borrow, the APR, the term, and the origination fee percentage. The calculator deducts the fee from the proceeds to show the net amount you actually receive, while the monthly payment and total repaid are still based on the full loan amount."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can extra payments save?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In With Extra Payments mode, enter an additional monthly amount on top of your required payment. The calculator shows how many months you shave off the term and how much total interest you save compared with the standard schedule."
             }
           }
         ]
@@ -100,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -128,38 +149,53 @@
 </div>
 <section class="calc-page">
 <h1>Personal Loan Calculator</h1>
-<p class="intro">Estimate the monthly payment, total interest, and full cost of a fixed-rate personal loan. Enter the amount borrowed, annual percentage rate (APR), and term in years. Results reflect a standard fully amortizing loan with equal monthly payments. The calculator does not include origination fees, late-payment charges, or variable-rate adjustments — add those manually to reflect your actual offer.</p>
-<div class="field">
+<p class="intro">Use this personal loan calculator in three modes: Standard (basic fixed-rate payment), With Origination Fee (the fee is deducted from proceeds so you see your net amount received), and With Extra Payments (add an extra monthly amount to see interest and time saved). Enter the amount borrowed, annual percentage rate (APR), and term in years. Results reflect a standard fully amortizing loan with equal monthly payments.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="standard" type="button">Standard</button>
+  <button class="mode-tab" data-tab="fee" type="button">With Origination Fee</button>
+  <button class="mode-tab" data-tab="extra" type="button">With Extra Payments</button>
+</div>
+<div class="field" data-mode="all">
 <label for="loanAmount">Loan amount ($)</label>
 <input id="loanAmount" min="0" placeholder="15000" step="100" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="apr">Annual interest rate / APR (%)</label>
 <input id="apr" min="0" placeholder="11.5" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="termYears">Term (years)</label>
 <input id="termYears" min="1" placeholder="5" step="1" type="number"/>
+</div>
+<div class="field" data-mode="fee">
+<label for="originationFee">Origination fee (% of loan)</label>
+<input id="originationFee" min="0" placeholder="5" step="0.1" type="number"/>
+</div>
+<div class="field" data-mode="extra">
+<label for="extraPayment">Extra monthly payment ($)</label>
+<input id="extraPayment" min="0" placeholder="50" step="10" type="number"/>
 </div>
 <button class="btn" data-calc="calcPersonalLoan">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>Scenario: $15,000 at 11.5% APR for 5 years.</strong></p>
+<p><strong>Scenario (Standard mode): $15,000 at 11.5% APR for 5 years.</strong></p>
 <ul>
 <li>Monthly payment: <strong>$330.02</strong></li>
 <li>Total interest: <strong>$4,801.20</strong></li>
 <li>Total repaid: <strong>$19,801.20</strong></li>
 </ul>
-<p>Stretching to 7 years drops the payment to about $262 but adds roughly $1,900 in interest.</p>
+<p>Stretching to 7 years drops the payment to about $262 but adds roughly $1,900 in interest. In With Origination Fee mode at 5%, you'd receive $14,250 net while still repaying the full $15,000. In With Extra Payments mode, an extra $50/month would shorten the term and cut total interest.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box">
 <ul>
 <li>Assumes a fixed rate for the entire term with no prepayment penalty.</li>
-<li>Excludes origination fees (often 1–8% of the loan) that raise the true APR.</li>
+<li>Standard mode excludes origination fees (often 1–8% of the loan) that raise the true APR.</li>
 <li>Does not model missed payments, late fees, or deferment.</li>
 <li>Results are pre-tax — personal loan interest is generally not deductible.</li>
+<li>With Origination Fee mode: the fee percentage is deducted from the loan proceeds; the monthly payment and total repaid are based on the full loan amount.</li>
+<li>With Extra Payments mode: the extra amount is added to every monthly payment until payoff; results assume no prepayment penalty and no change to the APR.</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
@@ -167,6 +203,8 @@
 <p><strong>Payment = P × r / (1 − (1 + r)<sup>−n</sup>)</strong> where P = principal, r = monthly rate, n = months.</p>
 <p><strong>Total interest = payment × n − principal.</strong></p>
 <p><strong>Total repaid = payment × n.</strong></p>
+<p><strong>With Origination Fee mode:</strong> fee = principal × fee%; net proceeds = principal − fee. Monthly payment is unchanged (based on the full principal).</p>
+<p><strong>With Extra Payments mode:</strong> new payment = base payment + extra; months = −ln(1 − P×r / new payment) / ln(1 + r), rounded up; total interest = new payment × months − principal. Interest and months saved are compared with the standard schedule.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
@@ -179,7 +217,15 @@
 </div>
 <div class="faq-item">
 <h3>How do origination fees affect my loan?</h3>
-<p>Fees are often deducted from the loan proceeds, so you receive less than you borrow while repaying the full amount — raising the effective APR.</p>
+<p>Fees are often deducted from the loan proceeds, so you receive less than you borrow while repaying the full amount — raising the effective APR. Switch to the With Origination Fee mode to see the fee amount and your net proceeds.</p>
+</div>
+<div class="faq-item">
+<h3>How does the origination fee mode work?</h3>
+<p>Enter the loan amount you borrow, the APR, the term, and the origination fee percentage. The calculator deducts the fee from the proceeds to show the net amount you actually receive, while the monthly payment and total repaid are still based on the full loan amount.</p>
+</div>
+<div class="faq-item">
+<h3>How much can extra payments save?</h3>
+<p>In With Extra Payments mode, enter an additional monthly amount on top of your required payment. The calculator shows how many months you shave off the term and how much total interest you save compared with the standard schedule.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
