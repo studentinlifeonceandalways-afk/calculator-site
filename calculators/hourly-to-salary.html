@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Hourly to Salary Calculator | CalcHub</title>
-<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." name="description"/>
+<title>Hourly to Salary Calculator — Overtime &amp; PTO | CalcHub</title>
+<meta content="Hourly to salary calculator with three modes: standard, overtime at 1.5x, and unpaid time off. See gross annual, monthly, weekly, and daily pay before taxes." name="description"/>
 <link href="https://hubcalculator.net/calculators/hourly-to-salary.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Hourly to Salary Calculator | CalcHub" property="og:title"/>
-<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." property="og:description"/>
+<meta content="Hourly to Salary Calculator — Overtime &amp; PTO | CalcHub" property="og:title"/>
+<meta content="Hourly to salary calculator with three modes: standard, overtime at 1.5x, and unpaid time off. See gross annual, monthly, weekly, and daily pay before taxes." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/hourly-to-salary.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Hourly to Salary Calculator | CalcHub" name="twitter:title"/>
-<meta content="Convert an hourly wage to annual, monthly, and weekly salary based on hours per week and weeks worked per year. Quick way to compare hourly vs salaried pay." name="twitter:description"/>
+<meta content="Hourly to Salary Calculator — Overtime &amp; PTO | CalcHub" name="twitter:title"/>
+<meta content="Hourly to salary calculator with three modes: standard, overtime at 1.5x, and unpaid time off. See gross annual, monthly, weekly, and daily pay before taxes." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +77,7 @@
             "name": "Should I use 52 or 50 weeks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right."
+              "text": "52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right. The With Unpaid Time Off mode subtracts unpaid weeks for you."
             }
           },
           {
@@ -86,7 +85,23 @@
             "name": "Does this include overtime?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Add overtime hours to your weekly hours only if they're predictable, or use the Overtime Pay Calculator for a more precise picture."
+              "text": "In Standard mode, no — add overtime hours to your weekly hours only if they're predictable. Switch to With Overtime mode to enter overtime hours and a multiplier (default 1.5×) and see the extra pay separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the overtime and unpaid time off modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch modes using the tabs above the calculator. With Overtime mode adds overtime hours per week at the multiplier you enter (default 1.5×) on top of your regular hours. With Unpaid Time Off mode subtracts unpaid weeks from your weeks per year before multiplying by weekly pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How is the daily figure calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Daily pay is weekly pay divided by 5, assuming a standard five-day work week. It is a rough per-day equivalent, not a per-hour-of-work figure."
             }
           }
         ]
@@ -100,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header"><div class="container">
@@ -126,24 +147,36 @@
 </div>
 <section class="calc-page">
 <h1>Hourly to Salary Calculator</h1>
-<p class="intro">Convert an hourly wage into annual, monthly, and weekly salary. Enter your hourly rate, average hours per week, and weeks worked per year (default 52). The result is gross pay before taxes and benefits. Use it to compare an hourly offer against a salaried one, or to estimate annual income from gig work. It does not include overtime, bonuses, or unpaid time off unless you lower the weeks-per-year input to reflect them.</p>
-<div class="field"><label for="hourly">Hourly rate ($)</label>
+<p class="intro">Use this hourly to salary calculator in three modes: Standard (hourly rate × hours per week × weeks per year), With Overtime (add overtime hours paid at a multiplier, default 1.5×), and With Unpaid Time Off (subtract unpaid weeks from the year). Enter your hourly rate, average hours per week, and weeks worked per year (default 52). Results are gross pay before taxes and benefits, shown as annual, monthly, weekly, and daily amounts. Use it to compare an hourly offer against a salaried one, or to estimate annual income from gig work.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="standard" type="button">Standard</button>
+  <button class="mode-tab" data-tab="overtime" type="button">With Overtime</button>
+  <button class="mode-tab" data-tab="pto" type="button">With Unpaid Time Off</button>
+</div>
+<div class="field" data-mode="all"><label for="hourly">Hourly rate ($)</label>
 <input id="hourly" min="0" placeholder="25" step="0.01" type="number"/></div>
-<div class="field"><label for="hours">Hours per week</label>
+<div class="field" data-mode="all"><label for="hours">Hours per week</label>
 <input id="hours" min="0" placeholder="40" step="0.5" type="number"/></div>
-<div class="field"><label for="weeks">Weeks per year</label>
+<div class="field" data-mode="all"><label for="weeks">Weeks per year</label>
 <input id="weeks" max="52" min="1" placeholder="52" step="1" type="number"/></div>
+<div class="field" data-mode="overtime"><label for="overtimeHoursPerWeek">Overtime hours per week</label>
+<input id="overtimeHoursPerWeek" min="0" placeholder="5" step="0.5" type="number"/></div>
+<div class="field" data-mode="overtime"><label for="overtimeMultiplier">Overtime multiplier (×)</label>
+<input id="overtimeMultiplier" max="5" min="1" placeholder="1.5" step="0.05" type="number"/></div>
+<div class="field" data-mode="pto"><label for="unpaidWeeksPerYear">Unpaid weeks per year</label>
+<input id="unpaidWeeksPerYear" max="51" min="0" placeholder="2" step="1" type="number"/></div>
 <button class="btn" data-calc="calcHourlyToSalary">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>Scenario: $25/hour, 40 hours/week, 52 weeks.</strong></p>
+<p><strong>Scenario (Standard mode): $25/hour, 40 hours/week, 52 weeks.</strong></p>
 <ul>
 <li>Annual salary: <strong>$52,000</strong></li>
 <li>Monthly: <strong>$4,333.33</strong></li>
 <li>Weekly: <strong>$1,000</strong></li>
+<li>Daily (weekly ÷ 5): <strong>$200</strong></li>
 </ul>
-<p>At 50 weeks (2 unpaid weeks off), annual drops to $50,000.</p>
+<p>At 50 weeks (2 unpaid weeks off), annual drops to $50,000 — enter that in With Unpaid Time Off mode. In With Overtime mode, 5 overtime hours per week at 1.5× adds $187.50 per week, or about $9,750 per year.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box"><ul>
@@ -151,20 +184,30 @@
 <li>Assumes steady hours every week; real hourly work often varies.</li>
 <li>No overtime premium, bonuses, or tips included.</li>
 <li>Uses 52 as default; lower it for unpaid vacation or holiday gaps.</li>
+<li>Standard mode: regular hours × hourly rate only; daily = weekly ÷ 5 (assumes a five-day week).</li>
+<li>With Overtime mode: overtime hours are paid at the multiplier you enter (default 1.5×) and are added to regular weekly pay; overtime hours are assumed worked every week.</li>
+<li>With Unpaid Time Off mode: unpaid weeks are subtracted from weeks per year; unpaid weeks must be fewer than total weeks.</li>
 </ul></div>
 <h2>How the calculation works</h2>
 <div class="formula-box">
 <p><strong>Annual = hourly × hours per week × weeks per year</strong></p>
 <p><strong>Monthly = annual ÷ 12</strong></p>
 <p><strong>Weekly = hourly × hours per week</strong></p>
+<p><strong>Daily = weekly ÷ 5</strong></p>
+<p><strong>With Overtime mode:</strong> weekly = (hourly × regular hours) + (hourly × multiplier × overtime hours); annual = weekly × weeks per year.</p>
+<p><strong>With Unpaid Time Off mode:</strong> paid weeks = weeks per year − unpaid weeks; annual = weekly × paid weeks.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item"><h3>Is 2,080 hours the standard work year?</h3>
 <p>Yes — 40 × 52 = 2,080. Many payroll systems use this figure. If you take unpaid time off, use actual weeks to get a realistic number.</p></div>
 <div class="faq-item"><h3>Should I use 52 or 50 weeks?</h3>
-<p>52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right.</p></div>
+<p>52 if you're paid for holidays and vacation. 50 or lower if those are unpaid. The difference is about 4% annually — worth getting right. The With Unpaid Time Off mode subtracts unpaid weeks for you.</p></div>
 <div class="faq-item"><h3>Does this include overtime?</h3>
-<p>No. Add overtime hours to your weekly hours only if they're predictable, or use the Overtime Pay Calculator for a more precise picture.</p></div>
+<p>In Standard mode, no — add overtime hours to your weekly hours only if they're predictable. Switch to With Overtime mode to enter overtime hours and a multiplier (default 1.5×) and see the extra pay separately.</p></div>
+<div class="faq-item"><h3>How do the overtime and unpaid time off modes work?</h3>
+<p>Switch modes using the tabs above the calculator. With Overtime mode adds overtime hours per week at the multiplier you enter (default 1.5×) on top of your regular hours. With Unpaid Time Off mode subtracts unpaid weeks from your weeks per year before multiplying by weekly pay.</p></div>
+<div class="faq-item"><h3>How is the daily figure calculated?</h3>
+<p>Daily pay is weekly pay divided by 5, assuming a standard five-day work week. It is a rough per-day equivalent, not a per-hour-of-work figure.</p></div>
 <div class="related">
   <h2>Full guide</h2>
   <ul>
