@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Auto Loan Calculator — Monthly Car Payment &amp; Total Interest | CalcHub</title>
-<meta content="Free auto loan calculator. Estimate monthly car payment, total interest, and total cost of a fixed-rate auto loan. Includes formula, example, and FAQs." name="description"/>
+<title>Auto Loan Calculator — With Trade-In &amp; Tax | CalcHub</title>
+<meta content="Auto loan calculator with three modes: basic payment, trade-in equity, and sales tax plus fees. Estimate monthly car payment, total interest, and total cost." name="description"/>
 <link href="https://hubcalculator.net/calculators/auto-loan.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Auto Loan Calculator — Monthly Car Payment &amp; Total Interest | CalcHub" property="og:title"/>
-<meta content="Free auto loan calculator. Estimate monthly car payment, total interest, and total cost of a fixed-rate auto loan. Includes formula, example, and FAQs." property="og:description"/>
+<meta content="Auto Loan Calculator — With Trade-In &amp; Tax | CalcHub" property="og:title"/>
+<meta content="Auto loan calculator with three modes: basic payment, trade-in equity, and sales tax plus fees. Estimate monthly car payment, total interest, and total cost." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/auto-loan.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Auto Loan Calculator — Monthly Car Payment &amp; Total Interest | CalcHub" name="twitter:title"/>
-<meta content="Free auto loan calculator. Estimate monthly car payment, total interest, and total cost of a fixed-rate auto loan. Includes formula, example, and FAQs." name="twitter:description"/>
+<meta content="Auto Loan Calculator — With Trade-In &amp; Tax | CalcHub" name="twitter:title"/>
+<meta content="Auto loan calculator with three modes: basic payment, trade-in equity, and sales tax plus fees. Estimate monthly car payment, total interest, and total cost." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +77,7 @@
             "name": "Does this include sales tax and fees?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Add sales tax, title, registration, and dealer fees to the amount financed to get a\n        realistic monthly payment. Many buyers roll those costs into the loan."
+              "text": "No. In Basic Payment mode, add sales tax, title, registration, and dealer fees to the amount financed. Or switch to the With Sales Tax & Fees mode to include them automatically. Many buyers roll those costs into the loan."
             }
           },
           {
@@ -86,7 +85,7 @@
             "name": "What about a down payment or trade-in?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Subtract the down payment and trade-in value from the vehicle price before entering the\n        amount financed. The result is the principal that gets amortized."
+              "text": "Subtract the down payment and trade-in value from the vehicle price before entering the amount financed. Or switch to the With Trade-In mode to let the calculator subtract net trade-in equity (value minus amount owed) for you. The result is the principal that gets amortized."
             }
           },
           {
@@ -95,6 +94,14 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Auto loan rates vary widely by credit tier. This calculator uses the rate you enter;\n        check current lender rate sheets for typical APR ranges by credit score."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the trade-in and sales tax modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch modes using the tabs above the calculator. With Trade-In mode, enter your trade-in value and any amount still owed — net equity (value minus owed) reduces the amount financed, and negative equity increases it. With Sales Tax & Fees mode, enter your sales tax rate and doc/title fees — they are added to the amount financed before calculating the monthly payment."
             }
           }
         ]
@@ -108,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -137,23 +150,44 @@
 <section class="calc-page">
 <h1>Auto Loan Calculator</h1>
 <p class="intro">
-        Use this auto loan calculator to estimate your monthly car payment, the total interest you'll
-        pay, and the total cost of the loan. Enter the amount financed, the annual interest rate, and
-        the loan term in months. The calculator assumes a fixed-rate installment loan with equal
-        monthly payments and does not include taxes, title fees, dealer fees, or trade-in value — add
-        those to the financed amount for a realistic estimate.
+        Use this auto loan calculator in three modes: Basic Payment (standard loan), With Trade-In
+        (net equity from your trade-in reduces the amount financed), and With Sales Tax &amp; Fees
+        (sales tax and doc fees are added to the loan). Enter the amount financed, the annual interest
+        rate, and the loan term in months. Each mode assumes a fixed-rate installment loan with equal
+        monthly payments.
       </p>
-<div class="field">
+<div class="mode-tabs">
+    <button class="mode-tab active" data-tab="basic" type="button">Basic Payment</button>
+    <button class="mode-tab" data-tab="trade-in" type="button">With Trade-In</button>
+    <button class="mode-tab" data-tab="with-taxes" type="button">With Sales Tax &amp; Fees</button>
+  </div>
+<div class="field" data-mode="all">
 <label for="amount">Amount financed ($)</label>
 <input id="amount" min="0" placeholder="25000" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="rate">Annual interest rate (%)</label>
 <input id="rate" min="0" placeholder="6.5" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="months">Loan term (months)</label>
 <input id="months" min="1" placeholder="60" type="number"/>
+</div>
+<div class="field" data-mode="trade-in">
+<label for="tradeInValue">Trade-in value ($)</label>
+<input id="tradeInValue" min="0" placeholder="8000" step="0.01" type="number"/>
+</div>
+<div class="field" data-mode="trade-in">
+<label for="tradeInOwed">Amount owed on trade-in ($)</label>
+<input id="tradeInOwed" min="0" placeholder="3000" step="0.01" type="number"/>
+</div>
+<div class="field" data-mode="with-taxes">
+<label for="salesTaxRate">Sales tax rate (%)</label>
+<input id="salesTaxRate" min="0" placeholder="6.5" step="0.01" type="number"/>
+</div>
+<div class="field" data-mode="with-taxes">
+<label for="docFees">Doc/title fees ($)</label>
+<input id="docFees" min="0" placeholder="500" step="0.01" type="number"/>
 </div>
 <button class="btn" data-calc="calcAutoLoan">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
@@ -172,8 +206,10 @@
 <ul>
 <li>Fixed rate for the entire loan term</li>
 <li>Equal monthly payments; no extra payments or early payoff</li>
-<li>Does not include sales tax, title fees, dealer fees, or gap insurance</li>
-<li>Does not include trade-in value or down payment — subtract those from the amount financed</li>
+<li>Basic Payment mode: does not include sales tax, title fees, dealer fees, or gap insurance</li>
+<li>Basic Payment mode: does not include trade-in value or down payment — subtract those from the amount financed</li>
+<li>With Trade-In mode: uses net equity (trade-in value minus amount owed); negative equity increases the financed amount</li>
+<li>With Sales Tax &amp; Fees mode: adds sales tax on the amount financed plus flat doc/title fees; does not include down payment</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
@@ -182,6 +218,11 @@
 <p>Where <strong>P</strong> is the amount financed, <strong>r</strong> is the monthly rate
         (annual ÷ 12), and <strong>n</strong> is the number of monthly payments. Same amortization
         formula as a mortgage.</p>
+<p><strong>Basic Payment mode:</strong> P = amount financed.</p>
+<p><strong>With Trade-In mode:</strong> P = amount financed − (trade-in value − amount owed on
+        trade-in). Negative equity increases P.</p>
+<p><strong>With Sales Tax &amp; Fees mode:</strong> P = amount financed + (amount financed ×
+        sales tax rate) + doc/title fees.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
@@ -192,18 +233,27 @@
 </div>
 <div class="faq-item">
 <h3>Does this include sales tax and fees?</h3>
-<p>No. Add <a href="sales-tax.html">sales tax</a>, title, registration, and dealer fees to the amount financed to get a
-        realistic monthly payment. Many buyers roll those costs into the loan.</p>
+<p>No. In Basic Payment mode, add <a href="sales-tax.html">sales tax</a>, title, registration, and dealer fees to the amount
+        financed. Or switch to the With Sales Tax &amp; Fees mode to include them automatically. Many
+        buyers roll those costs into the loan.</p>
 </div>
 <div class="faq-item">
 <h3>What about a down payment or trade-in?</h3>
 <p>Subtract the <a href="down-payment.html">down payment</a> and trade-in value from the vehicle price before entering the
-        amount financed. The result is the principal that gets amortized.</p>
+        amount financed. Or switch to the With Trade-In mode to let the calculator subtract net
+        trade-in equity (value minus amount owed) for you. The result is the principal that gets amortized.</p>
 </div>
 <div class="faq-item">
 <h3>How does my credit score affect the rate?</h3>
 <p>Auto loan rates vary widely by credit tier. This calculator uses the rate you enter;
         check current lender rate sheets for typical APR ranges by credit score.</p>
+</div>
+<div class="faq-item">
+<h3>How do the trade-in and sales tax modes work?</h3>
+<p>Switch modes using the tabs above the calculator. With Trade-In mode, enter your trade-in value
+        and any amount still owed — net equity (value minus owed) reduces the amount financed, and
+        negative equity increases it. With Sales Tax &amp; Fees mode, enter your sales tax rate and
+        doc/title fees — they're added to the amount financed before calculating the monthly payment.</p>
 </div>
 <div class="related">
 <h2>Related calculators</h2>
