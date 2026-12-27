@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Credit Card Payoff Calculator | CalcHub</title>
-<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." name="description"/>
+<title>Credit Card Payoff Calculator — Min vs Fixed | CalcHub</title>
+<meta content="Credit card payoff calculator with three modes — minimum payment, fixed payment, and extra payment. See months to payoff, total interest, and total repaid." name="description"/>
 <link href="https://hubcalculator.net/calculators/credit-card-payoff.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Credit Card Payoff Calculator | CalcHub" property="og:title"/>
-<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." property="og:description"/>
+<meta content="Credit Card Payoff Calculator — Min vs Fixed | CalcHub" property="og:title"/>
+<meta content="Credit card payoff calculator with three modes — minimum payment, fixed payment, and extra payment. See months to payoff, total interest, and total repaid." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/credit-card-payoff.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Credit Card Payoff Calculator | CalcHub" name="twitter:title"/>
-<meta content="Find how many months it takes to pay off a credit card balance with a fixed monthly payment and APR. See total interest paid and total cost of repayment." name="twitter:description"/>
+<meta content="Credit Card Payoff Calculator — Min vs Fixed | CalcHub" name="twitter:title"/>
+<meta content="Credit card payoff calculator with three modes — minimum payment, fixed payment, and extra payment. See months to payoff, total interest, and total repaid." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +77,7 @@
             "name": "Does this match my statement's minimum payment?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Minimum payments are usually 1–3% of the balance and decrease over time. This tool assumes a fixed payment you choose."
+              "text": "In Minimum Payment mode, the calculator assumes a minimum of the percentage you enter (typically 1–3% of the balance, recalculated each month as the balance falls). Issuers may also apply a fixed dollar floor and other rules, so check your statement for the exact minimum. Fixed Payment mode uses a flat payment you choose instead."
             }
           },
           {
@@ -87,6 +86,22 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "A 0% promo pauses interest during the promo period, but a 3–5% transfer fee applies. This calculator does not model that."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the three modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Minimum Payment mode pays only the minimum percentage each month and shows how long that takes. Fixed Payment mode uses a flat monthly payment you choose. Extra Payment mode adds a flat extra amount on top of the minimum and shows how much interest and time it saves compared with minimum-only payments."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does paying only the minimum take so long?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the minimum is a percentage of a shrinking balance, the payment gets smaller every month, so most of each payment goes to interest early on. Adding even a small fixed extra amount each month shortens the payoff dramatically."
             }
           }
         ]
@@ -100,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -128,44 +149,62 @@
 </div>
 <section class="calc-page">
 <h1>Credit Card Payoff Calculator</h1>
-<p class="intro">Work out how long it will take to clear a credit card balance when you pay a fixed amount each month. Enter the balance, APR, and monthly payment to see the number of months to payoff, total interest paid, and total amount repaid. The tool assumes no new charges are added and the APR stays fixed. It does not model minimum-payment rules that change as the balance drops, promotional 0% periods, or balance transfers.</p>
-<div class="field">
+<p class="intro">Use this credit card payoff calculator in three modes: Minimum Payment (pay only the minimum percentage each month), Fixed Payment (a flat monthly payment you choose), and Extra Payment (add an extra amount on top of the minimum). Enter the balance and APR to see months to payoff, total interest, and total repaid. The tool assumes no new charges are added and the APR stays fixed. It does not model promotional 0% periods or balance transfers.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="minimum" type="button">Minimum Payment</button>
+  <button class="mode-tab" data-tab="fixed" type="button">Fixed Payment</button>
+  <button class="mode-tab" data-tab="extra" type="button">Extra Payment</button>
+</div>
+<div class="field" data-mode="all">
 <label for="balance">Card balance ($)</label>
 <input id="balance" min="0" placeholder="5000" step="10" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="apr">Annual interest rate / APR (%)</label>
 <input id="apr" min="0" placeholder="22.99" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="fixed">
 <label for="monthlyPayment">Monthly payment ($)</label>
 <input id="monthlyPayment" min="0" placeholder="250" step="10" type="number"/>
+</div>
+<div class="field" data-mode="minimum extra">
+<label for="minPaymentPct">Minimum payment (% of balance)</label>
+<input id="minPaymentPct" min="0" placeholder="2" step="0.1" type="number"/>
+</div>
+<div class="field" data-mode="extra">
+<label for="extraPayment">Extra monthly payment ($)</label>
+<input id="extraPayment" min="0" placeholder="50" step="10" type="number"/>
 </div>
 <button class="btn" data-calc="calcCreditCardPayoff">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>Scenario: $5,000 at 22.99% APR, paying $250/month.</strong></p>
+<p><strong>Scenario (Fixed Payment mode): $5,000 at 22.99% APR, paying $250/month.</strong></p>
 <ul>
 <li>Months to payoff: <strong>27</strong></li>
 <li>Total interest: <strong>$1,591.80</strong></li>
 <li>Total repaid: <strong>$6,591.80</strong></li>
 </ul>
-<p>Raising the payment to $400 cuts payoff to 15 months and interest to about $860.</p>
+<p>Raising the payment to $400 cuts payoff to 15 months and interest to about $860. In Minimum Payment mode at 2%, the same balance takes decades and costs far more in interest — adding a small extra payment in Extra Payment mode shows how much that saves.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box">
 <ul>
 <li>No new charges are added to the card after the starting balance.</li>
 <li>APR stays fixed; no promotional 0% period or penalty rate applies.</li>
-<li>Payment is made at the end of each month and stays the same until payoff.</li>
+<li>Payment is made at the end of each month and stays the same until payoff (Fixed Payment mode).</li>
 <li>If the payment is less than monthly interest, the balance never reaches zero — the calculator will report that.</li>
+<li>Minimum Payment mode: the minimum is the percentage of the current balance you enter (default 2%), recalculated each month; some issuers also apply a fixed dollar floor that this tool does not model.</li>
+<li>Extra Payment mode: the payment is the minimum percentage of the balance plus your flat extra amount, each month.</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
 <div class="formula-box">
 <p><strong>Months = −ln(1 − (P × r) / M) / ln(1 + r)</strong></p>
 <p>P = balance, r = APR ÷ 12, M = monthly payment. Total interest = M × months − P.</p>
+<p><strong>Fixed Payment mode:</strong> uses the closed-form formula above with the flat M you enter.</p>
+<p><strong>Minimum Payment mode:</strong> simulated month by month; each month the payment is (minimum % × current balance), so the payment shrinks as the balance falls.</p>
+<p><strong>Extra Payment mode:</strong> simulated month by month with payment = (minimum % × current balance) + extra. A second simulation without the extra shows interest and months saved.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
@@ -174,11 +213,19 @@
 </div>
 <div class="faq-item">
 <h3>Does this match my statement's minimum payment?</h3>
-<p>No. Minimum payments are usually 1–3% of the balance and decrease over time. This tool assumes a fixed payment you choose.</p>
+<p>In Minimum Payment mode, the calculator assumes a minimum of the percentage you enter (typically 1–3% of the balance, recalculated each month as the balance falls). Issuers may also apply a fixed dollar floor and other rules, so check your statement for the exact minimum. Fixed Payment mode uses a flat payment you choose instead.</p>
 </div>
 <div class="faq-item">
 <h3>How much does a 0% balance transfer help?</h3>
 <p>A 0% promo pauses interest during the promo period, but a 3–5% transfer fee applies. This calculator does not model that.</p>
+</div>
+<div class="faq-item">
+<h3>How do the three modes work?</h3>
+<p>Switch modes using the tabs above the calculator. Minimum Payment mode pays only the minimum percentage each month and shows how long that takes. Fixed Payment mode uses a flat monthly payment you choose. Extra Payment mode adds a flat extra amount on top of the minimum and shows how much interest and time it saves compared with minimum-only payments.</p>
+</div>
+<div class="faq-item">
+<h3>Why does paying only the minimum take so long?</h3>
+<p>Because the minimum is a percentage of a shrinking balance, the payment gets smaller every month, so most of each payment goes to interest early on. Adding even a small fixed extra amount each month shortens the payoff dramatically.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
