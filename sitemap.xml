@@ -16,8 +16,8 @@
 
   <!-- Calculators -->
   <url><loc>https://hubcalculator.net/calculators/mortgage.html</loc></url>
-  <url><loc>https://hubcalculator.net/calculators/compound-interest.html</loc></url>
-  <url><loc>https://hubcalculator.net/calculators/auto-loan.html</loc></url>
+  <url><loc>https://hubcalculator.net/calculators/compound-interest.html</loc><lastmod>2026-11-01</lastmod></url>
+  <url><loc>https://hubcalculator.net/calculators/auto-loan.html</loc><lastmod>2026-11-01</lastmod></url>
   <url><loc>https://hubcalculator.net/calculators/bmi.html</loc></url>
   <url><loc>https://hubcalculator.net/calculators/calorie.html</loc></url>
   <url><loc>https://hubcalculator.net/calculators/body-fat.html</loc></url>
