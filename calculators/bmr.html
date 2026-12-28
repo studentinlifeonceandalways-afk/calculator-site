@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>BMR Calculator — Mifflin-St Jeor Basal Metabolic Rate | CalcHub</title>
-<meta content="Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest." name="description"/>
+<title>BMR Calculator — Mifflin, Harris-Benedict &amp; Katch | CalcHub</title>
+<meta content="BMR calculator with three formulas: Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle with body fat. See basal metabolic rate and daily calorie totals." name="description"/>
 <link href="https://hubcalculator.net/calculators/bmr.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="BMR Calculator — Mifflin-St Jeor Basal Metabolic Rate | CalcHub" property="og:title"/>
-<meta content="Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest." property="og:description"/>
+<meta content="BMR Calculator — Mifflin, Harris-Benedict &amp; Katch | CalcHub" property="og:title"/>
+<meta content="BMR calculator with three formulas: Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle with body fat. See basal metabolic rate and daily calorie totals." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/bmr.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="BMR Calculator — Mifflin-St Jeor Basal Metabolic Rate | CalcHub" name="twitter:title"/>
-<meta content="Calculate your basal metabolic rate with the Mifflin-St Jeor equation. Enter age, sex, height, and weight to see the calories your body burns at rest." name="twitter:description"/>
+<meta content="BMR Calculator — Mifflin, Harris-Benedict &amp; Katch | CalcHub" name="twitter:title"/>
+<meta content="BMR calculator with three formulas: Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle with body fat. See basal metabolic rate and daily calorie totals." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +77,7 @@
             "name": "Why Mifflin-St Jeor instead of Harris-Benedict?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Validation studies since the 1990s find Mifflin-St Jeor more accurate for most modern adults, typically within 10% of measured resting energy expenditure. Harris-Benedict tends to overestimate by 5–15%."
+              "text": "Validation studies since the 1990s find Mifflin-St Jeor more accurate for most modern adults, typically within 10% of measured resting energy expenditure. Harris-Benedict tends to overestimate by 5–15% — but it is still available as a mode if you want to compare."
             }
           },
           {
@@ -96,6 +95,22 @@
               "@type": "Answer",
               "text": "Not reliably. Pregnancy adds roughly 300 kcal/day in the second trimester and 450 kcal/day in the third on top of normal needs, and the equation has no term for gestation. Speak with your clinician."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the three BMR formulas differ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Mifflin-St Jeor is the modern default and uses weight, height, age, and sex. Harris-Benedict (revised 1984) is the older formula, also using weight, height, age, and sex, and tends to run slightly higher. Katch-McArdle uses only weight and body fat percentage — it computes lean body mass and estimates BMR from that, ignoring age, sex, and height."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When should I use Katch-McArdle?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use Katch-McArdle when you know your body fat percentage — from a DEXA scan, calipers, or a reliable scale — because it is the most accurate of the three for people with known body composition. If you do not know your body fat, stick with Mifflin-St Jeor."
+            }
           }
         ]
       }
@@ -108,6 +123,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -136,25 +157,34 @@
 </div>
 <section class="calc-page">
 <h1>BMR Calculator</h1>
-<p class="intro">Basal metabolic rate (BMR) is the number of calories your body burns in a day at complete rest, just to keep your heart beating, lungs breathing, and cells working. This calculator uses the Mifflin-St Jeor equation, the formula most clinical dietitians now prefer over the older Harris-Benedict equation. It returns your BMR plus a few common daily totals once activity is added. It does not measure body composition or account for medical conditions.</p>
-<div class="field">
+<p class="intro">Basal metabolic rate (BMR) is the number of calories your body burns in a day at complete rest, just to keep your heart beating, lungs breathing, and cells working. Use this BMR calculator in three modes: Mifflin-St Jeor (the default, most widely used modern formula), Harris-Benedict (revised 1984 — the older formula), and Katch-McArdle (requires body fat percentage; most accurate if body fat is known). It returns your BMR plus a few common daily totals once activity is added. It does not measure body composition or account for medical conditions.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="mifflin" type="button">Mifflin-St Jeor</button>
+  <button class="mode-tab" data-tab="harris" type="button">Harris-Benedict</button>
+  <button class="mode-tab" data-tab="katch" type="button">Katch-McArdle</button>
+</div>
+<div class="field" data-mode="all">
 <label for="sex">Sex</label>
 <select id="sex">
 <option value="male">Male</option>
 <option value="female">Female</option>
 </select>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="age">Age (years)</label>
 <input id="age" max="120" min="1" placeholder="35" step="1" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="height">Height (cm)</label>
 <input id="height" max="250" min="50" placeholder="175" step="0.1" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="weight">Weight (kg)</label>
 <input id="weight" max="400" min="10" placeholder="75" step="0.1" type="number"/>
+</div>
+<div class="field" data-mode="katch">
+<label for="bodyFat">Body fat (%)</label>
+<input id="bodyFat" max="70" min="1" placeholder="20" step="0.1" type="number"/>
 </div>
 <button class="btn" data-calc="calcBmr">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
@@ -162,11 +192,11 @@
 <div class="example-box">
 <p><strong>A 35-year-old male, 175 cm tall, weighing 75 kg:</strong></p>
 <ul>
-<li>BMR: <strong>1,694 kcal/day</strong></li>
+<li>BMR (Mifflin-St Jeor): <strong>1,694 kcal/day</strong></li>
 <li>Sedentary daily total (×1.2): <strong>2,033 kcal/day</strong></li>
 <li>Lightly active daily total (×1.375): <strong>2,329 kcal/day</strong></li>
 </ul>
-<p>The same person at 45 years old with the same height and weight would have a BMR about 50 kcal/day lower, because the age term subtracts 5 kcal per year.</p>
+<p>The same person at 45 years old with the same height and weight would have a BMR about 50 kcal/day lower, because the age term subtracts 5 kcal per year. With Harris-Benedict the same inputs give about 1,727 kcal/day. With Katch-McArdle, adding 20% body fat (lean mass 60 kg) gives about 1,666 kcal/day.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box">
@@ -175,12 +205,16 @@
 <li>BMR is not the same as total daily energy expenditure. Activity multipliers are rough conventions, not measurements.</li>
 <li>Pregnancy, lactation, thyroid disorders, extreme obesity, and high-level athletics all shift real metabolic rate away from the prediction.</li>
 <li>Height and weight are entered in metric units. To convert: inches × 2.54 = cm, pounds × 0.4536 = kg.</li>
+<li>Mifflin-St Jeor mode: uses weight, height, age, and sex, with a +5 (male) or −161 (female) constant.</li>
+<li>Harris-Benedict mode: uses the revised 1984 equation (also weight, height, age, sex) and tends to run 5–15% higher than Mifflin-St Jeor.</li>
+<li>Katch-McArdle mode: uses only weight and body fat percentage — lean body mass is computed as weight × (1 − body fat ÷ 100). Age, sex, and height are ignored in this mode, though the fields stay visible.</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
 <div class="formula-box">
-<p><strong>Men: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5</strong></p>
-<p><strong>Women: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161</strong></p>
+<p><strong>Mifflin-St Jeor (default):</strong> Men: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age + 5. Women: BMR = 10 × weight(kg) + 6.25 × height(cm) − 5 × age − 161.</p>
+<p><strong>Harris-Benedict (revised 1984):</strong> Men: BMR = 88.362 + 13.397 × weight(kg) + 4.799 × height(cm) − 5.677 × age. Women: BMR = 447.593 + 9.247 × weight(kg) + 3.098 × height(cm) − 4.330 × age.</p>
+<p><strong>Katch-McArdle:</strong> BMR = 370 + 21.6 × lean body mass(kg), where lean body mass = weight × (1 − body fat% ÷ 100). Age, sex, and height are not used.</p>
 <p>Weight contributes 10 kcal per kilogram, height contributes 6.25 kcal per centimetre, and age subtracts 5 kcal per year. The constant (+5 or −161) captures average sex differences in lean mass. Activity multipliers of 1.2 (sedentary), 1.375 (light), 1.55 (moderate), 1.725 (very active), and 1.9 (extra active) are applied to BMR to estimate a daily total.</p>
 </div>
 <h2>Frequently asked questions</h2>
@@ -190,7 +224,7 @@
 </div>
 <div class="faq-item">
 <h3>Why Mifflin-St Jeor instead of Harris-Benedict?</h3>
-<p>Validation studies since the 1990s find Mifflin-St Jeor more accurate for most modern adults, typically within 10% of measured resting energy expenditure. Harris-Benedict tends to overestimate by 5–15%.</p>
+<p>Validation studies since the 1990s find Mifflin-St Jeor more accurate for most modern adults, typically within 10% of measured resting energy expenditure. Harris-Benedict tends to overestimate by 5–15% — but it is still available as a mode if you want to compare.</p>
 </div>
 <div class="faq-item">
 <h3>Does building muscle raise my BMR?</h3>
@@ -199,6 +233,14 @@
 <div class="faq-item">
 <h3>Can I use this if I am pregnant?</h3>
 <p>Not reliably. Pregnancy adds roughly 300 kcal/day in the second trimester and 450 kcal/day in the third on top of normal needs, and the equation has no term for gestation. Speak with your clinician.</p>
+</div>
+<div class="faq-item">
+<h3>How do the three BMR formulas differ?</h3>
+<p>Switch modes using the tabs above the calculator. Mifflin-St Jeor is the modern default and uses weight, height, age, and sex. Harris-Benedict (revised 1984) is the older formula, also using weight, height, age, and sex, and tends to run slightly higher. Katch-McArdle uses only weight and body fat percentage — it computes lean body mass and estimates BMR from that, ignoring age, sex, and height.</p>
+</div>
+<div class="faq-item">
+<h3>When should I use Katch-McArdle?</h3>
+<p>Use Katch-McArdle when you know your body fat percentage — from a DEXA scan, calipers, or a reliable scale — because it is the most accurate of the three for people with known body composition. If you do not know your body fat, stick with Mifflin-St Jeor.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
@@ -219,7 +261,7 @@
 </div>
 <div class="meta">
 <p><strong>Last updated:</strong> November 2026</p>
-<p><strong>Sources:</strong> Mifflin MD et al., "A new predictive equation for resting energy expenditure in healthy individuals," <em>Am J Clin Nutr</em> (1990); National Institutes of Health body weight planner documentation.</p>
+<p><strong>Sources:</strong> Mifflin MD et al., "A new predictive equation for resting energy expenditure in healthy individuals," <em>Am J Clin Nutr</em> (1990); Roza AM, Shizgal HM, "The Harris Benedict equation reevaluated," <em>Am J Clin Nutr</em> (1984); Katch FI, McArdle WD, <em>Exercise Physiology</em>; National Institutes of Health body weight planner documentation.</p>
 <p>This calculator is for informational and educational purposes only. It is not medical advice, diagnosis, or treatment. Consult a qualified healthcare professional before making health decisions.</p>
 </div>
 </section>
@@ -260,7 +302,7 @@
 </div>
 </footer>
 <script src="../js/common.js"></script>
-<script src="../js/bmr.js"></script>
+<script src="../js/bmr.js?v=2"></script>
 <!-- related-descriptions:v2 -->
   <!-- calculator-guide-links:v1 -->
 </body>
