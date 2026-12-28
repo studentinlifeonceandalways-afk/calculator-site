@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Savings Goal Calculator | CalcHub</title>
-<meta content="Calculate the monthly contribution needed to reach a savings goal by a deadline. Enter target amount, current savings, months, and expected return." name="description"/>
+<title>Savings Goal Calculator — Monthly, Time &amp; Target | CalcHub</title>
+<meta content="Savings goal calculator with three modes: find monthly deposit, find time to reach, and find achievable target. See required monthly savings and growth." name="description"/>
 <link href="https://hubcalculator.net/calculators/savings-goal.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Savings Goal Calculator | CalcHub" property="og:title"/>
-<meta content="Calculate the monthly contribution needed to reach a savings goal by a deadline. Enter target amount, current savings, months, and expected return." property="og:description"/>
+<meta content="Savings Goal Calculator — Monthly, Time &amp; Target | CalcHub" property="og:title"/>
+<meta content="Savings goal calculator with three modes: find monthly deposit, find time to reach, and find achievable target. See required monthly savings and growth." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/savings-goal.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Savings Goal Calculator | CalcHub" name="twitter:title"/>
-<meta content="Calculate the monthly contribution needed to reach a savings goal by a deadline. Enter target amount, current savings, months, and expected return." name="twitter:description"/>
+<meta content="Savings Goal Calculator — Monthly, Time &amp; Target | CalcHub" name="twitter:title"/>
+<meta content="Savings goal calculator with three modes: find monthly deposit, find time to reach, and find achievable target. See required monthly savings and growth." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -88,6 +87,22 @@
               "@type": "Answer",
               "text": "No. The goal is treated in today's dollars. If your goal is a future expense, inflate the target first, then run the calculator."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the three modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch modes using the tabs above the calculator. Find Monthly Deposit solves for the monthly payment needed to hit your goal by a deadline. Find Time to Reach solves for the number of months until your existing savings and current contributions reach the target. Find Achievable Target computes the balance you can reach from your current savings and contributions in a given number of months."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Find Time to Reach mode calculate months?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It uses the future-value formula and solves for n: with monthly return r, current savings C, contribution P, and target G, n = ln((G·r + P)/(C·r + P)) / ln(1 + r) for r > 0, or n = (G − C)/P when r = 0. The result is rounded up to the next whole month, and the calculator also shows the balance at that point."
+            }
           }
         ]
       }
@@ -100,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -128,34 +149,43 @@
 </div>
 <section class="calc-page">
 <h1>Savings Goal Calculator</h1>
-<p class="intro">Find the monthly contribution required to hit a savings target by a specific date. Enter the goal amount, what you've already saved, the number of months until the deadline, and an assumed annual return. The calculator returns the required monthly contribution and how much of the goal comes from contributions versus growth. It assumes contributions are made at the end of each month and the return compounds monthly at a constant rate.</p>
-<div class="field">
+<p class="intro">Use this savings goal calculator in three modes: Find Monthly Deposit (how much to save each month to hit your goal by a deadline), Find Time to Reach (how long until your current contributions hit the target), and Find Achievable Target (what balance you can build from your current savings and contributions). Enter the goal amount, what you've already saved, and an assumed annual return. The calculator assumes contributions are made at the end of each month and the return compounds monthly at a constant rate.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="monthly" type="button">Find Monthly Deposit</button>
+  <button class="mode-tab" data-tab="time" type="button">Find Time to Reach</button>
+  <button class="mode-tab" data-tab="target" type="button">Find Achievable Target</button>
+</div>
+<div class="field" data-mode="monthly time">
 <label for="goal">Savings goal ($)</label>
 <input id="goal" min="0" placeholder="20000" step="100" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="current">Current savings ($)</label>
 <input id="current" min="0" placeholder="2000" step="100" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="monthly target">
 <label for="months">Months until deadline</label>
 <input id="months" min="1" placeholder="24" step="1" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="annualReturn">Expected annual return (%)</label>
 <input id="annualReturn" min="0" placeholder="4" step="0.01" type="number"/>
+</div>
+<div class="field" data-mode="time target">
+<label for="currentContribution">Current monthly contribution ($)</label>
+<input id="currentContribution" min="0" placeholder="500" step="10" type="number"/>
 </div>
 <button class="btn" data-calc="calcSavingsGoal">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>Scenario: $20,000 goal, $2,000 saved, 24 months, 4% annual return.</strong></p>
+<p><strong>Scenario (Find Monthly Deposit mode): $20,000 goal, $2,000 saved, 24 months, 4% annual return.</strong></p>
 <ul>
 <li>Required monthly contribution: <strong>$693.21</strong></li>
 <li>Total contributions: <strong>$16,637.04</strong></li>
 <li>Growth from return: <strong>$1,362.96</strong></li>
 </ul>
-<p>With 0% return you'd need about $750/month — the assumed return saves roughly $57/month.</p>
+<p>With 0% return you'd need about $750/month — the assumed return saves roughly $57/month. In Find Time to Reach mode with the same $2,000 saved and $693/month contributed, you'd hit $20,000 in about 25 months. In Find Achievable Target mode, $2,000 saved plus $500/month at 4% grows to about $14,631 after 24 months.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box">
@@ -164,12 +194,18 @@
 <li>Return is assumed constant and compounded monthly — real markets fluctuate.</li>
 <li>Taxes on interest/dividends are ignored; results are pre-tax.</li>
 <li>No fees are deducted from the assumed return.</li>
+<li>Find Monthly Deposit mode: solves for the monthly contribution that reaches the goal by the deadline.</li>
+<li>Find Time to Reach mode: solves for the number of months until current savings plus your monthly contribution reach the goal; the result is rounded up to the next whole month, so the balance may slightly overshoot.</li>
+<li>Find Achievable Target mode: projects the balance you can build from current savings plus your monthly contribution over the months you enter; ignores taxes and fees.</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
 <div class="formula-box">
 <p><strong>FV = current × (1 + r)<sup>n</sup> + PMT × [((1 + r)<sup>n</sup> − 1) / r]</strong></p>
 <p>Solve for PMT such that FV = goal. r = monthly return (annual ÷ 12), n = months.</p>
+<p><strong>Find Monthly Deposit mode:</strong> solves the formula for PMT such that FV = goal.</p>
+<p><strong>Find Time to Reach mode:</strong> solves the formula for n such that FV = goal. For r &gt; 0: n = ln((goal·r + PMT)/(current·r + PMT)) / ln(1 + r). For r = 0: n = (goal − current)/PMT. Results are rounded up to the next full month.</p>
+<p><strong>Find Achievable Target mode:</strong> uses the formula above directly with current, PMT, months, and r to compute FV.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
@@ -183,6 +219,14 @@
 <div class="faq-item">
 <h3>Does this account for inflation?</h3>
 <p>No. The goal is treated in today's dollars. If your goal is a future expense, inflate the target first, then run the calculator.</p>
+</div>
+<div class="faq-item">
+<h3>How do the three modes work?</h3>
+<p>Switch modes using the tabs above the calculator. Find Monthly Deposit solves for the monthly payment needed to hit your goal by a deadline. Find Time to Reach solves for the number of months until your existing savings and current contributions reach the target. Find Achievable Target computes the balance you can reach from your current savings and contributions in a given number of months.</p>
+</div>
+<div class="faq-item">
+<h3>How does the Find Time to Reach mode calculate months?</h3>
+<p>It uses the future-value formula and solves for n: with monthly return r, current savings C, contribution P, and target G, n = ln((G·r + P)/(C·r + P)) / ln(1 + r) for r &gt; 0, or n = (G − C)/P when r = 0. The result is rounded up to the next whole month, and the calculator also shows the balance at that point.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
@@ -243,7 +287,7 @@
 </div>
 </footer>
 <script src="../js/common.js"></script>
-<script src="../js/savings-goal.js"></script>
+<script src="../js/savings-goal.js?v=2"></script>
 <!-- related-descriptions:v2 -->
   <!-- calculator-guide-links:v1 -->
 </body>
