@@ -20,24 +20,24 @@ Sitemap: https://hubcalculator.net/sitemap.xml
 - [Mortgage Affordability Calculator](https://hubcalculator.net/calculators/mortgage-affordability.html): Estimate how much house you can afford from income, debts, and down payment.
 - [Refinance Break-Even Calculator](https://hubcalculator.net/calculators/refinance-breakeven.html): Months to break even after refinancing, comparing payment savings against closing costs.
 - [Down Payment Calculator](https://hubcalculator.net/calculators/down-payment.html): Down payment amount and resulting loan, plus PMI if under 20%.
-- [Auto Loan Calculator](https://hubcalculator.net/calculators/auto-loan.html): Monthly car payment from price, trade-in, down payment, APR, and term.
-- [Personal Loan Calculator](https://hubcalculator.net/calculators/personal-loan.html): Monthly payment and total cost for a fixed-rate personal loan.
+- [Auto Loan Calculator](https://hubcalculator.net/calculators/auto-loan.html): Monthly car payment, total interest, and total cost in three modes: Basic Payment, With Trade-In (net equity), and With Sales Tax & Fees.
+- [Personal Loan Calculator](https://hubcalculator.net/calculators/personal-loan.html): Monthly payment and total cost in three modes: Standard, With Origination Fee (net proceeds), and With Extra Payments (interest and time saved).
 - [Lease vs Buy Car Calculator](https://hubcalculator.net/calculators/lease-vs-buy-car.html): Total cost comparison of leasing versus buying a vehicle over a set term.
 - [Student Loan Calculator](https://hubcalculator.net/calculators/student-loan.html): Monthly payment, total interest, and payoff timeline for a student loan.
-- [Credit Card Payoff Calculator](https://hubcalculator.net/calculators/credit-card-payoff.html): Months to clear a credit card balance at a given APR and monthly payment.
+- [Credit Card Payoff Calculator](https://hubcalculator.net/calculators/credit-card-payoff.html): Months to payoff and total interest in three modes: Minimum Payment, Fixed Payment, and Extra Payment.
 - [Debt Snowball Calculator](https://hubcalculator.net/calculators/debt-snowball.html): Payoff order and timeline when paying smallest balances first.
 - [Debt Avalanche Calculator](https://hubcalculator.net/calculators/debt-avalanche.html): Payoff order and timeline when paying highest interest rates first.
-- [Compound Interest Calculator](https://hubcalculator.net/calculators/compound-interest.html): Future value of a sum with regular contributions and compounding.
-- [Savings Goal Calculator](https://hubcalculator.net/calculators/savings-goal.html): Monthly amount needed to hit a savings target by a date, or time to reach it.
+- [Compound Interest Calculator](https://hubcalculator.net/calculators/compound-interest.html): Future value and interest in three modes: With Regular Deposits, Lump Sum Only, and Compare Compounding (monthly vs quarterly vs annual).
+- [Savings Goal Calculator](https://hubcalculator.net/calculators/savings-goal.html): Three modes: Find Monthly Deposit, Find Time to Reach, and Find Achievable Target.
 - [Emergency Fund Calculator](https://hubcalculator.net/calculators/emergency-fund.html): Target emergency fund size and time to build it from monthly savings.
 - [Retirement Savings Calculator](https://hubcalculator.net/calculators/retirement-savings.html): Nest egg projection from current savings, contributions, and expected return.
 - [401(k) Calculator](https://hubcalculator.net/calculators/401k.html): Balance projection with employer match and annual contribution limits.
 - [Roth vs Traditional IRA Calculator](https://hubcalculator.net/calculators/roth-vs-traditional-ira.html): After-tax comparison of Roth versus traditional IRA contributions.
 - [Investment Return Calculator](https://hubcalculator.net/calculators/investment-return.html): Annualized return (CAGR) and total gain for an investment.
-- [Hourly to Salary Calculator](https://hubcalculator.net/calculators/hourly-to-salary.html): Annual, monthly, and weekly pay from an hourly wage.
+- [Hourly to Salary Calculator](https://hubcalculator.net/calculators/hourly-to-salary.html): Annual, monthly, weekly, and daily pay in three modes: Standard, With Overtime, and With Unpaid Time Off.
 - [Salary to Hourly Calculator](https://hubcalculator.net/calculators/salary-to-hourly.html): Effective hourly rate from an annual salary.
-- [Paycheck Calculator](https://hubcalculator.net/calculators/paycheck.html): Net pay after federal tax, FICA, and state deductions.
-- [Overtime Pay Calculator](https://hubcalculator.net/calculators/overtime-pay.html): Overtime pay at 1.5x for hours over the weekly threshold.
+- [Paycheck Calculator](https://hubcalculator.net/calculators/paycheck.html): Net pay in three modes: Basic (federal + FICA), With Pre-Tax Deductions (401(k) + HSA), and With State Tax.
+- [Overtime Pay Calculator](https://hubcalculator.net/calculators/overtime-pay.html): Overtime pay in three modes: Weekly (FLSA 40-hour), Daily (California-style threshold), and Double Time.
 - [Freelance Rate Calculator](https://hubcalculator.net/calculators/freelance-rate.html): Hourly rate needed to hit a target annual income including overhead.
 - [Budget Calculator](https://hubcalculator.net/calculators/budget.html): Monthly budget split across needs, wants, and savings.
 - [Net Worth Calculator](https://hubcalculator.net/calculators/net-worth.html): Total assets minus liabilities.
@@ -56,7 +56,7 @@ Sitemap: https://hubcalculator.net/sitemap.xml
 - [BMI Calculator](https://hubcalculator.net/calculators/bmi.html): Body mass index from height and weight.
 - [Body Fat Calculator](https://hubcalculator.net/calculators/body-fat.html): Estimated body fat percentage using the US Navy method.
 - [Ideal Weight Calculator](https://hubcalculator.net/calculators/ideal-weight.html): Ideal body weight from height using the Devine formula.
-- [BMR Calculator](https://hubcalculator.net/calculators/bmr.html): Basal metabolic rate using the Mifflin-St Jeor equation.
+- [BMR Calculator](https://hubcalculator.net/calculators/bmr.html): Basal metabolic rate in three modes: Mifflin-St Jeor, Harris-Benedict (1984), and Katch-McArdle (body fat based).
 - [Calorie Calculator](https://hubcalculator.net/calculators/calorie.html): Daily calorie needs from BMR and activity level.
 - [Calorie Deficit Calculator](https://hubcalculator.net/calculators/calorie-deficit.html): Daily calorie target for a chosen weight-loss rate.
 - [Macro Calculator](https://hubcalculator.net/calculators/macro.html): Daily protein, carb, and fat targets from a calorie goal and split.
