@@ -1,20 +1,19 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Overtime Pay Calculator | CalcHub</title>
-<meta content="Calculate weekly and annual pay including overtime at 1.5×, 2×, or a custom multiplier. Enter hourly rate, regular hours, and overtime hours." name="description"/>
+<title>Overtime Pay Calculator — Weekly, Daily &amp; Double Time | CalcHub</title>
+<meta content="Overtime pay calculator with three modes: FLSA weekly 40-hour, California-style daily threshold, and double time. Enter hourly rate, regular and OT hours." name="description"/>
 <link href="https://hubcalculator.net/calculators/overtime-pay.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Overtime Pay Calculator | CalcHub" property="og:title"/>
-<meta content="Calculate weekly and annual pay including overtime at 1.5×, 2×, or a custom multiplier. Enter hourly rate, regular hours, and overtime hours." property="og:description"/>
+<meta content="Overtime Pay Calculator — Weekly, Daily &amp; Double Time | CalcHub" property="og:title"/>
+<meta content="Overtime pay calculator with three modes: FLSA weekly 40-hour, California-style daily threshold, and double time. Enter hourly rate, regular and OT hours." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/overtime-pay.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Overtime Pay Calculator | CalcHub" name="twitter:title"/>
-<meta content="Calculate weekly and annual pay including overtime at 1.5×, 2×, or a custom multiplier. Enter hourly rate, regular hours, and overtime hours." name="twitter:description"/>
+<meta content="Overtime Pay Calculator — Weekly, Daily &amp; Double Time | CalcHub" name="twitter:title"/>
+<meta content="Overtime pay calculator with three modes: FLSA weekly 40-hour, California-style daily threshold, and double time. Enter hourly rate, regular and OT hours." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -78,7 +77,7 @@
             "name": "What about double time?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Set the multiplier to 2. Some states (California) require double time after 12 hours in a day or 8+ on the 7th consecutive day. Check state rules."
+              "text": "Switch to Double Time mode and enter the hours eligible for double time and the multiplier (default 2×). Some states (California) require double time after 12 hours in a day or 8+ on the 7th consecutive day. Check state rules."
             }
           },
           {
@@ -86,7 +85,23 @@
             "name": "Does the FLSA \"40-hour\" rule always apply?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "For most non-exempt workers, yes. Healthcare has an 8/80 rule. Some states (California, Colorado) require daily OT after 8 or 12 hours in addition to weekly."
+              "text": "For most non-exempt workers, yes. Healthcare has an 8/80 rule. Some states (California, Colorado) require daily OT after 8 or 12 hours in addition to weekly — use the Daily mode to model a daily threshold alongside the 40-hour weekly rule."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the Weekly, Daily, and Double Time modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Weekly mode applies the FLSA 40-hour threshold using the overtime hours you enter. Daily mode splits total weekly hours across a 5-day week and applies the daily threshold you enter, then takes the greater of daily OT and weekly OT over 40 hours. Double Time mode adds a third bucket of double-time hours paid at the double-time multiplier (default 2×) on top of regular and overtime pay."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does the Daily mode calculate overtime?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Daily mode adds your regular and overtime hours to get total weekly hours, divides by 5 to estimate average daily hours, and counts hours above the daily threshold (default 8) as overtime. It then takes the greater of daily OT or hours over 40 per week — approximating California-style rules. Hours over 12 in a day are not modeled separately; use Double Time mode for that."
             }
           }
         ]
@@ -100,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header"><div class="container">
@@ -126,28 +147,39 @@
 </div>
 <section class="calc-page">
 <h1>Overtime Pay Calculator</h1>
-<p class="intro">Calculate weekly and annual gross pay including overtime at the standard 1.5× rate, double time, or any multiplier you specify. Enter hourly base rate, regular hours per week, overtime hours per week, and weeks worked per year. The result shows regular pay, overtime premium, and total. It assumes non-exempt status under the Fair Labor Standards Act (FLSA) and a steady weekly pattern.</p>
-<div class="field"><label for="rate">Hourly base rate ($)</label>
+<p class="intro">Use this overtime pay calculator in three modes: Weekly (FLSA 40-hour weekly threshold), Daily (a California-style daily threshold, default 8 hours/day), and Double Time (adds double-time hours paid at a double-time multiplier, default 2×). Enter hourly base rate, regular hours per week, overtime hours per week, and weeks worked per year. The result shows regular pay, overtime premium, and total. It assumes non-exempt status under the Fair Labor Standards Act (FLSA) and a steady weekly pattern.</p>
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="weekly" type="button">Weekly</button>
+  <button class="mode-tab" data-tab="daily" type="button">Daily</button>
+  <button class="mode-tab" data-tab="double-time" type="button">Double Time</button>
+</div>
+<div class="field" data-mode="all"><label for="rate">Hourly base rate ($)</label>
 <input id="rate" min="0" placeholder="22" step="0.01" type="number"/></div>
-<div class="field"><label for="regHours">Regular hours per week</label>
+<div class="field" data-mode="all"><label for="regHours">Regular hours per week</label>
 <input id="regHours" min="0" placeholder="40" step="0.5" type="number"/></div>
-<div class="field"><label for="otHours">Overtime hours per week</label>
+<div class="field" data-mode="all"><label for="otHours">Overtime hours per week</label>
 <input id="otHours" min="0" placeholder="5" step="0.5" type="number"/></div>
-<div class="field"><label for="multiplier">Overtime multiplier</label>
+<div class="field" data-mode="all"><label for="multiplier">Overtime multiplier</label>
 <input id="multiplier" min="1" placeholder="1.5" step="0.1" type="number"/></div>
-<div class="field"><label for="weeks">Weeks per year</label>
+<div class="field" data-mode="daily"><label for="dailyThresholdHours">Daily OT threshold (hours/day)</label>
+<input id="dailyThresholdHours" min="1" placeholder="8" step="0.5" type="number"/></div>
+<div class="field" data-mode="double-time"><label for="doubleTimeHours">Double-time hours per week</label>
+<input id="doubleTimeHours" min="0" placeholder="8" step="0.5" type="number"/></div>
+<div class="field" data-mode="double-time"><label for="doubleTimeMultiplier">Double-time multiplier (×)</label>
+<input id="doubleTimeMultiplier" min="1" placeholder="2" step="0.1" type="number"/></div>
+<div class="field" data-mode="all"><label for="weeks">Weeks per year</label>
 <input id="weeks" max="52" min="1" placeholder="52" step="1" type="number"/></div>
 <button class="btn" data-calc="calcOvertimePay">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>Scenario: $22/hour, 40 regular + 5 OT hours at 1.5×, 52 weeks.</strong></p>
+<p><strong>Scenario (Weekly mode): $22/hour, 40 regular + 5 OT hours at 1.5×, 52 weeks.</strong></p>
 <ul>
 <li>Weekly gross: <strong>$1,045</strong></li>
 <li>Overtime premium: <strong>$165/week</strong></li>
 <li>Annual gross: <strong>$54,340</strong></li>
 </ul>
-<p>Overtime adds $8,580/year over the same hours at straight time.</p>
+<p>Overtime adds $8,580/year over the same hours at straight time. In Daily mode with an 8-hour threshold, 45 hours spread over 5 days (9 hrs/day) yields 5 weekly OT hours. In Double Time mode, add double-time hours at the double-time multiplier (default 2×).</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box"><ul>
@@ -155,20 +187,29 @@
 <li>Federal OT applies after 40 hours in a workweek; some states differ (e.g., CA daily OT after 8 hours).</li>
 <li>Assumes a steady weekly pattern; real OT fluctuates.</li>
 <li>Gross pay only — OT is taxed at ordinary income rates, no special tax bracket.</li>
+<li>Weekly mode: OT hours are the number you enter, paid at the multiplier (default 1.5×).</li>
+<li>Daily mode: assumes a 5-day work week; total weekly hours (regular + OT fields) are split evenly across the five days; hours above the daily threshold count as OT, and the calculator takes the greater of daily OT or hours over 40 — approximating California-style rules. Hours over 12 in a day are not modeled separately.</li>
+<li>Double Time mode: double-time hours are assumed worked every week and paid at the double-time multiplier you enter (default 2×), on top of regular and overtime pay.</li>
 </ul></div>
 <h2>How the calculation works</h2>
 <div class="formula-box">
 <p><strong>Weekly regular = rate × regular hours</strong></p>
 <p><strong>Weekly OT = rate × multiplier × OT hours</strong></p>
 <p><strong>Annual = (regular + OT) × weeks</strong></p>
+<p><strong>Daily mode:</strong> total weekly hours = regular + OT; daily hours = total ÷ 5; daily OT hours = max(0, daily hours − daily threshold); weekly OT = max(daily OT × 5, max(0, total − 40)); regular = total − weekly OT.</p>
+<p><strong>Double Time mode:</strong> weekly = (rate × regular) + (rate × multiplier × OT) + (rate × double-time multiplier × double-time hours); annual = weekly × weeks.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item"><h3>Is overtime taxed more than regular pay?</h3>
 <p>No. Overtime is taxed at the same marginal rates as regular income. A bigger paycheck may push you into a higher withholding bracket, but the OT itself isn't specially taxed.</p></div>
 <div class="faq-item"><h3>What about double time?</h3>
-<p>Set the multiplier to 2. Some states (California) require double time after 12 hours in a day or 8+ on the 7th consecutive day. Check state rules.</p></div>
+<p>Switch to Double Time mode and enter the hours eligible for double time and the multiplier (default 2×). Some states (California) require double time after 12 hours in a day or 8+ on the 7th consecutive day. Check state rules.</p></div>
 <div class="faq-item"><h3>Does the FLSA "40-hour" rule always apply?</h3>
-<p>For most non-exempt workers, yes. Healthcare has an 8/80 rule. Some states (California, Colorado) require daily OT after 8 or 12 hours in addition to weekly.</p></div>
+<p>For most non-exempt workers, yes. Healthcare has an 8/80 rule. Some states (California, Colorado) require daily OT after 8 or 12 hours in addition to weekly — use the Daily mode to model a daily threshold alongside the 40-hour weekly rule.</p></div>
+<div class="faq-item"><h3>How do the Weekly, Daily, and Double Time modes work?</h3>
+<p>Switch modes using the tabs above the calculator. Weekly mode applies the FLSA 40-hour threshold using the overtime hours you enter. Daily mode splits total weekly hours across a 5-day week and applies the daily threshold you enter, then takes the greater of daily OT and weekly OT over 40 hours. Double Time mode adds a third bucket of double-time hours paid at the double-time multiplier (default 2×) on top of regular and overtime pay.</p></div>
+<div class="faq-item"><h3>How does the Daily mode calculate overtime?</h3>
+<p>Daily mode adds your regular and overtime hours to get total weekly hours, divides by 5 to estimate average daily hours, and counts hours above the daily threshold (default 8) as overtime. It then takes the greater of daily OT or hours over 40 per week — approximating California-style rules. Hours over 12 in a day are not modeled separately; use Double Time mode for that.</p></div>
 <div class="related">
   <h2>Full guide</h2>
   <ul>
@@ -223,7 +264,7 @@
 <p style="margin:0; font-size:.82rem; opacity:.85;">© <span id="year"></span> CalcHub. For informational purposes only. Not financial, medical, legal, or professional advice.</p>
 </div></footer>
 <script src="../js/common.js"></script>
-<script src="../js/overtime-pay.js"></script>
+<script src="../js/overtime-pay.js?v=2"></script>
 <!-- related-descriptions:v2 -->
   <!-- calculator-guide-links:v1 -->
 </body>
