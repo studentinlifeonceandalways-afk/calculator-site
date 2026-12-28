@@ -1,21 +1,19 @@
-
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Compound Interest Calculator — Future Value of Savings | CalcHub</title>
-<meta content="Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs." name="description"/>
+<title>Compound Interest Calculator — Deposits &amp; Compare | CalcHub</title>
+<meta content="Compound interest calculator with three modes: regular monthly deposits, lump sum only, and monthly vs quarterly vs annual compounding. See future value and interest." name="description"/>
 <link href="https://hubcalculator.net/calculators/compound-interest.html" rel="canonical"/>
 <link href="../css/style.css" rel="stylesheet"/>
-<meta content="Compound Interest Calculator — Future Value of Savings | CalcHub" property="og:title"/>
-<meta content="Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs." property="og:description"/>
+<meta content="Compound Interest Calculator — Deposits &amp; Compare | CalcHub" property="og:title"/>
+<meta content="Compound interest calculator with three modes: regular monthly deposits, lump sum only, and monthly vs quarterly vs annual compounding. See future value and interest." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://hubcalculator.net/calculators/compound-interest.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
-<meta content="Compound Interest Calculator — Future Value of Savings | CalcHub" name="twitter:title"/>
-<meta content="Free compound interest calculator. Estimate future value from principal, rate, years, and compounding frequency. Includes formula, example, and FAQs." name="twitter:description"/>
+<meta content="Compound Interest Calculator — Deposits &amp; Compare | CalcHub" name="twitter:title"/>
+<meta content="Compound interest calculator with three modes: regular monthly deposits, lump sum only, and monthly vs quarterly vs annual compounding. See future value and interest." name="twitter:description"/>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,7 +77,7 @@
             "name": "Does more frequent compounding always mean more money?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, but with diminishing returns. Moving from annual to monthly compounding adds more than\n        moving from monthly to daily."
+              "text": "Yes, but with diminishing returns. Moving from annual to monthly compounding adds more than\n        moving from monthly to daily. Switch to Compare Compounding mode to see monthly, quarterly, and annual results side by side."
             }
           },
           {
@@ -87,7 +85,23 @@
             "name": "How do I include regular monthly contributions?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "This calculator handles lump sums only. For monthly contributions, use a future value of\n        annuity calculator or sum results from separate lump sums."
+              "text": "Switch to the With Regular Deposits mode (the default) and enter a deposit amount plus a deposit frequency — monthly, quarterly, or annual. Each deposit is added at the end of its period and compounds at the same effective rate as the account."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do the three modes work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With Regular Deposits adds periodic contributions on top of your starting principal. Lump Sum Only ignores deposits and shows growth of the initial principal alone. Compare Compounding calculates future value for monthly, quarterly, and annual compounding at the same rate so you can see how much frequency matters."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much difference does compounding frequency actually make?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Less than most people expect. At 7% for 10 years, monthly compounding beats annual compounding by roughly 0.3% of the final balance. Time in the market and the deposit amount matter far more than frequency."
             }
           }
         ]
@@ -101,6 +115,12 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:image" content="https://hubcalculator.net/og-image.svg" />
+  <style>
+    .mode-tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 2px solid #e5e7eb; flex-wrap: wrap; }
+    .mode-tab { padding: 0.6rem 1.2rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; cursor: pointer; font-size: 0.95rem; font-weight: 500; color: #666; }
+    .mode-tab.active { color: #1e40af; border-bottom-color: #1e40af; }
+    .mode-tab:hover { color: #1e40af; }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -130,25 +150,31 @@
 <section class="calc-page">
 <h1>Compound Interest Calculator</h1>
 <p class="intro">
-        Use this compound interest calculator to estimate the future value of a lump-sum investment
-        from the starting principal, annual interest rate, number of years, and how often interest
-        compounds. Compound interest means you earn interest on your interest, so more frequent
-        compounding and longer time horizons produce disproportionately larger growth. This calculator
-        assumes no additional contributions and a fixed rate.
+        Use this compound interest calculator in three modes: With Regular Deposits (periodic
+        contributions added to your principal), Lump Sum Only (growth of the starting principal
+        alone), and Compare Compounding (monthly, quarterly, and annual compounding side by side at
+        the same rate). Compound interest means you earn interest on your interest, so more frequent
+        compounding and longer time horizons produce disproportionately larger growth. All modes
+        assume a fixed rate.
       </p>
-<div class="field">
+<div class="mode-tabs">
+  <button class="mode-tab active" data-tab="deposits" type="button">With Regular Deposits</button>
+  <button class="mode-tab" data-tab="lump" type="button">Lump Sum Only</button>
+  <button class="mode-tab" data-tab="compare" type="button">Compare Compounding</button>
+</div>
+<div class="field" data-mode="all">
 <label for="principal">Principal ($)</label>
 <input id="principal" min="0" placeholder="10000" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="rate">Annual interest rate (%)</label>
 <input id="rate" min="0" placeholder="7" step="0.01" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="all">
 <label for="years">Years</label>
 <input id="years" min="0" placeholder="10" step="0.1" type="number"/>
 </div>
-<div class="field">
+<div class="field" data-mode="deposits lump">
 <label for="freq">Compounding frequency</label>
 <select id="freq">
 <option value="1">Annually</option>
@@ -158,24 +184,42 @@
 <option value="365">Daily</option>
 </select>
 </div>
+<div class="field" data-mode="deposits">
+<label for="deposit">Deposit amount ($)</label>
+<input id="deposit" min="0" placeholder="500" step="10" type="number"/>
+</div>
+<div class="field" data-mode="deposits">
+<label for="depositFrequency">Deposit frequency</label>
+<select id="depositFrequency">
+<option value="12">Monthly</option>
+<option value="4">Quarterly</option>
+<option value="1">Annual</option>
+</select>
+</div>
 <button class="btn" data-calc="calcCompound">Calculate</button>
 <button class="btn btn-secondary" data-reset="">Reset</button>
 <h2>Worked example</h2>
 <div class="example-box">
-<p><strong>$10,000 at 7% for 10 years, compounded monthly:</strong></p>
+<p><strong>$10,000 at 7% for 10 years, compounded monthly (Lump Sum Only):</strong></p>
 <ul>
 <li>Future value: <strong>$20,096.61</strong></li>
 <li>Total interest earned: <strong>$10,096.61</strong></li>
 <li>Effective annual rate: <strong>7.23%</strong></li>
 </ul>
+<p>In With Regular Deposits mode, adding $500/month on top of the same $10,000 grows the balance
+        to about $106,700 after 10 years (roughly $60,000 of it your own deposits). Compare
+        Compounding mode shows monthly, quarterly, and annual results side by side — monthly beats
+        annual by only about 0.3% of the final balance.</p>
 </div>
 <h2>Assumptions and limitations</h2>
 <div class="assumptions-box">
 <ul>
 <li>Fixed annual rate for the entire period</li>
-<li>No additional contributions or withdrawals</li>
+<li>No additional contributions or withdrawals (Lump Sum Only mode)</li>
 <li>No taxes, fees, or <a href="inflation.html">inflation</a> adjustment</li>
 <li>Compounding frequency applies consistently for all years</li>
+<li>With Regular Deposits mode: deposits are made at the end of each deposit period (monthly, quarterly, or annual) and compound at the effective rate implied by the chosen compounding frequency; deposit amounts stay constant.</li>
+<li>Compare Compounding mode: runs the lump-sum formula at monthly, quarterly, and annual compounding for the same principal, rate, and years; deposits are ignored.</li>
 </ul>
 </div>
 <h2>How the calculation works</h2>
@@ -183,6 +227,16 @@
 <p><strong>FV = P × (1 + r/n)<sup>n·t</sup></strong></p>
 <p>Where <strong>P</strong> is principal, <strong>r</strong> is annual rate as a decimal,
         <strong>n</strong> is compounding periods per year, and <strong>t</strong> is years.</p>
+<p><strong>Lump Sum Only mode:</strong> uses the formula above with the compounding frequency
+        you choose.</p>
+<p><strong>With Regular Deposits mode:</strong> principal grows by the formula above; deposits
+        grow as an ordinary annuity at the effective rate per deposit period
+        <em>i</em> = (1 + r/n)<sup>n/d</sup> − 1, where <em>d</em> is deposits per year:
+        FV<sub>deposits</sub> = D × ((1 + i)<sup>k</sup> − 1) / i, with <em>k</em> the number of
+        deposits. Any partial final year grows the deposit balance by the remaining compounding
+        periods.</p>
+<p><strong>Compare Compounding mode:</strong> evaluates the lump-sum formula at n = 12, 4, and 1
+        (monthly, quarterly, annual) and lists the results together.</p>
 </div>
 <h2>Frequently asked questions</h2>
 <div class="faq-item">
@@ -193,12 +247,19 @@
 <div class="faq-item">
 <h3>Does more frequent compounding always mean more money?</h3>
 <p>Yes, but with diminishing returns. Moving from annual to monthly compounding adds more than
-        moving from monthly to daily.</p>
+        moving from monthly to daily. Switch to Compare Compounding mode to see monthly, quarterly, and annual results side by side.</p>
 </div>
 <div class="faq-item">
 <h3>How do I include regular monthly contributions?</h3>
-<p>This calculator handles lump sums only. For monthly contributions, use a future value of
-        annuity calculator or sum results from separate lump sums.</p>
+<p>Switch to the With Regular Deposits mode (the default) and enter a deposit amount plus a deposit frequency — monthly, quarterly, or annual. Each deposit is added at the end of its period and compounds at the same effective rate as the account.</p>
+</div>
+<div class="faq-item">
+<h3>How do the three modes work?</h3>
+<p>Switch modes using the tabs above the calculator. With Regular Deposits adds periodic contributions on top of your starting principal. Lump Sum Only ignores deposits and shows growth of the initial principal alone. Compare Compounding calculates future value for monthly, quarterly, and annual compounding at the same rate so you can see how much frequency matters.</p>
+</div>
+<div class="faq-item">
+<h3>How much difference does compounding frequency actually make?</h3>
+<p>Less than most people expect. At 7% for 10 years, monthly compounding beats annual compounding by roughly 0.3% of the final balance. Time in the market and the deposit amount matter far more than frequency.</p>
 </div>
 <div class="related">
   <h2>Full guide</h2>
@@ -260,7 +321,7 @@
 </div>
 </footer>
 <script src="../js/common.js"></script>
-<script src="../js/compound.js"></script>
+<script src="../js/compound.js?v=2"></script>
 <!-- internal-links-auto -->
 <!-- related-descriptions:v2 -->
   <!-- calculator-guide-links:v1 -->
